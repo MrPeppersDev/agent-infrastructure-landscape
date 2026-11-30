@@ -1,5 +1,7 @@
 # Build plan — navigable landscape app
 
+> **Superseded on 2026-11-30.** This document is kept for history and is no longer updated. Current plan: docs/product/ROADMAP.md (being written). Process: CONTRIBUTING.md and docs/adr/.
+
 ## Goal
 
 Turn the static `landscape.html` (528 systems × 68 columns) into an interactive

@@ -272,6 +272,9 @@ disclosures: open an issue and apply the **`confidential`** label. The
 maintainer will triage and follow up out-of-band. Do not include
 proprietary or under-NDA material in a public issue body.
 
+Security vulnerabilities go through [`SECURITY.md`](SECURITY.md) (private
+reporting), never a public issue.
+
 ### Public discussion
 
 GitHub Discussions is the venue for open-ended conversation (taxonomy
@@ -297,7 +300,8 @@ move signal, not state.
 ### Merge policy
 
 Every change lands as a pull request. Nobody, human or agent, pushes to
-`main` directly. A PR is mergeable when CI is green:
+`main` directly. Six scheduled bots still push snapshots to `main`; [ADR-0004](docs/adr/0004-protect-main-bots-via-prs.md)
+moves them to pull requests or a separate branch before `main` is protected. A PR is mergeable when CI is green:
 
 - `validate`: the eight gates of `scripts/validate.py`, including the
   byte-for-byte JSON → HTML → JSON round-trip and the enum domains.

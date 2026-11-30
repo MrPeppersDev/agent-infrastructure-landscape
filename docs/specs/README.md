@@ -1,0 +1,9 @@
+# Specs
+
+A spec says what a feature must do before it's built, and stays as the description of what it does after. Feature PRs link an approved spec ([ADR-0003](../adr/0003-spec-first-and-definition-of-done.md)).
+
+Copy [`TEMPLATE.md`](TEMPLATE.md), take the next number, open a PR with status `draft`, and change it to `approved` when the maintainer accepts it. Update the status as the feature ships.
+
+| Spec | Feature | Status |
+|---|---|---|
+| — | Retrospective specs for features shipped before 2026-11-30 are being written | — |
