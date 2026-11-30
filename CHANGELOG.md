@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 ### Added
 - `CONTRIBUTING.md` with a Definition of Done, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CODEOWNERS` and a pull-request template.
 - Architecture decision records in `docs/adr/` and a spec template in `docs/specs/`.
+- Product definition (`docs/product/PRODUCT.md`: personas, non-goals, success metrics), roadmap with a dependency graph and plan history (`docs/product/ROADMAP.md`), and the first competitor scan.
 - Architecture overview with diagrams (`docs/architecture/ARCHITECTURE.md`) and a workflow inventory generated from the workflow files (`docs/architecture/workflows.md`, checked in CI).
 
 ### Changed (bots)

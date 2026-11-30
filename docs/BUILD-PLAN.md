@@ -1,6 +1,6 @@
 # Build plan — navigable landscape app
 
-> **Superseded on 2026-11-30.** This document is kept for history and is no longer updated. Current plan: docs/product/ROADMAP.md (being written). Process: CONTRIBUTING.md and docs/adr/.
+> **Superseded on 2026-11-30.** This document is kept for history and is no longer updated. Current plan: docs/product/ROADMAP.md. Process: CONTRIBUTING.md and docs/adr/.
 
 ## Goal
 

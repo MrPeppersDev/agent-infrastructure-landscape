@@ -1,6 +1,6 @@
 # Handoff — open work (as of 2026-11-01)
 
-Conventions are in [`../CLAUDE.md`](../CLAUDE.md). Work top to bottom, one PR per item, and merge once CI is green.
+Conventions are in [`../CLAUDE.md`](../CLAUDE.md) and [`../CONTRIBUTING.md`](../CONTRIBUTING.md). **The plan of record is now [`product/ROADMAP.md`](product/ROADMAP.md)**; this file keeps session-to-session notes. Work top to bottom, one PR per item, and merge once CI is green.
 
 ## Done on 2026-10-31 and 2026-11-01
 
