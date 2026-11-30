@@ -22,6 +22,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Least privilege: pings the IndexNow API; needs no write access here.
+permissions:
+  contents: read
+
 jobs:
   notify:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}

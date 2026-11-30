@@ -21,6 +21,10 @@ on:
   pull_request:
     branches: [main]
 
+# Least privilege: these jobs only read the repository.
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -30,9 +34,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install Python dependencies
-        run: pip install beautifulsoup4
+        run: pip install beautifulsoup4 pyyaml
       - name: Run validate.py
         run: make validate
+      - name: Workflow docs are current (docs/architecture/workflows.md)
+        run: python3 scripts/gen_workflow_dag.py --check
       - name: OpenDigger fixture regression (#150)
         run: python3 scripts/test_fetch_opendigger.py
       - name: Repo-health fixtures reproduce expected.json (#365)
