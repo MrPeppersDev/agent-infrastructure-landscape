@@ -14,6 +14,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 - Architecture decision records in `docs/adr/` and a spec template in `docs/specs/`.
 - Architecture overview with diagrams (`docs/architecture/ARCHITECTURE.md`) and a workflow inventory generated from the workflow files (`docs/architecture/workflows.md`, checked in CI).
 
+### Changed (bots)
+- The release-watch bot opens an intake issue only for agent-infrastructure releases: release wording in the title, a model, API, agent or tool in the post, no customer stories or partnerships, and nothing older than 30 days. 37 off-topic issues it had opened were closed.
+
 ### Security
 - The `validate` and `Notify IndexNow` workflows declare read-only token permissions instead of inheriting the repository default.
 

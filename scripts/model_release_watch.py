@@ -23,6 +23,8 @@ intake-research.yml is still subject to maintainer review.
 from __future__ import annotations
 
 import argparse
+import calendar
+import time
 import datetime as dt
 import hashlib
 import json
@@ -36,23 +38,44 @@ ROOT = Path(__file__).resolve().parents[1]
 FEEDS_YAML = ROOT / "data" / "_feeds.yml"
 SEEN_JSON = ROOT / "data" / "_feeds-seen.json"
 
-# Match titles/summaries shaped like a model or system release. Loose by
-# design — better to open one extra issue than miss a release; the
-# maintainer-review gate is at intake-research.yml's draft PR step.
+# A post opens an intake issue only when all of these hold (tightened
+# 2026-11-30 after 37 of 49 open issues turned out to be customer stories,
+# consumer apps, hardware and partnerships):
+#   1. its TITLE reads like a release (introducing / launch / release /
+#      announcing / now available / a versioned model name …);
+#   2. its title or summary is about agent infrastructure: a model, API,
+#      SDK, agent, tool, framework, open weights, MCP, embeddings, evals …;
+#   3. it isn't a customer story, partnership, webinar or event write-up;
+#   4. it was published in the last MAX_AGE_DAYS days, when the feed dates it.
+# The maintainer-review gate is still the intake PR.
+MODEL_NAME = r"\b(gpt|claude|gemini|llama|mistral|qwen|deepseek|grok|command|phi|nova|sonnet|opus|haiku|kimi|yi)[- ]?(\w+ )?\d"
 RELEASE_KEYWORDS = [
     r"\bintroducing\b",
-    r"\blaunch(ing|ed)?\b",
-    r"\brelease(d|ing)?\b",
+    r"\blaunch(ing|ed|es)?\b",
+    r"\brelease(d|s|ing)?\b",
     r"\bannouncing\b",
     r"\bavailable now\b",
     r"\bnow available\b",
     r"\bnew model\b",
     r"\bnew (frontier|reasoning|coding|vision|embedding|multimodal) model\b",
     r"\bunveils?\b",
-    r"\b(gpt|claude|gemini|llama|mistral|qwen|deepseek|grok|command|phi|nova|sonnet|opus|haiku|kimi|yi)[- ]?\d",
+    MODEL_NAME,
     r"\bopen[- ]source(d|ing)?\b",
 ]
 KEYWORD_RE = re.compile("|".join(RELEASE_KEYWORDS), re.IGNORECASE)
+RELEVANT_RE = re.compile(
+    r"\b(models?|api|apis|sdks?|agents?|agentic|frameworks?|open[- ]weights?|weights|mcp|embeddings?|"
+    r"inference|fine[- ]?tun\w*|developers?|toolkits?|tools?|benchmarks?|evals?|evaluations?|reasoning|"
+    r"retrieval|open[- ]source)\b|" + MODEL_NAME,
+    re.IGNORECASE,
+)
+NOT_A_RELEASE_RE = re.compile(
+    r"\b(helps?|helping|sees|delivers|demonstrat\w*|customers?|case stud(y|ies)|webinars?|partnerships?|"
+    r"partners? with|highlights|summit|how \S+( \S+)? (uses|built))\b",
+    re.IGNORECASE,
+)
+MAX_AGE_DAYS = 30
+_DASHES = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-"})
 
 
 def load_feeds() -> list[dict[str, Any]]:
@@ -93,10 +116,23 @@ def entry_id(entry: Any) -> str:
     return "hash:" + hashlib.sha1(f"{title}|{published}".encode("utf-8")).hexdigest()
 
 
-def is_release_shaped(entry: Any) -> bool:
-    title = getattr(entry, "title", "") or ""
-    summary = getattr(entry, "summary", "") or getattr(entry, "description", "") or ""
-    return bool(KEYWORD_RE.search(title) or KEYWORD_RE.search(summary))
+def is_release_shaped(entry: Any, now: float | None = None) -> bool:
+    """True when the entry looks like an agent-infrastructure release (see
+    the rules above RELEASE_KEYWORDS)."""
+    title = (getattr(entry, "title", "") or "").translate(_DASHES)
+    summary = (getattr(entry, "summary", "") or getattr(entry, "description", "") or "").translate(_DASHES)
+    if not KEYWORD_RE.search(title):
+        return False
+    if not (RELEVANT_RE.search(title) or RELEVANT_RE.search(summary)):
+        return False
+    if NOT_A_RELEASE_RE.search(title):
+        return False
+    published = getattr(entry, "published_parsed", None) or getattr(entry, "updated_parsed", None)
+    if published:
+        age_days = ((now if now is not None else time.time()) - calendar.timegm(published)) / 86400
+        if age_days > MAX_AGE_DAYS:
+            return False
+    return True
 
 
 def render_issue_body(vendor: str, entry: Any, feed_url: str) -> str:
