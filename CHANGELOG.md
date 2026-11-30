@@ -17,6 +17,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 ### Changed (bots)
 - The release-watch bot opens an intake issue only for agent-infrastructure releases: release wording in the title, a model, API, agent or tool in the post, no customer stories or partnerships, and nothing older than 30 days. 37 off-topic issues it had opened were closed.
 
+- The staleness bot reports a GitHub repository that returns 404 as "repository not found" instead of inventing a 1,460-day gap, and asks first whether the repo moved.
+
 ### Security
 - The `validate` and `Notify IndexNow` workflows declare read-only token permissions instead of inheriting the repository default.
 

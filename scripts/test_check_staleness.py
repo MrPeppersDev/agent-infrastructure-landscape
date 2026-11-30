@@ -14,7 +14,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_staleness import extract_repo, is_paper, known_lifecycle  # noqa: E402
+from check_staleness import extract_repo, is_paper, known_lifecycle, not_found_entry, sort_key  # noqa: E402
+import _staleness_issue_bodies as bodies  # noqa: E402
 
 
 def _rec(citation=None, url=None, value=None):
@@ -67,6 +68,40 @@ def test_reserved_matching_is_case_insensitive():
 
 def test_no_github_url_returns_none():
     assert extract_repo(_rec(url="https://magnitude.run/")) is None
+
+
+
+def test_not_found_has_no_invented_day_count():
+    e = not_found_entry({"id": "x--y", "name": "X"}, "https://github.com/a/b")
+    assert e["severity"] == "not-found" and e["days_since"] is None, e
+
+
+def test_not_found_sorts_first_and_handles_missing_days():
+    rows = [
+        {"severity": "stale", "days_since": 400},
+        not_found_entry({"id": "n"}, "u"),
+        {"severity": "abandoned", "days_since": 900},
+    ]
+    assert [r["severity"] for r in sorted(rows, key=sort_key)] == ["not-found", "abandoned", "stale"]
+
+
+def test_not_found_issue_title_says_so():
+    assert bodies.issue_title(not_found_entry({"id": "x--y"}, "u")) == "stale-row: x--y (repository not found)"
+    assert bodies.issue_title({"id": "x--y", "severity": "stale", "days_since": 400}) == "stale-row: x--y (stale, 400d since last commit)"
+
+
+def test_issue_bodies_render_both_kinds(tmp=None):
+    import json, tempfile, pathlib
+    with tempfile.TemporaryDirectory() as td:
+        rep = pathlib.Path(td) / "r.json"
+        rep.write_text(json.dumps([not_found_entry({"id": "n--a", "name": "N"}, "https://github.com/a/b"),
+                                   {"id": "s--b", "name": "S", "repo": "https://github.com/c/d", "last_commit": "2024-01-01",
+                                    "days_since": 800, "severity": "abandoned", "signal": "github-api 2024-01-01"}]))
+        assert bodies.main(["x", str(rep), td]) == 0
+        nf = (pathlib.Path(td) / "0.md").read_text()
+        ab = (pathlib.Path(td) / "1.md").read_text()
+        assert "Days since last commit" not in nf and "repository wasn't found" in nf and "moved" in nf, nf[:400]
+        assert "**Days since last commit:** 800" in ab, ab[:400]
 
 
 def main():
