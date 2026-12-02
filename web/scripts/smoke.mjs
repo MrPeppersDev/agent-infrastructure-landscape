@@ -218,6 +218,10 @@ try {
   const agentsCsv = (await readFile(join(BUILD, 'api/catalogs/agents.csv'), 'utf8')).split('\n')[0].split(',');
   check('catalog CSV drops all-empty columns', !agentsCsv.includes('storage') && agentsCsv.includes('license'), agentsCsv.join(','));
 
+  // Stacks in use (spec 0003, AC5): without collected data the page says so and still lists production write-ups.
+  await go('/stacks');
+  check('/stacks renders the production write-ups', (await page.locator('#production').count()) === 1 && (await page.locator('main table tbody tr').count()) > 3);
+  check('/stacks shows the sample or the not-available note', (await page.locator('#by-layer').count()) === 1 || (await page.locator('p.none').count()) >= 1);
   await go('/status');
   check('/status renders (bot table, or the not-available note in local builds)', (await page.locator('table tbody tr').count()) > 5 || (await page.locator('p.none').count()) === 1);
   // #399: /changes#ids= shows one stack's changes.
