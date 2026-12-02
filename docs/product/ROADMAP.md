@@ -24,7 +24,7 @@ Owner key: **M** = maintainer (needs an account, a setting or a decision only th
 | R9 | README and home: "check your AI stack in CI" section with copy-paste snippets (spec first) | C | Not started | R3, R4 | — |
 | R10 | Publish the 2026 data story as a page on the site, then post it | C + M | Draft ready (not committed: unreviewed public copy); two claims need primary sources | R9 | Held by the maintainer for review |
 | R11 | Analytics: set `CF_BEACON_TOKEN`; record baselines in `PRODUCT.md` | M, then C | Code merged (#416) | — | [PRODUCT.md](PRODUCT.md#success-metrics) |
-| R12 | User research: 5 interviews and an on-site prompt | C + M | Not started | — | [PRODUCT.md](PRODUCT.md#research-plan) |
+| R12 | User research: 5 interviews and an on-site prompt | C + M | Interview guide and survey proposal drafted 2026-12-02; interviews need the maintainer's go-ahead | — | [PRODUCT.md](PRODUCT.md#research-plan) |
 | R13 | Runbooks for the 12 scheduled bots | C | **Done** 2026-12-02 | R2 | [`RUNBOOK.md`](../operations/RUNBOOK.md) |
 | R14 | Retrospective specs for the 10 product areas | C | Not started | R2 | `docs/specs/` |
 | R15 | SPDX licence headers and a REUSE check in CI | C | Not started | R2 | [ADR-0002](../adr/0002-apache-2-for-code.md) |
