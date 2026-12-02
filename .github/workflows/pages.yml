@@ -75,7 +75,9 @@ jobs:
       # a failed collection isn't cached and never fails the deploy.
       - name: Stacks in use, cache key
         id: wild-key
-        run: echo "key=stacks-in-use-$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+        # The week, plus the package map and collector code: a mapping fix
+        # re-collects without waiting for next week.
+        run: echo "key=stacks-in-use-$(date -u +%G-W%V)-${{ hashFiles('taxonomy/package-aliases.json', 'mcp/src/wild.ts', 'mcp/src/collect-wild.ts', 'mcp/src/stack-check.ts') }}" >> "$GITHUB_OUTPUT"
 
       - name: Stacks in use, restore this week's sample
         id: wild-restore

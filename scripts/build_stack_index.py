@@ -198,12 +198,18 @@ def main() -> int:
     repos: dict[str, str] = {}
     sources: dict[str, str] = {}
 
+    alias_file = json.loads(ALIASES.read_text())
+    # General-purpose packages that a citation or repo name would otherwise
+    # pin to one specific product (torch → FSDP, huggingface-hub → the
+    # Embeddings API). Listed under "exclude"; they map to nothing.
+    excluded = {norm_pkg(*p.split(":", 1)) for p in alias_file.get("exclude", [])}
+
     def add_pkg(key: str, rid: str, src: str) -> None:
-        if key not in packages:
+        if key not in packages and key not in excluded:
             packages[key] = rid
             sources[key] = src
 
-    aliases = json.loads(ALIASES.read_text())["records"]
+    aliases = alias_file["records"]
     missing = []
     for rname, pkgs in aliases.items():
         rec = by_name.get(rname)
@@ -236,7 +242,7 @@ def main() -> int:
             if len(repo) >= 5 and repo not in SKIP_REPO_NAMES:
                 for eco in ("pypi", "npm"):
                     k = norm_pkg(eco, repo)
-                    if k not in packages:
+                    if k not in packages and k not in excluded:
                         packages[k] = r["id"]
                         sources[k] = "repo-name"
             break
