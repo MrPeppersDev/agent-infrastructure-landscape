@@ -26,6 +26,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 - `scripts/carry_intake_branch.py` copies a bot-researched record onto current `main` when the bot couldn't open its PR.
 
 ### Changed (bots)
+- The capability-incremental bot opens a review PR only when a row's benchmark-sources cell holds cited benchmark data and itself changed; re-verifying or adding a row no longer pins it (#500–#505 were no-ops).
 - The release-watch bot opens an intake issue only for agent-infrastructure releases: release wording in the title, a model, API, agent or tool in the post, no customer stories or partnerships, and nothing older than 30 days. 37 off-topic issues it had opened were closed.
 
 - The staleness bot reports a GitHub repository that returns 404 as "repository not found" instead of inventing a 1,460-day gap, and asks first whether the repo moved.

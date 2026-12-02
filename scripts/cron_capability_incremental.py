@@ -14,12 +14,16 @@ script asks three questions in priority order:
 
 1. Does `_provenance[capability-benchmark-sources].scraped_at` (or
    `edited_at` / `generated_at`) fall in the past 24h? If yes — affected.
-2. Otherwise, does the row's `last_verified_at` fall in the past 24h?
-   If yes — affected (coarse fallback; the cell might have been touched
-   without an explicit per-cell timestamp).
+2. (Removed 2026-12-02: the row's `last_verified_at` used to count, so
+   every re-verified or newly added row was pinned even when this cell
+   hadn't changed — #500–#505.)
 3. Otherwise, does `git log --since=24h -p data/landscape.json` show
    the row id in a diff hunk that also touches `capability-benchmark-sources`?
    If yes — affected.
+
+Only cells holding cited benchmark data are pinned (`has_benchmark_data`):
+unverified LLM estimates, "not applicable" notes and empty placeholders
+can't justify a re-score, so they never open a PR.
 
 Step 3 is the cheap-but-imprecise fallback. The Python implementation
 greps the diff for the row id and the cell slug appearing within the
@@ -54,6 +58,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -135,6 +140,24 @@ def affected_via_git(today: dt.datetime) -> set[str]:
     return affected
 
 
+PLACEHOLDER = re.compile(r"^\s*(\(llm unverified\)|not applicable|n/a|none|unknown|searched not found)", re.I)
+NO_BENCHMARK = re.compile(r"no specific benchmark|general capability estimate", re.I)
+
+
+def has_benchmark_data(record: dict[str, Any]) -> bool:
+    """True when the sources cell holds cited benchmark data a human could
+    re-score from: real-data status or a verified provenance, a value that
+    isn't a placeholder, and a citation URL."""
+    cell = (record.get("cells") or {}).get(CELL_SLUG) or {}
+    value = str(cell.get("value") or "")
+    if not value or PLACEHOLDER.search(value) or NO_BENCHMARK.search(value):
+        return False
+    prov = (record.get("_provenance") or {}).get(CELL_SLUG) or {}
+    if prov.get("source") == "llm" and not prov.get("verified"):
+        return False
+    return bool(cell.get("citation")) and (cell.get("status") == "real-data" or prov.get("verified") is True)
+
+
 def find_affected(today: dt.datetime) -> list[dict[str, Any]]:
     """Return list of records whose capability-benchmark-sources changed
     in the past 24h. Each entry is the raw record (used by the PR body).
@@ -152,15 +175,11 @@ def find_affected(today: dt.datetime) -> list[dict[str, Any]]:
         ts = per_cell_changed_at(rec)
         if iso_within_24h(ts, today):
             affected_ids.add(rec["id"])
-            continue
-        # 2. row-level last_verified_at
-        if iso_within_24h(rec.get("last_verified_at"), today):
-            affected_ids.add(rec["id"])
 
-    # 3. git fallback
+    # 3. git fallback (cell-level hunks)
     affected_ids.update(affected_via_git(today))
 
-    return [r for r in records if r.get("id") in affected_ids]
+    return [r for r in records if r.get("id") in affected_ids and has_benchmark_data(r)]
 
 
 # ---------------------------------------------------------------------------
