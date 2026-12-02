@@ -65,7 +65,7 @@ The catalog says what each system is and whether it's alive, but not what people
 - [x] **AC3 (R5)** The same test, with a fake `fetch`: a failing repository is counted as an error and collection continues.
 - [x] **AC4 (R10)** The same test against the real `evidence.json`: distinct write-ups per system, catalog names, uncatalogued components counted apart.
 - [x] **AC5 (R11, R13)** `web/scripts/smoke.mjs` opens `/stacks` and sees the production write-ups and either the sample or the not-available note; checked with and without a sample file locally.
-- [ ] **AC6 (R6)** After merge, the Pages deploy's collector step completes, and `/api/stacks-in-use.json` on the live site has a non-empty sample (checked from the site, not assumed).
+- [x] **AC6 (R6)** First live collection, 2026-12-02: 637 repositories found, 400 fetched, 357 with a manifest, 209 with a catalogued system, **133 stacks** (2+ systems), 0 errors. It exposed four general-purpose packages mapped to specific products (`torch` → FSDP and others), fixed with an `exclude` list in `taxonomy/package-aliases.json`; the cache key now includes the package map so fixes re-collect.
 
 ## Design
 

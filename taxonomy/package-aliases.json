@@ -1,5 +1,13 @@
 {
-  "_doc": "Package names (npm / PyPI / Docker image) → the catalog record that ships them, by exact record name. Used by scripts/build_stack_index.py for the stack checker (\"check my stack\"). Package names from pypi.org/npmjs.com citations and GitHub repo names are indexed automatically; list a package here when it isn't (the import name differs from the repo name, or one product ships several packages). Ecosystem prefixes: npm:, pypi:, docker:. A package listed under several records maps to the first.",
+  "_doc": "Package names (npm / PyPI / Docker image) → the catalog record that ships them, by exact record name. Used by scripts/build_stack_index.py for the stack checker (\"check my stack\"). Package names from pypi.org/npmjs.com citations and GitHub repo names are indexed automatically; list a package here when it isn't (the import name differs from the repo name, or one product ships several packages). Ecosystem prefixes: npm:, pypi:, docker:. A package listed under several records maps to the first. Packages under \"exclude\" are general-purpose (a framework, an SDK for a whole platform) and map to no record, even when a record's citation or repository name would otherwise claim them.",
+  "exclude": [
+    "pypi:torch",
+    "pypi:pytorch",
+    "npm:pytorch",
+    "pypi:huggingface-hub",
+    "pypi:ray",
+    "pypi:google-cloud-aiplatform"
+  ],
   "records": {
     "Mem0": [
       "pypi:mem0ai",

@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 - **Stacks in use** (`/stacks`, `/api/stacks-in-use.json`): which catalogued systems real projects use together, from a weekly sample of public open-source agent projects' dependency files and from the catalog's cited production write-ups, with method, sample size, date and limits on the page. Spec 0003.
 
 ### Fixed
+- General-purpose packages no longer map to one specific product: `torch`/`pytorch` (was FSDP), `huggingface-hub` (was the Hugging Face Embeddings API), `ray` (was Ray Train), `google-cloud-aiplatform` (was Vertex AI Training). They're listed under `exclude` in `taxonomy/package-aliases.json`. Found in the first live Stacks in use sample.
 - The official model SDKs now map to their model families in the stack check (`openai` → OpenAI GPT family, `anthropic` → Claude, `google-genai` → Gemini, `mistralai` → Mistral); `openai` used to map to OpenAI Embeddings.
 
 ### Changed
