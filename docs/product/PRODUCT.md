@@ -70,6 +70,6 @@ Scan on 2026-11-30 (web search, competitors' READMEs and pages). Sources and det
 ## Research plan
 
 1. **Analytics**: page views and the most-used pages, once the beacon token is set.
-2. **Five interviews**: the five vendors who submitted, plus people who starred the repo. Script: `docs/product/research/interview-guide.md` (to write).
-3. **On-site prompt**: three questions ("What are you deciding? Did this help? What was missing?").
+2. **Five interviews**: the five vendors who submitted, plus people who starred the repo. Guide: [`research/interview-guide.md`](research/interview-guide.md).
+3. **On-site prompt**: three questions ("What are you deciding? Did this help? What was missing?"). Proposal: [`research/onsite-survey.md`](research/onsite-survey.md); needs a spec before it's built.
 4. Review each persona's evidence column monthly and drop or merge personas the data doesn't support.
