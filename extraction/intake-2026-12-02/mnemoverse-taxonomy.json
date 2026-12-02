@@ -1,0 +1,84 @@
+[
+ {
+  "id": "mnemoverse--mnemoverse-com",
+  "verified": true,
+  "lifecycle": "active",
+  "lifecycle_note": "",
+  "lifecycle_citation": "https://mnemoverse.com/docs/api/reference",
+  "taxonomy": {
+   "storage": [
+    {
+     "value": "relational",
+     "primary": true
+    },
+    {
+     "value": "graph",
+     "primary": false
+    }
+   ],
+   "retrieval": [
+    {
+     "value": "hybrid-rerank",
+     "primary": true
+    },
+    {
+     "value": "similarity",
+     "primary": false
+    },
+    {
+     "value": "graph-traversal",
+     "primary": false
+    }
+   ],
+   "persistence": [
+    {
+     "value": "long-term",
+     "primary": true,
+     "reason": "long-term \u2014 hosted long-term memory that persists across sessions, per the MCP server README"
+    }
+   ],
+   "update": [
+    {
+     "value": "append-only",
+     "primary": true
+    },
+    {
+     "value": "agent-controlled",
+     "primary": false
+    }
+   ],
+   "unit": [
+    {
+     "value": "fact",
+     "primary": true
+    },
+    {
+     "value": "profile",
+     "primary": false
+    },
+    {
+     "value": "episode",
+     "primary": false
+    }
+   ],
+   "governance": [
+    {
+     "value": "inspectable",
+     "primary": true
+    },
+    {
+     "value": "user-controllable",
+     "primary": false
+    }
+   ],
+   "conflict": [
+    {
+     "value": "append",
+     "primary": true,
+     "reason": "append \u2014 new and old memories are both kept; a write can mark atoms it supersedes, which stay fetchable by ID, and replaced revisions show in search unless an organisation hides them"
+    }
+   ]
+  },
+  "updates": []
+ }
+]
