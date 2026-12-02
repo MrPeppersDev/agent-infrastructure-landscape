@@ -19,7 +19,7 @@ Owner key: **M** = maintainer (needs an account, a setting or a decision only th
 
 | ID | Item | Owner | Status | Depends on | Link |
 |---|---|---|---|---|---|
-| R7 | Spec and migrate the 6 bots that commit to `main` | C | Not started | R2 | [ADR-0004](../adr/0004-protect-main-bots-via-prs.md) |
+| R7 | Spec and migrate the 6 bots that commit to `main`; give bot PRs an identity that runs CI | C, then M (GitHub App) | Spec drafted 2026-12-02, awaiting approval | R2 | [Spec 0001](../specs/0001-bot-writes-via-prs.md), [ADR-0005](../adr/0005-bot-identity-github-app.md) |
 | R8 | Ruleset on `main`: required checks, PRs only, no force-push | M | Not started | R7 | ADR-0004 |
 | R9 | README and home: "check your AI stack in CI" section with copy-paste snippets (spec first) | C | Not started | R3, R4 | — |
 | R10 | Publish the 2026 data story as a page on the site, then post it | C + M | Draft ready (not committed: unreviewed public copy); two claims need primary sources | R9 | Held by the maintainer for review |
