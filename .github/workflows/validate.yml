@@ -49,6 +49,8 @@ jobs:
         run: python3 scripts/test_model_release_watch.py
       - name: Staleness checker and issue bodies
         run: python3 scripts/test_check_staleness.py
+      - name: Capability-incremental only pins cited benchmark data
+        run: python3 scripts/test_capability_incremental.py
       - name: Contradiction lint (report only)
         run: |
           python3 scripts/lint_contradictions.py --json /tmp/lint.json | tee -a "$GITHUB_STEP_SUMMARY"
