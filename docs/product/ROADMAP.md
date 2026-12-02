@@ -19,6 +19,7 @@ Owner key: **M** = maintainer (needs an account, a setting or a decision only th
 
 | ID | Item | Owner | Status | Depends on | Link |
 |---|---|---|---|---|---|
+| R23 | **Stacks in use**: what real projects combine, from open-source dependency files and cited write-ups | C | Shipping 2026-12-02; first live sample after the next deploy | — | [Spec 0003](../specs/0003-stacks-in-use.md) |
 | R7 | Spec and migrate the 6 bots that commit to `main`; give bot PRs an identity that runs CI | C, then M (GitHub App) | Spec drafted 2026-12-02, awaiting approval | R2 | [Spec 0001](../specs/0001-bot-writes-via-prs.md), [ADR-0005](../adr/0005-bot-identity-github-app.md) |
 | R8 | Ruleset on `main`: required checks, PRs only, no force-push | M | Not started | R7 | ADR-0004 |
 | R9 | README and home: "check your AI stack in CI" section with copy-paste snippets (spec first) | C | Not started | R3, R4 | — |

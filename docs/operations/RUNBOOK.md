@@ -53,6 +53,12 @@ Owner: the maintainer. Agents may run every step marked **(C)**; steps marked **
 - **Cause:** the GitHub API returned 404 for the row's repository URL. Before 2026-11-30 this was misreported as "1460 days since last commit".
 - **Fix (C):** find where the repository lives now (moved, renamed or made private), update the row's `gh` and `links` cells with `apply_reverify.py`, and close the issue. Only a repository that's really gone gets a `decay_cause`.
 
+### `/stacks` says the open-source sample isn't available
+
+- **Cause:** the weekly collector in `pages.yml` (steps "Stacks in use, …") failed or hit API limits. A failed run isn't cached, so the next deploy retries.
+- **Check (C):** the deploy's annotations titled "Stacks in use", and `/api/stacks-in-use.json` (`wild.available`, `wild.counts.errors`).
+- **Fix:** usually wait for the next deploy. For a persistent failure, run `GH_TOKEN=<token> npx tsx mcp/src/collect-wild.ts` locally to see the error. The topic list and limits are `CONFIG` in `mcp/src/collect-wild.ts`. Spec: [0003](../specs/0003-stacks-in-use.md).
+
 ### CI fails with "Workflow docs stale"
 
 - **Cause:** a change under `.github/workflows/` without regenerating the inventory.

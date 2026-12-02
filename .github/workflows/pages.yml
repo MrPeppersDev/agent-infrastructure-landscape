@@ -69,6 +69,39 @@ jobs:
         working-directory: web
         run: npm ci
 
+      # Stacks in use (docs/specs/0003-stacks-in-use.md): a weekly sample of
+      # public agent projects' dependency files, read with this workflow's
+      # read-only token. Cached by ISO week, so it runs at most once a week;
+      # a failed collection isn't cached and never fails the deploy.
+      - name: Stacks in use, cache key
+        id: wild-key
+        run: echo "key=stacks-in-use-$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+
+      - name: Stacks in use, restore this week's sample
+        id: wild-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: data/stacks-in-use.json
+          key: ${{ steps.wild-key.outputs.key }}
+
+      - name: Stacks in use, collect
+        id: wild-collect
+        if: steps.wild-restore.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npx -y tsx@4 mcp/src/collect-wild.ts || echo "::warning title=Stacks in use::collector exited non-zero"
+          if python3 -c "import json,sys; sys.exit(0 if json.load(open('data/stacks-in-use.json')).get('available') else 1)" 2>/dev/null; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Stacks in use, save this week's sample
+        if: steps.wild-collect.outputs.ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data/stacks-in-use.json
+          key: ${{ steps.wild-key.outputs.key }}
+
       - name: Build (with Pages base path)
         working-directory: web
         env:

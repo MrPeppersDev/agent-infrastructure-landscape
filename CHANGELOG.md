@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 
 ## [Unreleased]
 
+### Added (product)
+- **Stacks in use** (`/stacks`, `/api/stacks-in-use.json`): which catalogued systems real projects use together, from a weekly sample of public open-source agent projects' dependency files and from the catalog's cited production write-ups, with method, sample size, date and limits on the page. Spec 0003.
+
+### Fixed
+- The official model SDKs now map to their model families in the stack check (`openai` → OpenAI GPT family, `anthropic` → Claude, `google-genai` → Gemini, `mistralai` → Mistral); `openai` used to map to OpenAI Embeddings.
+
 ### Changed
 - Code is licensed under Apache 2.0 (was stated as MIT with no licence file); data stays CC-BY-4.0. See [ADR-0002](docs/adr/0002-apache-2-for-code.md).
 
