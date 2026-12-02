@@ -26,3 +26,22 @@ Memory taxonomy, from the API reference (mnemoverse.com/docs/api/reference), sec
 | conflict | append | Both versions are kept; a write can supersede atoms, which stay fetchable; replaced revisions show in search unless the organisation hides them |
 
 **Disagreement kept visible:** the docs index says "Not vector search", but the API reference says "semantic search", and the database is PostgreSQL with pgvector. Storage is recorded as relational, not vector, and retrieval as hybrid.
+
+# Intake: Alter Ego (#479) and Enterprise Ego (#480), 2026-12-02
+
+Both are by Cafe Boon (the Alter Ego trust page says it is "run by one person at Cafe Boon (KvK 92541003)"). The intake bot researched them on 2026-12-02 after the `intake` label re-triggered it. Their memory taxonomy and the cells below were then checked on each product's own pages (4 pages each, 2026-12-02) and applied with `apply_reverify.py` (`cafeboon-results.json`).
+
+| | Alter Ego | Enterprise Ego |
+|---|---|---|
+| URL | alterego.cafeboon.com (the submitted cloudalterego.cafeboon.com redirects there; id kept) | enterpriseego.cafeboon.com |
+| MCP | alterego.cafeboon.com/mcp, OAuth 2.1 + PKCE; in the official MCP Registry | enterpriseego.cafeboon.com/mcp; users need an assigned role |
+| Pricing | Free during the beta | Starter €49/mo (≤50 AI accounts), Business €199/mo (≤250), Enterprise on request, €250 setup, 2 months free, excl. VAT |
+| Storage | file: Markdown in the user's own cloud | file: folder structure in the company's own storage |
+| Retrieval | injection at chat start | agentic: index file first, then folders and tools |
+| Persistence | cross-session | cross-session |
+| Update | agent-controlled | hybrid: admin-API collection plus AI-written journal and summaries |
+| Unit | file, profile, episode, procedure | episode, profile, summary, skill |
+| Governance | editable, user-controllable, auditable (commits on GitHub / Azure DevOps) | user-controllable (per-folder admin access), editable |
+| Conflict | **not stated** (recorded as n/a with that reason) | **not stated** |
+
+Neither site says how contradictory memories are handled, so the conflict axis says so instead of guessing.
