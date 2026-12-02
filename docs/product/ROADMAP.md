@@ -8,12 +8,12 @@ Owner key: **M** = maintainer (needs an account, a setting or a decision only th
 
 | ID | Item | Owner | Status | Depends on | Link |
 |---|---|---|---|---|---|
-| R1 | Restore GitHub Actions: resolve the account's billing lock | M | **Blocked**: every job fails "account locked due to a billing issue" since 2026-11-29 | — | `docs/operations/` runbook |
-| R2 | Merge the documentation foundation (governance, ADRs, specs, architecture, bot fixes) | C | Open, waiting on CI | R1 | [#481](https://github.com/MrPeppersDev/agent-infrastructure-landscape/pull/481) |
+| R1 | Restore GitHub Actions: resolve the account's billing lock | M | **Done** 2026-12-01 | — | [Runbook](../operations/RUNBOOK.md) |
+| R2 | Merge the documentation foundation (governance, ADRs, specs, architecture, bot fixes) | C | **Done** 2026-12-02 | R1 | [#481](https://github.com/MrPeppersDev/agent-infrastructure-landscape/pull/481) |
 | R3 | Publish the AI stack check Action `v1.0.0` to the Marketplace | M | Ready: description fixed in #419 | — | Release form |
 | R4 | Hosted MCP: share the `workers.dev` URL; fix Cloudflare's Previews build settings and the failing production build (2026-11-30 04:23) | M | Open | — | `worker/README.md` |
-| R5 | Clear the vendor submissions (Agentik, Mnemoverse, Sandscale, Alter Ego, Enterprise Ego) | C | Waiting | R1, R6 | Issues #435, #444, #478–#480 |
-| R6 | Turn on "Allow GitHub Actions to create and approve pull requests" | M | Off (bot comments on #444, #478) | — | Settings → Actions |
+| R5 | Clear the vendor submissions (Agentik, Mnemoverse, Sandscale, Agent Barn, Alter Ego, Enterprise Ego) | C | **Done** 2026-12-02 | R1 | #490–#494 |
+| R6 | Turn on "Allow GitHub Actions to create and approve pull requests" | M | **Done** 2026-12-02 (confirm on the next bot PR) | — | Settings → Actions |
 
 ## Next
 
@@ -25,7 +25,7 @@ Owner key: **M** = maintainer (needs an account, a setting or a decision only th
 | R10 | Publish the 2026 data story as a page on the site, then post it | C + M | Draft ready (not committed: unreviewed public copy); two claims need primary sources | R9 | Held by the maintainer for review |
 | R11 | Analytics: set `CF_BEACON_TOKEN`; record baselines in `PRODUCT.md` | M, then C | Code merged (#416) | — | [PRODUCT.md](PRODUCT.md#success-metrics) |
 | R12 | User research: 5 interviews and an on-site prompt | C + M | Not started | — | [PRODUCT.md](PRODUCT.md#research-plan) |
-| R13 | Runbooks for the 12 scheduled bots | C | Not started | R2 | `docs/operations/` |
+| R13 | Runbooks for the 12 scheduled bots | C | **Done** 2026-12-02 | R2 | [`RUNBOOK.md`](../operations/RUNBOOK.md) |
 | R14 | Retrospective specs for the 10 product areas | C | Not started | R2 | `docs/specs/` |
 | R15 | SPDX licence headers and a REUSE check in CI | C | Not started | R2 | [ADR-0002](../adr/0002-apache-2-for-code.md) |
 | R16 | Publish `landscape-mcp` 1.0.1 (Apache-2.0, current tools) | M | Waiting on npm account recovery | R2 | `publish-mcp.yml` |
@@ -102,3 +102,4 @@ Yellow: needs the maintainer. Blue: can be done in a PR. Red: blocking.
 | 2026-11-03 | Growth plan: make it installable, lead with the CI check, publish the data story, add a feedback loop | 2026-11-03 session; #416, #418, #419 |
 | 2026-11-30 | Enterprise lifecycle: Apache-2.0, ADRs, spec-first with a Definition of Done, protected `main`, architecture docs, this roadmap | [ADR-0001](../adr/0001-record-decisions-as-adrs.md) to [ADR-0004](../adr/0004-protect-main-bots-via-prs.md) |
 | 2026-11-30 | First competitor scan and personas written down (as hypotheses) | [PRODUCT.md](PRODUCT.md), [competitor scan](research/2026-11-30-competitor-scan.md) |
+| 2026-12-02 | Billing restored; documentation foundation merged; six vendor submissions added; runbook written | #481, #490–#494 |
