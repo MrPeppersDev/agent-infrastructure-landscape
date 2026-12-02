@@ -7,4 +7,5 @@ Copy [`TEMPLATE.md`](TEMPLATE.md), take the next number, open a PR with status `
 | Spec | Feature | Status |
 |---|---|---|
 | [0001](0001-bot-writes-via-prs.md) | Bots stop committing to `main`; bot PRs can pass required checks | draft |
-| — | Retrospective specs for features shipped before 2026-11-30 are being written | — |
+| [0002](0002-stack-check.md) | Stack check (web, MCP, CLI, AI stack check Action), retrospective | shipped |
+| — | More retrospective specs for features shipped before 2026-11-30 are being written | — |
