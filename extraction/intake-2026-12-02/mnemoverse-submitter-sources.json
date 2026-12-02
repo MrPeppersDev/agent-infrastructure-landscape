@@ -1,0 +1,53 @@
+[
+ {
+  "id": "mnemoverse--mnemoverse-com",
+  "verified": true,
+  "lifecycle": "active",
+  "lifecycle_note": "",
+  "lifecycle_citation": "https://mnemoverse.com",
+  "updates": [
+   {
+    "cell": "mcp-support",
+    "old": "",
+    "new": "yes \u2014 hosted remote MCP server at mcp.mnemoverse.com/mcp (OAuth sign-in or an API key as bearer token) and a local stdio server (npm @mnemoverse/mcp-memory-server)",
+    "citation": "https://mnemoverse.com/docs/api/remote-mcp-server",
+    "confidence": "high"
+   },
+   {
+    "cell": "protocol-support",
+    "old": "",
+    "new": "mcp-server",
+    "citation": "https://mnemoverse.com/docs/api/remote-mcp-server",
+    "confidence": "high"
+   },
+   {
+    "cell": "deployment",
+    "old": "",
+    "new": "Both (self-hosted + managed cloud) \u2014 hosted by Mnemoverse by default; self-hosting by agreement on Enterprise",
+    "citation": "https://mnemoverse.com/docs/api/pricing",
+    "confidence": "high"
+   },
+   {
+    "cell": "pricing",
+    "old": "",
+    "new": "Free $0 (1,000 queries a day); Pro $29/mo; Team $149/mo; Enterprise custom",
+    "citation": "https://mnemoverse.com/docs/api/pricing",
+    "confidence": "high"
+   },
+   {
+    "cell": "license",
+    "old": "",
+    "new": "MIT (MCP server and Python SDK); the memory engine they call is proprietary",
+    "citation": "https://github.com/mnemoverse/mcp-memory-server",
+    "confidence": "high"
+   },
+   {
+    "cell": "sdk-languages",
+    "old": "",
+    "new": "python,rest",
+    "citation": "https://github.com/mnemoverse/mnemoverse-sdk-python",
+    "confidence": "high"
+   }
+  ]
+ }
+]
