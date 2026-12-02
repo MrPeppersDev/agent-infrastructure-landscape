@@ -25,6 +25,12 @@ import pathlib
 import sys
 
 
+def issue_title(e: dict) -> str:
+    if e["severity"] == "not-found":
+        return f"stale-row: {e['id']} (repository not found)"
+    return f"stale-row: {e['id']} ({e['severity']}, {e['days_since']}d since last commit)"
+
+
 def main(argv: list[str]) -> int:
     if len(argv) != 3:
         print(
@@ -49,9 +55,17 @@ def main(argv: list[str]) -> int:
             f"**Row id:** `{e['id']}`\n"
             f"**Name:** {e.get('name', '?')}\n"
             f"**Repo:** {e['repo']}\n"
-            f"**Last commit:** {e['last_commit']}\n"
-            f"**Days since last commit:** {e['days_since']}\n"
-            f"**Severity:** **{e['severity']}** (per MAINTAINER.md §2 freshness SLA)\n"
+            + (
+                "**Last commit:** unknown (the repository wasn't found)\n"
+                "**Severity:** **not-found**: first check whether the repo moved or was\n"
+                "renamed and update the row's `gh` and `links` cells; only if it is gone,\n"
+                "classify it below.\n"
+                if e["severity"] == "not-found"
+                else f"**Last commit:** {e['last_commit']}\n"
+                f"**Days since last commit:** {e['days_since']}\n"
+                f"**Severity:** **{e['severity']}** (per MAINTAINER.md §2 freshness SLA)\n"
+            )
+            + 
             f"**Detection signal:** {e['signal']}\n"
             "\n"
             "Opened automatically by the weekly staleness check\n"
@@ -111,10 +125,7 @@ def main(argv: list[str]) -> int:
         (body_dir / f"{i}.md").write_text(body, encoding="utf-8")
         meta = {
             "id": e["id"],
-            "title": (
-                f"stale-row: {e['id']} ({e['severity']}, "
-                f"{e['days_since']}d since last commit)"
-            ),
+            "title": issue_title(e),
         }
         (body_dir / f"{i}.json").write_text(json.dumps(meta), encoding="utf-8")
     print(

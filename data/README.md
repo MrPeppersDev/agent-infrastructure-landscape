@@ -115,8 +115,9 @@ attribution. Suggested citation:
 > AI Agent Infrastructure Landscape (Memory Analysis Program), Dataset v1.0.0.
 > https://github.com/MrPeppersDev/agent-infrastructure-landscape
 
-The repository code (scripts, web app, build pipeline) uses a separate
-license; see the repo root for details. Code and data licenses are
+The repository code (scripts, web app, build pipeline, MCP server, CLI,
+Action) uses the Apache License 2.0; see [`LICENSE`](../LICENSE) and
+[`NOTICE`](../NOTICE) at the repo root. Code and data licenses are
 deliberately distinct so the data can be redistributed without dragging
 in code obligations.
 

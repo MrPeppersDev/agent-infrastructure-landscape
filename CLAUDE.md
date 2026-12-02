@@ -9,6 +9,14 @@ A citation-backed catalog of ~964 AI agent systems, published as a SvelteKit sit
 - **Reports go inline.** The maintainer reads results in chat, not in separate report files, and wants links for everything.
 - Commit messages end with a `Co-Authored-By:` line. PR bodies end with the generated-with footer.
 
+## Process (since 2026-11-30)
+
+- Follow [`CONTRIBUTING.md`](CONTRIBUTING.md): change types, Conventional Commits, local checks and the **Definition of Done**. Use the PR template.
+- **Features need an approved spec** in `docs/specs/` before code ([ADR-0003](docs/adr/0003-spec-first-and-definition-of-done.md)). Fixes need an issue or reproduction; data changes follow the re-verify process below.
+- **Design decisions go in a new ADR** in `docs/adr/` ([ADR-0001](docs/adr/0001-record-decisions-as-adrs.md)). `docs/DECISIONS.md` is frozen.
+- User-visible changes add a line to `CHANGELOG.md` under Unreleased.
+- Code is Apache-2.0, data CC-BY-4.0 ([ADR-0002](docs/adr/0002-apache-2-for-code.md)).
+
 ## Writing style for site copy
 
 One editorial voice on every page, README and PR:

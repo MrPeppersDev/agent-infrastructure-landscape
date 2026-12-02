@@ -12,10 +12,14 @@
 PYTHON ?= python3
 ROOT   := $(CURDIR)
 
-.PHONY: blueprints lint all build build-path-a validate refresh-citations refresh-commit-trajectories refresh-download-trajectories refresh-opendigger bucket-citations render install-hooks stale-check help history action
+.PHONY: workflow-docs blueprints lint all build build-path-a validate refresh-citations refresh-commit-trajectories refresh-download-trajectories refresh-opendigger bucket-citations render install-hooks stale-check help history action
+
+workflow-docs:
+	$(PYTHON) scripts/gen_workflow_dag.py
 
 help:
 	@echo "Targets:"
+	@echo "  make workflow-docs      — regenerate docs/architecture/workflows.md from .github/workflows (CI checks it)"
 	@echo "  make build              — Path A pipeline: reconcile JSON → build_edges → fetch_citations --offline → bucket_s2_citations → render HTML"
 	@echo "  make build-path-a       — assert render.py(landscape.json) is byte-identical to committed landscape.html (refs #68)"
 	@echo "  make lint               — contradiction / defect report (visibility only)"

@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""
+gen_workflow_dag.py — document every GitHub Actions workflow as a table and
+a Mermaid graph (trigger → workflow → what it writes), generated from
+.github/workflows/*.yml so the diagram can't drift from the code.
+
+Writes docs/architecture/workflows.md. With --check, exits 1 when the
+committed file differs from what the workflows produce (run in CI).
+
+    python3 scripts/gen_workflow_dag.py           # regenerate
+    python3 scripts/gen_workflow_dag.py --check   # CI: fail if stale
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+WF_DIR = ROOT / ".github" / "workflows"
+OUT = ROOT / "docs" / "architecture" / "workflows.md"
+
+
+def triggers(on) -> list[str]:
+    """Human-readable trigger list from a workflow's `on:` block."""
+    if isinstance(on, str):
+        on = {on: None}
+    elif isinstance(on, list):
+        on = {k: None for k in on}
+    out = []
+    for event, cfg in (on or {}).items():
+        if event == "schedule":
+            out += [f"cron `{c['cron']}`" for c in cfg or []]
+        elif event in ("push", "pull_request", "pull_request_target"):
+            bits = []
+            if isinstance(cfg, dict):
+                if cfg.get("branches"):
+                    bits.append("branches " + ", ".join(cfg["branches"]))
+                if cfg.get("tags"):
+                    bits.append("tags " + ", ".join(cfg["tags"]))
+                if cfg.get("paths"):
+                    bits.append(f"{len(cfg['paths'])} path filters")
+            out.append(event + (f" ({'; '.join(bits)})" if bits else ""))
+        elif event in ("issues", "issue_comment", "release", "workflow_run"):
+            types = (cfg or {}).get("types") if isinstance(cfg, dict) else None
+            wf = (cfg or {}).get("workflows") if isinstance(cfg, dict) else None
+            label = event
+            if wf:
+                label += " of " + ", ".join(wf)
+            if types:
+                label += " (" + ", ".join(types) + ")"
+            out.append(label)
+        else:
+            out.append(event)
+    return out
+
+
+def pushes(text: str) -> list[str]:
+    """Where `git push` lines in the workflow file send commits."""
+    out = []
+    for p in re.findall(r"git push[^\n]*", text):
+        if re.search(r"refs/tags|TAG|\$major", p):
+            out.append("pushes a tag")
+        elif re.search(r"git push(\s+-u)?(\s+origin)?(\s+(HEAD|main|HEAD:main))?\s*(\|\||$)", p):
+            out.append("commits to `main`")
+        else:
+            out.append("pushes a branch")
+    return out
+
+
+def effects(text: str, perms: dict) -> list[str]:
+    """What a workflow changes outside its runner: git pushes in the file,
+    deploys and publishes, plus what its token may write (scripts it calls
+    use that token)."""
+    w = pushes(text)
+    if perms.get("pull-requests") == "write":
+        w.append("may open or comment on PRs")
+    if perms.get("issues") == "write":
+        w.append("may open or comment on issues")
+    if "deploy-pages" in text:
+        w.append("deploys GitHub Pages")
+    if "wrangler" in text and "deploy" in text:
+        w.append("deploys the Cloudflare Worker")
+    if "gh release create" in text or "release upload" in text:
+        w.append("publishes a GitHub release")
+    if "npm publish" in text:
+        w.append("publishes to npm")
+    if "mcp-publisher publish" in text:
+        w.append("publishes to the MCP Registry")
+    seen, out = set(), []
+    for x in w:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out or ["checks only"]
+
+
+def permissions(doc: dict) -> tuple[dict, str]:
+    """Merged token permissions (workflow level plus job level) and a label."""
+    top = doc.get("permissions")
+    merged = dict(top) if isinstance(top, dict) else {}
+    for job in (doc.get("jobs") or {}).values():
+        jp = job.get("permissions")
+        if isinstance(jp, dict):
+            for k, v in jp.items():
+                if v == "write" or k not in merged:
+                    merged[k] = v
+    if top is None and not merged:
+        return {}, "**not declared** (repository default)"
+    return merged, ", ".join(f"{k}: {v}" for k, v in sorted(merged.items()))
+
+
+def node_id(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]", "_", s)
+
+
+def build() -> str:
+    rows = []
+    for f in sorted(WF_DIR.glob("*.yml")):
+        text = f.read_text()
+        doc = yaml.safe_load(text)
+        on = doc.get(True, doc.get("on"))  # YAML 1.1 parses `on` as True
+        rows.append({
+            "file": f.name,
+            "name": doc.get("name", f.stem),
+            "triggers": triggers(on),
+            "perms": permissions(doc)[1],
+            "writes": effects(text, permissions(doc)[0]),
+            "jobs": list((doc.get("jobs") or {}).keys()),
+        })
+
+    lines = [
+        "# Workflows",
+        "",
+        "<!-- Generated by scripts/gen_workflow_dag.py from .github/workflows/. Do not edit by hand: run `python3 scripts/gen_workflow_dag.py`. CI fails when this file is stale. -->",
+        "",
+        f"The repository runs {len(rows)} GitHub Actions workflows. This page lists what starts each one and what it changes, read from the workflow files themselves. Runbooks for the scheduled bots are in [`../operations/`](../operations/).",
+        "",
+        "## Trigger and effect graph",
+        "",
+        "```mermaid",
+        "flowchart LR",
+    ]
+    trig_kinds = {}
+    effect_kinds = {}
+    for r in rows:
+        wid = "wf_" + node_id(r["file"])
+        lines.append(f'  {wid}["{r["name"]}"]')
+        for t in r["triggers"]:
+            kind = "schedule" if t.startswith("cron") else t.split(" ")[0]
+            tid = "t_" + node_id(kind)
+            trig_kinds[tid] = kind
+            lines.append(f"  {tid} --> {wid}")
+        for w in r["writes"]:
+            eid = "e_" + node_id(w)
+            effect_kinds[eid] = w
+            lines.append(f"  {wid} --> {eid}")
+    for tid, kind in sorted(trig_kinds.items()):
+        lines.append(f'  {tid}(["{kind}"])')
+    for eid, w in sorted(effect_kinds.items()):
+        lines.append(f'  {eid}[/"{w}"/]')
+    lines += ["```", "", "## Inventory", "", "| Workflow | File | Triggers | Token permissions | Effects | Jobs |", "|---|---|---|---|---|---|"]
+    for r in rows:
+        lines.append(
+            f"| {r['name']} | [`{r['file']}`](../../.github/workflows/{r['file']}) | "
+            f"{'<br>'.join(r['triggers'])} | {r['perms']} | {'<br>'.join(r['writes'])} | {', '.join(f'`{j}`' for j in r['jobs'])} |"
+        )
+    direct = [r for r in rows if "commits to `main`" in r["writes"]]
+    undeclared = [r for r in rows if r["perms"].startswith("**not declared")]
+    lines += [
+        "",
+        "## Workflows that commit to `main` directly",
+        "",
+        f"{len(direct)} workflows push commits to the default branch without a pull request. [ADR-0004](../adr/0004-protect-main-bots-via-prs.md) moves them to pull requests or a separate branch before `main` is protected.",
+        "",
+    ]
+    lines += [f"- {r['name']} (`{r['file']}`)" for r in direct]
+    lines += [
+        "",
+        "## Workflows without a permissions block",
+        "",
+        "These get the repository's default token permissions. Least-privilege practice is an explicit `permissions:` block on every workflow.",
+        "",
+    ]
+    lines += [f"- {r['name']} (`{r['file']}`)" for r in undeclared] or ["- None."]
+    lines += [
+        "",
+        "Effects are read from the workflow files: `git push` lines, deploy and publish steps, and the token's write permissions (the Python scripts a workflow calls use that token, so a write permission means the workflow may write there).",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="exit 1 if docs/architecture/workflows.md is stale")
+    a = ap.parse_args()
+    text = build()
+    if a.check:
+        current = OUT.read_text() if OUT.exists() else ""
+        if current != text:
+            print("::error title=Workflow docs stale::docs/architecture/workflows.md doesn't match .github/workflows/. Run: python3 scripts/gen_workflow_dag.py")
+            return 1
+        print("gen_workflow_dag: docs/architecture/workflows.md is current")
+        return 0
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(text)
+    print(f"gen_workflow_dag: {text.count(chr(10))} lines → {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

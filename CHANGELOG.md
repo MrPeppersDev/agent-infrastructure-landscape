@@ -1,0 +1,28 @@
+# Changelog
+
+User-visible changes to the website, MCP server, CLI, hosted MCP endpoint and AI stack check Action. Data updates are listed in the monthly dataset releases (`dataset-YYYY-MM` tags) and on [/changes](https://mrpeppersdev.github.io/agent-infrastructure-landscape/changes).
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releasable components use [Semantic Versioning](https://semver.org/): the Action (`vX.Y.Z` tags), `landscape-mcp` on npm, and the dataset (`data-vX.Y.Z`).
+
+## [Unreleased]
+
+### Changed
+- Code is licensed under Apache 2.0 (was stated as MIT with no licence file); data stays CC-BY-4.0. See [ADR-0002](docs/adr/0002-apache-2-for-code.md).
+
+### Added
+- `CONTRIBUTING.md` with a Definition of Done, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CODEOWNERS` and a pull-request template.
+- Architecture decision records in `docs/adr/` and a spec template in `docs/specs/`.
+- Product definition (`docs/product/PRODUCT.md`: personas, non-goals, success metrics), roadmap with a dependency graph and plan history (`docs/product/ROADMAP.md`), and the first competitor scan.
+- Architecture overview with diagrams (`docs/architecture/ARCHITECTURE.md`) and a workflow inventory generated from the workflow files (`docs/architecture/workflows.md`, checked in CI).
+
+### Changed (bots)
+- The release-watch bot opens an intake issue only for agent-infrastructure releases: release wording in the title, a model, API, agent or tool in the post, no customer stories or partnerships, and nothing older than 30 days. 37 off-topic issues it had opened were closed.
+
+- The staleness bot reports a GitHub repository that returns 404 as "repository not found" instead of inventing a 1,460-day gap, and asks first whether the repo moved.
+
+### Security
+- The `validate` and `Notify IndexNow` workflows declare read-only token permissions instead of inheriting the repository default.
+
+## Earlier changes
+
+Changes before 2026-11-30 are recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md) and in the merged pull requests.

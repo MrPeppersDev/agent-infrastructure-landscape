@@ -1,5 +1,7 @@
 # Plan
 
+> **Superseded on 2026-11-30.** This document is kept for history and is no longer updated. Current plan: docs/product/ROADMAP.md and docs/HANDOFF.md. Process: CONTRIBUTING.md and docs/adr/.
+
 Operational dashboard. Single-page answer to "what's the state of this
 project and what's happening next?" Replaces the prior build-phase
 PLAN.md (preserved in git history if you want the archaeology).

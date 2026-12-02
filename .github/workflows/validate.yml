@@ -21,6 +21,10 @@ on:
   pull_request:
     branches: [main]
 
+# Least privilege: these jobs only read the repository.
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -30,15 +34,21 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install Python dependencies
-        run: pip install beautifulsoup4
+        run: pip install beautifulsoup4 pyyaml
       - name: Run validate.py
         run: make validate
+      - name: Workflow docs are current (docs/architecture/workflows.md)
+        run: python3 scripts/gen_workflow_dag.py --check
       - name: OpenDigger fixture regression (#150)
         run: python3 scripts/test_fetch_opendigger.py
       - name: Repo-health fixtures reproduce expected.json (#365)
         run: python3 scripts/test_fetch_repo_health.py
       - name: Capability sweep parser and maxima refresh (#128)
         run: python3 scripts/test_capability_sweep.py
+      - name: Release-watch filter rejects off-topic posts
+        run: python3 scripts/test_model_release_watch.py
+      - name: Staleness checker and issue bodies
+        run: python3 scripts/test_check_staleness.py
       - name: Contradiction lint (report only)
         run: |
           python3 scripts/lint_contradictions.py --json /tmp/lint.json | tee -a "$GITHUB_STEP_SUMMARY"

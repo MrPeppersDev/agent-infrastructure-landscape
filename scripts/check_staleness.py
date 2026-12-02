@@ -267,6 +267,36 @@ class GitHubAPIError(Exception):
     pass
 
 
+NOT_FOUND_SIGNAL = (
+    "repository not found (HTTP 404 from the GitHub API): it moved, was renamed, "
+    "went private or was deleted"
+)
+
+
+def not_found_entry(rec: dict, repo_url: str) -> dict:
+    """Flag for a row whose GitHub repo returns 404. No day count: the last
+    commit is unknown, and the first thing to check is whether it moved."""
+    return {
+        "id": rec.get("id"),
+        "name": rec.get("name"),
+        "repo": repo_url,
+        "last_commit": "unknown",
+        "days_since": None,
+        "severity": "not-found",
+        "signal": NOT_FOUND_SIGNAL,
+    }
+
+
+SEVERITY_RANK = {"not-found": 0, "abandoned": 1, "stale": 2}
+
+
+def sort_key(r: dict) -> tuple:
+    """Not-found first (needs a URL check), then abandoned, then stale;
+    within a severity, the longest-quiet first."""
+    days = r.get("days_since")
+    return (SEVERITY_RANK.get(r["severity"], 9), -(days if isinstance(days, int) else 0))
+
+
 def fetch_latest_commit(
     owner: str,
     repo: str,
@@ -440,20 +470,13 @@ def run(args: argparse.Namespace) -> int:
                 msg = str(e)
                 errors.append({"id": rec.get("id"), "repo": repo_url, "error": msg})
                 partial = True
-                # "repo-not-found" is itself a strong abandonment signal —
-                # treat as max-severity so it surfaces.
+                # A 404 means the repository moved, was renamed, went private
+                # or was deleted. It is reported as its own severity with no
+                # day count: the last commit date is unknown, so inventing
+                # one ("1460 days") would mislabel live projects whose repo
+                # simply moved (e.g. microsoft/agent-framework, 2026-11-18).
                 if msg.startswith("repo-not-found"):
-                    flagged.append(
-                        {
-                            "id": rec.get("id"),
-                            "name": rec.get("name"),
-                            "repo": repo_url,
-                            "last_commit": "unknown",
-                            "days_since": args.threshold_abandoned * 2,
-                            "severity": "abandoned",
-                            "signal": "repo-not-found (404 from GitHub API)",
-                        }
-                    )
+                    flagged.append(not_found_entry(rec, repo_url))
                 continue
 
         if last_commit is None:
@@ -481,11 +504,7 @@ def run(args: argparse.Namespace) -> int:
             # a tick between calls to be a good neighbour.
             time.sleep(args.sleep)
 
-    # Sort: most-stale-first, with abandoned bubbling above stale.
-    severity_rank = {"abandoned": 0, "stale": 1}
-    flagged.sort(
-        key=lambda r: (severity_rank.get(r["severity"], 9), -r["days_since"])
-    )
+    flagged.sort(key=sort_key)
 
     capped = flagged[: args.max_emit] if args.max_emit and args.max_emit > 0 else flagged
 
@@ -500,6 +519,7 @@ def run(args: argparse.Namespace) -> int:
         "flagged_total": len(flagged),
         "flagged_stale": sum(1 for r in flagged if r["severity"] == "stale"),
         "flagged_abandoned": sum(1 for r in flagged if r["severity"] == "abandoned"),
+        "flagged_not_found": sum(1 for r in flagged if r["severity"] == "not-found"),
         "emitted_count": len(capped),
         "max_emit": args.max_emit,
         "errors": errors,
