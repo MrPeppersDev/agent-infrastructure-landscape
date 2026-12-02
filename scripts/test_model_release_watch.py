@@ -59,6 +59,11 @@ REJECT = [  # closed 2026-11-30 as out of scope
     "GPT-6 models demonstrate intrinsic protein-design capabilities",
     "Clay helps sales teams win with Codex and ChatGPT",
     "Instagram for TV Comes to India, Introducing New Ways to Watch Reels Together",
+    # filed 2026-11-30 / 12-01, closed 2026-12-02
+    "We're rolling out a new model training control for Search Services History.",
+    "‘KING’ Shah Rukh Khan at House of Instagram: Storytelling Lessons, Creative Risk",
+    "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
+    "New Ways to Find, Start, and Join Communities on Threads",
 ]
 
 ACCEPT = [  # kept open: model, API, agent and open-source releases
@@ -68,6 +73,7 @@ ACCEPT = [  # kept open: model, API, agent and open-source releases
     "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips",
     "NVIDIA Expands Open Source Commitment With OpenShell Donation and New AI Infrastructure",
     "Introducing Muse in the UK: A Personal AI Agent You Control",
+    "NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks",
 ]
 
 

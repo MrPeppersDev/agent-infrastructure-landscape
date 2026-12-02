@@ -53,10 +53,10 @@ RELEASE_KEYWORDS = [
     r"\bintroducing\b",
     r"\blaunch(ing|ed|es)?\b",
     r"\brelease(d|s|ing)?\b",
-    r"\bannouncing\b",
+    r"\bannounc(ing|es)\b",
     r"\bavailable now\b",
     r"\bnow available\b",
-    r"\bnew model\b",
+    r"\bnew model\b(?! training)",
     r"\bnew (frontier|reasoning|coding|vision|embedding|multimodal) model\b",
     r"\bunveils?\b",
     MODEL_NAME,
@@ -65,12 +65,12 @@ RELEASE_KEYWORDS = [
 KEYWORD_RE = re.compile("|".join(RELEASE_KEYWORDS), re.IGNORECASE)
 RELEVANT_RE = re.compile(
     r"\b(models?|api|apis|sdks?|agents?|agentic|frameworks?|open[- ]weights?|weights|mcp|embeddings?|"
-    r"inference|fine[- ]?tun\w*|developers?|toolkits?|tools?|benchmarks?|evals?|evaluations?|reasoning|"
+    r"inference|fine[- ]?tun\w*|developers?|toolkits?|tools?|benchmarks?|bench|evals?|evaluations?|reasoning|"
     r"retrieval|open[- ]source)\b|" + MODEL_NAME,
     re.IGNORECASE,
 )
 NOT_A_RELEASE_RE = re.compile(
-    r"\b(helps?|helping|sees|delivers|demonstrat\w*|customers?|case stud(y|ies)|webinars?|partnerships?|"
+    r"\b(helps|helping|sees|delivers|demonstrat\w*|customers?|case stud(y|ies)|webinars?|partnerships?|"
     r"partners? with|highlights|summit|how \S+( \S+)? (uses|built))\b",
     re.IGNORECASE,
 )
