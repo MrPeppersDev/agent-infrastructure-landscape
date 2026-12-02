@@ -1,0 +1,206 @@
+[
+ {
+  "id": "alter-ego-cafe-boon--cloudalterego-cafeboon-com",
+  "verified": true,
+  "lifecycle": "active",
+  "lifecycle_note": "",
+  "lifecycle_citation": "https://alterego.cafeboon.com/docs/",
+  "record": {
+   "url": "https://alterego.cafeboon.com"
+  },
+  "taxonomy": {
+   "storage": [
+    {
+     "value": "file",
+     "primary": true,
+     "reason": "file \u2014 plain Markdown files in the user's own cloud storage (OneDrive, SharePoint, Google Drive, Dropbox, GitHub, Azure DevOps, Azure Blob or S3)"
+    }
+   ],
+   "retrieval": [
+    {
+     "value": "injection",
+     "primary": true,
+     "reason": "injection \u2014 at the start of a chat the assistant calls start and loads rules, profile, contexts and playbooks"
+    }
+   ],
+   "persistence": [
+    {
+     "value": "cross-session",
+     "primary": true,
+     "reason": "cross-session \u2014 one persistent memory for every AI chat"
+    }
+   ],
+   "update": [
+    {
+     "value": "agent-controlled",
+     "primary": true,
+     "reason": "agent-controlled \u2014 the assistant adds a journal line after every answer and saves rules with a remember tool"
+    }
+   ],
+   "unit": [
+    {
+     "value": "file",
+     "primary": true
+    },
+    {
+     "value": "profile",
+     "primary": false
+    },
+    {
+     "value": "episode",
+     "primary": false
+    },
+    {
+     "value": "procedure",
+     "primary": false
+    }
+   ],
+   "governance": [
+    {
+     "value": "editable",
+     "primary": true
+    },
+    {
+     "value": "user-controllable",
+     "primary": false
+    },
+    {
+     "value": "auditable",
+     "primary": false
+    }
+   ],
+   "conflict": [
+    {
+     "value": "n/a",
+     "primary": true,
+     "reason": "n/a \u2014 not stated on the product's pages (checked 2026-12-02)"
+    }
+   ]
+  },
+  "updates": [
+   {
+    "cell": "mcp-support",
+    "old": "",
+    "new": "yes \u2014 remote MCP server at alterego.cafeboon.com/mcp (OAuth 2.1 with PKCE); listed in the official MCP Registry as com.cafeboon/alter-ego",
+    "citation": "https://alterego.cafeboon.com/get-started.html",
+    "confidence": "high"
+   },
+   {
+    "cell": "protocol-support",
+    "old": "",
+    "new": "mcp-server",
+    "citation": "https://alterego.cafeboon.com/get-started.html",
+    "confidence": "high"
+   },
+   {
+    "cell": "pricing",
+    "old": "",
+    "new": "Free during the beta; no contract",
+    "citation": "https://alterego.cafeboon.com/trust.html",
+    "confidence": "high"
+   },
+   {
+    "cell": "links",
+    "old": "",
+    "new": "alterego.cafeboon.com \u00b7 alterego.cafeboon.com/docs \u00b7 alterego.cafeboon.com/trust.html",
+    "citation": "https://alterego.cafeboon.com/docs/",
+    "confidence": "high"
+   }
+  ]
+ },
+ {
+  "id": "enterprise-ego--enterpriseego-cafeboon-com",
+  "verified": true,
+  "lifecycle": "active",
+  "lifecycle_note": "",
+  "lifecycle_citation": "https://enterpriseego.cafeboon.com/docs",
+  "taxonomy": {
+   "storage": [
+    {
+     "value": "file",
+     "primary": true,
+     "reason": "file \u2014 a standard folder structure of files in the company's own storage (OneDrive, SharePoint, Google Drive, Dropbox, Azure, S3, GitHub, MinIO)"
+    }
+   ],
+   "retrieval": [
+    {
+     "value": "agentic",
+     "primary": true,
+     "reason": "agentic \u2014 the AI reads an index file first and follows the folders, with open_context, search, read_file and read_conversation tools"
+    }
+   ],
+   "persistence": [
+    {
+     "value": "cross-session",
+     "primary": true,
+     "reason": "cross-session \u2014 session summaries are written so a next session can continue, and archived material is not deleted"
+    }
+   ],
+   "update": [
+    {
+     "value": "hybrid",
+     "primary": true,
+     "reason": "hybrid \u2014 chats are collected through the AI vendors' official admin APIs, and the AI adds journal lines, preferences and session summaries through the connector"
+    }
+   ],
+   "unit": [
+    {
+     "value": "episode",
+     "primary": true
+    },
+    {
+     "value": "profile",
+     "primary": false
+    },
+    {
+     "value": "summary",
+     "primary": false
+    },
+    {
+     "value": "skill",
+     "primary": false
+    }
+   ],
+   "governance": [
+    {
+     "value": "user-controllable",
+     "primary": true
+    },
+    {
+     "value": "editable",
+     "primary": false
+    }
+   ],
+   "conflict": [
+    {
+     "value": "n/a",
+     "primary": true,
+     "reason": "n/a \u2014 not stated on the product's pages (checked 2026-12-02)"
+    }
+   ]
+  },
+  "updates": [
+   {
+    "cell": "mcp-support",
+    "old": "",
+    "new": "yes \u2014 MCP server at enterpriseego.cafeboon.com/mcp; users need an assigned role",
+    "citation": "https://enterpriseego.cafeboon.com/docs",
+    "confidence": "high"
+   },
+   {
+    "cell": "protocol-support",
+    "old": "",
+    "new": "mcp-server",
+    "citation": "https://enterpriseego.cafeboon.com/docs",
+    "confidence": "high"
+   },
+   {
+    "cell": "pricing",
+    "old": "",
+    "new": "Starter \u20ac49/mo (up to 50 AI accounts); Business \u20ac199/mo (up to 250); Enterprise on request; \u20ac250 one-off setup; first 2 months free; excl. VAT",
+    "citation": "https://enterpriseego.cafeboon.com/pricing",
+    "confidence": "high"
+   }
+  ]
+ }
+]
