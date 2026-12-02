@@ -25,7 +25,7 @@ name: Section audit
 
 on:
   schedule:
-    # Tuesdays 14:00 UTC. cron syntax: minute hour day-of-month month day-of-week
+    # Tuesdays and Fridays 14:00 UTC. cron syntax: minute hour day-of-month month day-of-week
     - cron: '0 14 * * 2,5'
   workflow_dispatch:
     inputs:

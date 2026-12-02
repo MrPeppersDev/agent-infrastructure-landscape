@@ -1,13 +1,14 @@
 # Event-driven model release watch (Phase 2 / Gate 8 — issue #102).
 #
-# Every 30 minutes, poll the vendor RSS/Atom feeds listed in data/_feeds.yml.
-# Each previously-unseen entry whose title or summary matches the
-# release-keyword regex opens an intake issue labelled `intake` +
-# `intake-release-watch`. The existing intake-research.yml workflow takes
+# Every 2 hours (at :17), poll the vendor RSS/Atom feeds listed in
+# data/_feeds.yml. Each previously-unseen entry that passes the filter in
+# scripts/model_release_watch.py (release wording in the title, an
+# agent-infrastructure term, not a customer story, under 30 days old) opens
+# an intake issue labelled `intake` + `intake-release-watch`. The existing intake-research.yml workflow takes
 # over from there (enrichment + draft PR).
 #
 # Architectural note: the gate's "event-driven" half is implemented as a
-# 30-minute poll. Most vendor releases sit on a blog feed for hours before
+# 2-hour poll. Most vendor releases sit on a blog feed for hours before
 # downstream tools see them, so this cadence is event-driven in practice
 # while staying well under GitHub Actions free-tier limits.
 #

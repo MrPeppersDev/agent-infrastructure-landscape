@@ -15,6 +15,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 - Product definition (`docs/product/PRODUCT.md`: personas, non-goals, success metrics), roadmap with a dependency graph and plan history (`docs/product/ROADMAP.md`), and the first competitor scan.
 - Architecture overview with diagrams (`docs/architecture/ARCHITECTURE.md`) and a workflow inventory generated from the workflow files (`docs/architecture/workflows.md`, checked in CI).
 
+### Added (operations)
+- `docs/operations/RUNBOOK.md`: how to see what the bots are doing, the incidents seen so far with fixes, and one entry per scheduled bot.
+- `scripts/carry_intake_branch.py` copies a bot-researched record onto current `main` when the bot couldn't open its PR.
+
 ### Changed (bots)
 - The release-watch bot opens an intake issue only for agent-infrastructure releases: release wording in the title, a model, API, agent or tool in the post, no customer stories or partnerships, and nothing older than 30 days. 37 off-topic issues it had opened were closed.
 
