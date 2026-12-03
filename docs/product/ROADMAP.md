@@ -28,7 +28,7 @@ Owner key: **M** = maintainer (needs an account, a setting or a decision only th
 | R11 | Analytics: set `CF_BEACON_TOKEN`; record baselines in `PRODUCT.md` | M, then C | Code merged (#416) | — | [PRODUCT.md](PRODUCT.md#success-metrics) |
 | R12 | User research: 5 interviews and an on-site prompt | C + M | Interview guide and survey proposal drafted 2026-12-02; interviews need the maintainer's go-ahead | — | [PRODUCT.md](PRODUCT.md#research-plan) |
 | R13 | Runbooks for the 12 scheduled bots | C | **Done** 2026-12-02 | R2 | [`RUNBOOK.md`](../operations/RUNBOOK.md) |
-| R14 | Retrospective specs for the 10 product areas | C | 3 of 10 done (stack check, stack planner, choosers); 7 to go | R2 | [`docs/specs/`](../specs/README.md) |
+| R14 | Retrospective specs for the 10 product areas | C | 7 of 10 done (stack check, planner, choosers, MCP server and hosted endpoint, CLI, data pipeline, website); left: catalog silos, the bots, cost calculators | R2 | [`docs/specs/`](../specs/README.md) |
 | R15 | SPDX licence headers and a CI check | C | **Done** 2026-12-03 (`scripts/check_spdx.py`); full REUSE compliance (licence files per folder) not done | R2 | [ADR-0002](../adr/0002-apache-2-for-code.md) |
 | R16 | Publish `landscape-mcp` 1.0.1 (Apache-2.0, current tools) | M | Waiting on npm account recovery | R2 | `publish-mcp.yml` |
 

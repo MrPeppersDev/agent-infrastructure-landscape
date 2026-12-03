@@ -12,4 +12,8 @@ Copy [`TEMPLATE.md`](TEMPLATE.md), take the next number, open a PR with status `
 | [0002](0002-stack-check.md) | Stack check (web, MCP, CLI, AI stack check Action), retrospective | shipped |
 | [0004](0004-stack-planner.md) | Stack planner (web `/build`, MCP `plan_stack`, CLI `landscape stack`, blueprints), retrospective | shipped |
 | [0005](0005-choosers.md) | Single-layer choosers and alternatives (web, MCP, CLI), retrospective | shipped |
+| [0007](0007-mcp-server.md) | MCP server (local stdio server, silo scoping, hosted endpoint), retrospective | shipped |
+| [0008](0008-cli.md) | Command-line interface (`landscape` CLI), retrospective | shipped |
+| [0009](0009-data-pipeline.md) | Catalog data pipeline: `make build`, 8 validation gates, contradiction lint, apply scripts, stack index, validate workflow, retrospective | shipped |
+| [0010](0010-website-and-exports.md) | Website and exports: SvelteKit site, build chain, static API and feeds, Pages deploy, PR checks, retrospective | shipped |
 | — | More retrospective specs for features shipped before 2026-11-30 are being written | — |

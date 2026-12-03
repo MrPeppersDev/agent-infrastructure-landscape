@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 
 ### Fixed
 - Generated `stack.yml` files, blueprints, the coding-agent context pack and `/build` no longer say `npx landscape check`. The CLI isn't on npm, and the npm package named `landscape` is an unrelated project. They now point to the web stack check, the `check_stack` MCP tool and the GitHub Action.
+- The MCP and CLI READMEs list every tool and command (they described 13 of 26 tools and 12 of 25 commands), no longer quote stale catalog counts, and a test keeps them in step with the code. The server and CLI report the version from their package.json.
 - General-purpose packages no longer map to one specific product: `torch`/`pytorch` (was FSDP), `huggingface-hub` (was the Hugging Face Embeddings API), `ray` (was Ray Train), `google-cloud-aiplatform` (was Vertex AI Training). They're listed under `exclude` in `taxonomy/package-aliases.json`. Found in the first live Stacks in use sample.
 - The official model SDKs now map to their model families in the stack check (`openai` → OpenAI GPT family, `anthropic` → Claude, `google-genai` → Gemini, `mistralai` → Mistral); `openai` used to map to OpenAI Embeddings.
 

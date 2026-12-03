@@ -35,7 +35,7 @@ One editorial voice on every page, README and PR:
 ```sh
 make build      # reconcile → derive v1.1.0 cells → edges → citations → render landscape.html → data/stack-index.json
 make validate   # 8 gates (~25 s). Gate 2 requires JSON == render→extract→reconcile round-trip, byte for byte
-make lint       # contradiction lint (oss-conflict, acquired-year, truncated, bare-citation, blank-taxonomy); keep at 0
+make lint       # contradiction lint, 9 checks (oss-conflict, acquired-year, truncated, bare-citation, bad-citation, blank-taxonomy, stars-in-prose, edge-midword, edge-verification-old); keep at 0
 make history    # data/history.json from git (needs full history: git fetch --unshallow)
 make action     # regenerate action/dist/stack-check.mjs from mcp/src/stack-check.ts (CI checks it's current)
 ```
