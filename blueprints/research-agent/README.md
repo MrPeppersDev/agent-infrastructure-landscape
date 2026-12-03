@@ -116,7 +116,7 @@ Lifecycle: active · catalog record verified 2026-10-27 · vendor: https://www.l
 
 ## Foundation model: [OpenAI GPT family (GPT-5 / GPT-4o / o3 / o4)](https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/openai-gpt-family-gpt-5-gpt-4o-o3-o4--openai-com)
 
-Lifecycle: active · catalog record verified 2026-10-31 · vendor: https://openai.com/index/introducing-gpt-5/
+Lifecycle: active · catalog record verified 2026-11-03 · vendor: https://openai.com/index/introducing-gpt-5/
 
 | Item | Value |
 |---|---|

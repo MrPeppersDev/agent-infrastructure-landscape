@@ -398,7 +398,7 @@ export function planStack(ctx: ComposerContext, answers: StackAnswers): StackPla
       role: l.role,
       pick,
       pickUnconfirmed,
-      whyNot: pick ? whyNot(pick, rest.slice(0, 2), excluded) : [],
+      whyNot: pick ? whyNot(pick, rest.slice(0, 2), excluded, lid !== 'model') : [],
       exit: pick ? exitPath(pick.item, rest, ctx.migrations, { ctx, recById, layer: lid, picked: picked.filter((p) => p.item.id !== pick!.item.id), workload: { ...DEFAULT_STACK_WORKLOAD, ...(a.workload ?? {}) } }) : null,
       poolSize: pool.length,
       excludedCount: excluded.length
@@ -444,7 +444,17 @@ function ecosystem(edges: CompatEdge[]): Map<string, number> {
   return new Map([...sets].map(([k, v]) => [k, v.size]));
 }
 
-function whyNot(pick: Scored, ranked: Scored[], excluded: { item: ChooserItem; why: Exclusion }[]): WhyNot[] {
+/** Which rule put `pick` ahead of `r` when their scores tie, in the order
+ * byScoreThenDepth applies them: documentation depth, then adoption (not for
+ * model families), then name. */
+export function tiebreakReason(pick: Scored, r: Scored, adoption: boolean): string {
+  const DEPTH = ['listed', 'standard', 'full'];
+  if ((pick.item.depth ?? 0) !== (r.item.depth ?? 0)) return `documentation depth (${DEPTH[pick.item.depth ?? 0]} vs ${DEPTH[r.item.depth ?? 0]})`;
+  if (adoption && (pick.item.stars ?? 0) !== (r.item.stars ?? 0)) return `adoption (${pick.item.stars ?? '—'} vs ${r.item.stars ?? '—'} GitHub stars)`;
+  return 'name order';
+}
+
+function whyNot(pick: Scored, ranked: Scored[], excluded: { item: ChooserItem; why: Exclusion }[], adoption = true): WhyNot[] {
   const out: WhyNot[] = [];
   const pickCats = new Set(pick.reasons.map(category));
   for (const r of ranked) {
@@ -460,7 +470,7 @@ function whyNot(pick: Scored, ranked: Scored[], excluded: { item: ChooserItem; w
       text: r.score > pick.score && r.unconfirmed.length
         ? `Scores higher (${r.score} vs ${pick.score}), but a must-have is unconfirmed, so it ranks below systems that confirm all of them`
         : r.score === pick.score
-          ? `Tied on fit (score ${r.score}); ${pick.item.name} ranks first on the tiebreaker, adoption (${pick.item.stars ?? '—'} vs ${r.item.stars ?? '—'} GitHub stars)`
+          ? `Tied on fit (score ${r.score}); ${pick.item.name} ranks first on the tiebreaker, ${tiebreakReason(pick, r, adoption)}`
           : `Score ${r.score} vs ${pick.score} for ${pick.item.name}`
     });
     out.push({ id: r.item.id, name: r.item.name, because });
