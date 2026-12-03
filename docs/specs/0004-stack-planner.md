@@ -171,7 +171,7 @@ flowchart LR
 - `stack.yml` records language, hosting, `oss` and `mcp`, but not `compliance`, `avoid` or the workload. A plan rebuilt from the file pins every component, so picks hold, but the requirements behind them are lost.
 - The web page doesn't put `pin`, `avoid` or the workload in the URL, so those can't be shared as a link. The CLI has no `--layers` or `--workload`, and the hosted endpoint's published schema doesn't list `layers`.
 - The cost estimate covers published prices only. Self-hosting is a labelled range from assumptions, not a quote.
-- The "tied on fit" why-not text always names adoption (GitHub stars) as the tiebreaker, even when documentation depth or name decided it, and for the model layer, where stars are not used.
+- Fixed 2026-12-03 (#510): the "tied on fit" why-not text used to name adoption as the tiebreaker even when documentation depth or name decided it. It now names the rule that applied.
 
 ## Success metrics
 
