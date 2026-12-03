@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toItem, type ChooserItem } from './chooser.js';
 import { setAliases } from './compat.js';
-import { planStack, slimPlan, toOpml, PRODUCTS, LAYER_BY_ID, type ProductType, type StackAnswers } from './composer.js';
+import { tiebreakReason, planStack, slimPlan, toOpml, PRODUCTS, LAYER_BY_ID, type ProductType, type StackAnswers } from './composer.js';
 import { procurementSheet, sheetToCsv, sheetToMarkdown } from './procurement.js';
 import { checkManifest, parseManifest } from './stack-check.js';
 import { contextPack, answersFromStackYaml } from './context-pack.js';
@@ -204,6 +204,15 @@ for (const product of Object.keys(PRODUCTS) as ProductType[]) {
     const managedOnly = plan.layers.filter((l) => l.pick && /^managed[- ]only/i.test((recs.get(l.pick.item.id) as { cells: Record<string, { value?: string }> } | undefined)?.cells.deployment?.value ?? ''));
     ok(managedOnly.length === 0, `${product} self-hosted: no managed-only pick (${managedOnly.map((l) => l.pick!.item.name).join(', ')})`);
   }
+}
+
+// --- the why-not text names the tiebreaker that actually applied -----------
+{
+  const mk = (name: string, depth: 0 | 1 | 2, stars: number | null) => ({ score: 5, reasons: [], unconfirmed: [], item: { ...items[0], name, depth, stars } }) as never;
+  ok(/^documentation depth \(full vs standard\)$/.test(tiebreakReason(mk('A', 2, 10), mk('B', 1, 9000), true)), 'tie broken on depth says depth, not stars');
+  ok(/^adoption \(500 vs 20 GitHub stars\)$/.test(tiebreakReason(mk('A', 1, 500), mk('B', 1, 20), true)), 'same depth: adoption, with both star counts');
+  ok(tiebreakReason(mk('A', 1, 500), mk('B', 1, 20), false) === 'name order', 'model families never cite stars');
+  ok(tiebreakReason(mk('A', 1, null), mk('B', 1, null), true) === 'name order', 'nothing to compare: name order');
 }
 
 if (failures) {
