@@ -222,6 +222,14 @@ try {
   await go('/stacks');
   check('/stacks renders the production write-ups', (await page.locator('#production').count()) === 1 && (await page.locator('main table tbody tr').count()) > 3);
   check('/stacks shows the sample or the not-available note', (await page.locator('#by-layer').count()) === 1 || (await page.locator('p.none').count()) >= 1);
+  // Vendor page (spec 0006): rules, corrections and a badge snippet that follows the typed id.
+  await go('/vendors');
+  check('/vendors has listing, sources, corrections and badge sections and links /submit', (await page.locator('#listing, #sources, #corrections, #badge').count()) === 4 && (await page.locator('main a[href$="/submit"]').count()) >= 1);
+  await page.fill('main input', 'https://example.test/systems/Mem0--mem0-ai');
+  const badgeMd = await page.locator('#badge-md').innerText();
+  const badgeHtml = await page.locator('#badge-html').innerText();
+  check('/vendors badge snippets follow the typed id', /\/systems\/mem0--mem0-ai\)$/.test(badgeMd.trim()) && badgeHtml.includes('/systems/mem0--mem0-ai"'), badgeMd.slice(-60));
+  check('/vendors loads no third-party image', (await page.locator('main img').count()) === 0);
   await go('/status');
   check('/status renders (bot table, or the not-available note in local builds)', (await page.locator('table tbody tr').count()) > 5 || (await page.locator('p.none').count()) === 1);
   // #399: /changes#ids= shows one stack's changes.

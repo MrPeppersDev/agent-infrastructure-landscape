@@ -93,6 +93,7 @@
         { path: '/data', label: 'Data & API' },
         { path: '/status', label: 'Bot status' },
         { path: '/submit', label: 'Submit a system' },
+        { path: '/vendors', label: 'For vendors' },
         { path: '/about', label: 'About' }
       ]
     }

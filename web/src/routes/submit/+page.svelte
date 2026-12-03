@@ -1,5 +1,6 @@
 <script lang="ts">
   import SeoHead from '$lib/components/SeoHead.svelte';
+  import { base } from '$app/paths';
 
   // /submit — system-intake form (issue #28).
   //
@@ -153,7 +154,8 @@
     <p class="lede">
       Spotted a system the catalog is missing? Fill this form and we'll
       open a pre-filled GitHub Issue with your submission. A curator
-      will verify and slot it into the next ingestion round.
+      will verify and slot it into the next ingestion round. Listing your
+      own product? <a href="{base}/vendors">How listing works for vendors</a>.
     </p>
     <p class="note">
       No login required for the form itself — but the final step opens a
