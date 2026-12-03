@@ -511,7 +511,7 @@ export function auditStack(matched) {
     const licences = bucketOrder.filter((b) => buckets.has(b)).map((b) => buckets.get(b));
     const yaml = [
         '# Stack detected from your manifest by the AI Agent Infrastructure Landscape (stack audit).',
-        '# Check it any time: npx landscape check stack.yml, or the "AI stack check" GitHub Action.',
+        '# Check it any time: paste it into https://mrpeppersdev.github.io/agent-infrastructure-landscape/check, or use the "AI stack check" GitHub Action.',
         'version: 1',
         'components:'
     ];

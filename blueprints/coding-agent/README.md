@@ -288,6 +288,6 @@ Download the same sheet as CSV from [/build](https://mrpeppersdev.github.io/agen
 
 ## Files
 
-- `stack.yml`: check it with `npx landscape check stack.yml` or the "AI stack check" GitHub Action.
+- `stack.yml`: check it by pasting it into https://mrpeppersdev.github.io/agent-infrastructure-landscape/check, or with the "AI stack check" GitHub Action.
 - `stack.self-hosted.yml`: the self-hosted variant.
 - `docker-compose.yml`: a starter for the self-hosted variant.
