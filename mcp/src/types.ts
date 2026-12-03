@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // MCP server type definitions for the AI agent infrastructure landscape.
 //
 // SINGLE SOURCE OF TRUTH: web/src/lib/types.ts. This file is a verbatim

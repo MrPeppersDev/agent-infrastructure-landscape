@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Tests for vector-costs.ts against data/pricing/vector.json.
 // Run: npm run build && node dist/test-vector-costs.js
 import { readFileSync } from 'node:fs';

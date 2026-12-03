@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Path B / Bucket-1: Recent method papers — deep-fill.
 
 For every non-quintet (desc/type/pros/cons/links) cell in the

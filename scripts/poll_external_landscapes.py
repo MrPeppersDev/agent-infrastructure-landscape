@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Phase 5 — standing external-landscape poller (issue #151).
 
 Runs monthly via .github/workflows/external-landscape-diff.yml. For each

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 audit_tiers.py — claim-tier provenance audit over data/landscape.json
 

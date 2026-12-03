@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the co-citation + bibliographic-coupling map (issue #45, T2-2).
 //
 // Bibliometric staple since Henry Small 1973 ("Co-Citation in the Scientific

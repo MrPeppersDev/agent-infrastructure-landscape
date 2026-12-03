@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Whole-stack cost estimate: published list prices (data/pricing/stack.json
 // for models and metered services, plus data/pricing/memory.json and
 // vector.json) applied to one agent workload, for the components a stack

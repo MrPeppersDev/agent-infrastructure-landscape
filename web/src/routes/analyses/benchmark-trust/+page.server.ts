@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Prerendered loader for the benchmark-trust leaderboard (issue #42).
 //
 // Pure pivot of bundled landscape.json — no network in this view.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time loader for /analyses/trajectory (issues #34, #47).
 //
 // Ships records + edges + detected lineages so the page can do the

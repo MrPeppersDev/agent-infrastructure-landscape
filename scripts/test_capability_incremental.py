@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Regression tests for scripts/cron_capability_incremental.py: only cells
 with cited benchmark data open a review PR (#500–#505 were no-op pins).
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Every /best/* page is scoped to a product family and lists only rows from
 // it (issue #323). Run: npx tsx web/scripts/test-best-of.ts
 import { readFileSync } from 'node:fs';

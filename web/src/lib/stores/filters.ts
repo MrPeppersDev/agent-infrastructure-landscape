@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Faceted filter state. The shape is a Set per facet — every selected
 // value within a facet is OR'd, and the facets themselves are AND'd. An
 // empty Set means "this facet imposes no constraint".

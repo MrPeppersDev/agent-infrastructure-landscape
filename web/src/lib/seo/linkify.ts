@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Linkify catalog-system names mentioned in long-form prose so that
 // findings (and similar narrative pages) gain "for free" internal links
 // to /systems/[slug] without anyone hand-curating them.

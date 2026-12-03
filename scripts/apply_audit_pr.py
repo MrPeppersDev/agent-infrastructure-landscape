@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 apply_audit_pr.py — open a draft PR for an audit run's proposals.
 

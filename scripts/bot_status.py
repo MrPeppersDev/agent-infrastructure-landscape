@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 bot_status.py — last run and last success of every GitHub Actions workflow,
 for the public /status page (product review, 2026-10-30: "a public

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Round-15 row generator (3 passes).
 
 Pass A: Foundation models (substrate reference) — ~10-15 rows.

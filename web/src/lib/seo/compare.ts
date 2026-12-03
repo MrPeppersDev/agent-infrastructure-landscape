@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Comparison-pair mining for /compare/[pair].
 //
 // Two sources of pairs:

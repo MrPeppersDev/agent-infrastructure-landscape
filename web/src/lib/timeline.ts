@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the /timeline view (issue #13).
 //
 // The chart is a stacked bar histogram of "when systems were created" bucketed

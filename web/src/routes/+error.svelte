@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // App-level error page. Replaces the old hand-authored static/404.html:
   // with the adapter-static SPA fallback (build/404.html, see

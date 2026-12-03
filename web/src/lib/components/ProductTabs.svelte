@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Product-family switcher (taxonomy/families.json). Each family is a
   // self-contained sub-catalog; this bar is the primary way to pick one.

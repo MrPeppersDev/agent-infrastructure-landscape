@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /api/stacks-in-use.json — the "Stacks in use" sample and production
 // write-ups (spec 0003, R12). Prerendered at deploy.
 import { json } from '@sveltejs/kit';

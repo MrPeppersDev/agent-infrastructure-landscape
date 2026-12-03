@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the eval-gap analysis view (issue #40, T1-2).
 //
 // The eval gap is the next frontier after observability. LangChain's

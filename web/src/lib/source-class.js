@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Source class of a citation (#333): who published the page a cell cites.
 // Derived at build time from the citation URL and the record, never stored
 // in landscape.json. Plain JS so the exports script (node) and the site

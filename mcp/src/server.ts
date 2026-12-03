@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
 // MCP server entrypoint — local stdio transport.
 //
 // Wraps the 9 pure query helpers from tools.ts in MCP tool-handler

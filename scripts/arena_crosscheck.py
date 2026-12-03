@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 arena_crosscheck.py — Arena external-validity cross-check (issue #131).
 

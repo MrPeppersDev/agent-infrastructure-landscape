@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Renders the taxonomy axis cell — a list of pills, primary first.
 

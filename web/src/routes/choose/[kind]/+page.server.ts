@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /choose/framework and /choose/data — agent-framework and data-store
 // choosers (logic: mcp/src/chooser-infra.ts). Slim items only for the
 // sections those choosers draw from.

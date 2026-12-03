@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Centralised site identity and URL helpers for SEO surfaces (canonical
 // links, sitemap, JSON-LD, Open Graph). The Pages deploy lives at:
 //   https://mrpeppersdev.github.io/agent-infrastructure-landscape

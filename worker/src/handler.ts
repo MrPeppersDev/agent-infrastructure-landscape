@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Hosted, read-only MCP endpoint for the AI Agent Infrastructure Landscape.
 //
 // Implements the MCP Streamable HTTP transport in its stateless form: every

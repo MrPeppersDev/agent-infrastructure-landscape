@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Prerendered loader for the /analyses/forecast view (issue #27).
 //
 // Records + edges are bundled; the route does its own lineage detection

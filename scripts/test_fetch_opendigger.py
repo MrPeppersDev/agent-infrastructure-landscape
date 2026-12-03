@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Offline regression test for fetch_opendigger.py (issue #150).
 
 The fixtures in extraction/opendigger-fixtures/ are a frozen fetch of five

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Tests for composer.ts (whole-stack composer) and the stack.yml path in
 // stack-check.ts, against the real catalog. Assertions are invariants
 // (honesty rules, requirements, round-trips), not specific picks, so they

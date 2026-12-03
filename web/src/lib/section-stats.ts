@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Section-aggregate statistics for issue #15.
 //
 // Pure functions only — no Svelte / no DOM. Consumed by

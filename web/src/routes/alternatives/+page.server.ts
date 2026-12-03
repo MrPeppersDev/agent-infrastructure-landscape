@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import { alternativeIds, allItems, familyIdOfItem, familyName } from '$lib/alternatives';
 
 export const prerender = true;

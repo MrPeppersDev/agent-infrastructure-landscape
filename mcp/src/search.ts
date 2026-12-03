@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Natural-language catalog search ("memory that handles contradictions and
 // runs on Postgres", "self-hosted vector db with MCP, python").
 //

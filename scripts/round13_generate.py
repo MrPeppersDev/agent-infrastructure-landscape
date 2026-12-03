@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Round-13 row generator.
 
 Generates HTML for the new "Use-case-specific agent harnesses" section

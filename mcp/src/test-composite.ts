@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Tests for composite.ts — matches the no-framework convention of
 // test-tools.ts and test-recommender.ts. Each assertion throws on
 // failure; process exits non-zero.

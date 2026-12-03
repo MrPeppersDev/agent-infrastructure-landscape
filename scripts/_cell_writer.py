@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """_cell_writer.py — minimal helper for Path A (JSON-authoritative) cell writes.
 
 Used by the trajectory writer scripts (fetch_commit_trajectories.py,

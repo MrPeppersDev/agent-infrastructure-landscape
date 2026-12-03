@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /check — "Is anything in my stack archived, acquired or stale?"
   //

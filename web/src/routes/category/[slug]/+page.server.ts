@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time loader for /category/[slug] — a section landing page that
 // lists every system whose primary section matches. Refs #105.
 

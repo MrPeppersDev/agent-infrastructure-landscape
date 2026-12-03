@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Column metadata — display order, header text, group bands, trend flags.
 //
 // The 60 cell columns from SCHEMA.md §2.5 plus three "virtual" columns:

@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   import type { LandscapeRecord } from '$lib/types';
   import { COLUMNS, taxonomyAxisOf, cellSlugOf, type ColumnDef } from '$lib/columns';

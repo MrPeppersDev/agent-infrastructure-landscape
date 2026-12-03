@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Lineage detection for the /lineages view (issue #17).
 //
 // A "lineage" is a connected component in a sub-graph of the citation /

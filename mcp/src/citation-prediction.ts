@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Wang-Song-Barabási log-normal citation model (issue #58).
 //
 // SINGLE SOURCE OF TRUTH: web/src/lib/analyses/citation-prediction.ts.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Prerendered loader for the observability coverage view (issue #39, T1-1).
 //
 // Pure pivot of bundled landscape.json — no network in this view.

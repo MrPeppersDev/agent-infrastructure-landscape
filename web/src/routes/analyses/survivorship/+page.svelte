@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Survivorship map (issue #23). Classifies every record into
   // active / stale / abandoned / unknown by freshness signal, with research

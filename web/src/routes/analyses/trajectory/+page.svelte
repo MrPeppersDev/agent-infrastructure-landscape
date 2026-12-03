@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Trajectory view (issues #34, #47). "What's used today vs what's
   // growing/dying", upgraded with empirical S-curve maturity fits.

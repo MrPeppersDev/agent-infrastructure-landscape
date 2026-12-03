@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 build_stack_index.py — compile data/stack-index.json for the stack checker.
 

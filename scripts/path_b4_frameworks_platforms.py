@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 Path B4: deep-fill the four sections — Framework-embedded memory,
 Platform-provider memory, Coding-agent memory, Browser-agent memory.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 research_decay_causes.py — backfill decay-cause forensics (SCHEMA.md §3c).
 

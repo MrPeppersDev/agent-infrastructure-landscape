@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 phase_2_llm_fill_apply.py — Phase 2 Gate 1 / Phase 4 of 4.
 

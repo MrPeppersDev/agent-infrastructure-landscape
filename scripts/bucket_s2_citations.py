@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 bucket_s2_citations.py — Time-bucket the S2 reference cache into per-row
 yearly cumulative inbound-citation trajectories for the `citation-trajectory`

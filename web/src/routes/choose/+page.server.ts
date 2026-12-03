@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /choose — memory-layer chooser. The candidate pools are prepared at
 // prerender time as slim ChooserItems (only the cells the chooser reads),
 // so the page doesn't ship the full 27 MB dataset.

@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // The catalog on a phone (#335): one card per system instead of the wide
   // table. Name, status, tier, section and a one-line description; the

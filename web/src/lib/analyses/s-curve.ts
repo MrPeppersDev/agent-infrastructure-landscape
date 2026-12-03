@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for logistic S-curve fitting per record (issue #47).
 //
 // Methodology

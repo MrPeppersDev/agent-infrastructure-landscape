@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 fetch_citations.py — pull Semantic Scholar `isInfluential` citations for every
 research-paper row (T3 + T4) in `data/landscape.json` and append `cites` edges

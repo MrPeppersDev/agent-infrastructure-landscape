@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Per-row detail modal. Shows all 68 fields of a record, grouped by the
   // same column-group bands used in the table — so the eye finds related

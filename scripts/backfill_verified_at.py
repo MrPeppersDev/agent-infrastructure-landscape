@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 backfill_verified_at.py — initial backfill of last_verified_at attributes
 for every record (row-level) and high-volatility cells (per-cell) on

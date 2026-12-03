@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Browser smoke test for the interactive pages: serves web/build over HTTP
 // (honouring BASE_PATH) and drives each page in headless Chromium, failing
 // on uncaught page errors or on missing results. Run after `npm run build`:

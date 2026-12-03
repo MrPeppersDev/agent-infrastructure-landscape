@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Product families — the top-level split of the catalog into separate
 // sub-catalogs (Agent Memory, Memory Research & Benchmarks, Agent
 // Frameworks & Harnesses, Retrieval & Data Infrastructure, Models,

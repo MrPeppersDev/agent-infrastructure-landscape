@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Display labels and tones for lifecycle statuses (#331). Client-safe:
 // no data imports. The status itself comes from $lib/lifecycle on the server.
 

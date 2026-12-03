@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the benchmark-integrity view (issue #33).
 //
 // Companion to the existing benchmark coverage matrix (`benchmarks.ts`).

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Offline tests for capability_sweep.py's stdlib paths (#128/#129): the
 benchmark-mention parser, URL extraction and the benchmark-maxima refresh.
 Run: python3 scripts/test_capability_sweep.py"""

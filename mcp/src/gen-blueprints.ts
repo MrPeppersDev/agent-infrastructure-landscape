@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Generate blueprints/<product>/ from the stack composer plus the curated
 // evidence in data/blueprints/: a reference stack per product type, cited
 // "seen in production" write-ups, and a self-host starter compose file.

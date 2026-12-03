@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Data loaders. The two JSON files live at data/landscape.json and
 // data/landscape.edges.json — the canonical standalone dataset, decoupled
 // from this Svelte tree per issue #35 so the data outlives any rendering

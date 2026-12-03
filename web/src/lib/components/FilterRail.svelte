@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   import { familyNameOf } from '$lib/families';
   import { LIFECYCLE_LABEL } from '$lib/lifecycle-labels';

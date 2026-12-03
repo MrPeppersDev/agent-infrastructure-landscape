@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /search — ask the catalog in plain words. Phrases like "self-hosted",
   // "open source", "with MCP", "python" become must-haves checked against

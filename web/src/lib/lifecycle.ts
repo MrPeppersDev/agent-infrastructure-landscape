@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Lifecycle status per system (#331), from data/stack-index.json, which
 // scripts/build_stack_index.py derives from the cited lifecycle cells.
 // The labels and tones are client-safe; `lifecycleOf` imports the index,

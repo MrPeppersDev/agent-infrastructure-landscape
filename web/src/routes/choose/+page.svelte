@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /choose — "Which memory layer should I use?" A few answers in, three
   // cited picks out, plus a side-by-side table of the whole pool. Logic in

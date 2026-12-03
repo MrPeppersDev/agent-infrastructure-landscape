@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import { getRecords } from '$lib/data';
 import pricing from '../../../../data/pricing/memory.json';
 import vectorPricing from '../../../../data/pricing/vector.json';

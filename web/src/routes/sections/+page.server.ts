@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time loader for the /sections view (issue #15).
 //
 // Records with only the cells the stats and filters read, no edges.

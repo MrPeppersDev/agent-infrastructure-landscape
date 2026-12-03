@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 merge_records.py — fold duplicate catalog records into one (HANDOFF item 2).
 

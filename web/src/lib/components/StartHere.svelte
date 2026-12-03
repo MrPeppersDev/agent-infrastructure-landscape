@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Front-door banner on the main table: the questions most visitors arrive
   // with (what should my stack be, which component, is my stack healthy),

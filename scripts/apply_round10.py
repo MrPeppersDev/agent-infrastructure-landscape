@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 apply_round10.py — integrate 3 Round-10 cleanup CSVs into the catalog.
 

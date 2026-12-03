@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the influence-vs-adoption matrix view (issue #22).
 //
 // X-axis: inbound `cites` edges (academic influence in-catalog).

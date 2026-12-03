@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /compare/many?ids=a,b,c — compare up to five systems side by side, every
   // value linked to its source. Linked from the chooser tables and the

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the cost-economics coverage matrix (issue #41, T1-3).
 //
 // Cost / token-economics is the #2 demand-signal question in agent

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time loader for /graph (issue #16).
 //
 // Cytoscape is a client-only library — we can't render the graph during

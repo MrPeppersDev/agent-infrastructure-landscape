@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure query functions over the AI agent infrastructure landscape.
 //
 // These are the canonical query helpers for the MCP server (and the CLI

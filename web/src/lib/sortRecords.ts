@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Multi-column comparator. Builds a stable comparison function from a
 // sortColumns array and applies it to records.
 //

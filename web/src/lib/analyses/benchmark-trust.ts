@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the benchmark-trust leaderboard (issue #42).
 //
 // Companion to /analyses/benchmark-integrity. That view *classifies*

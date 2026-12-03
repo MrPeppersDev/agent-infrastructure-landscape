@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Per-system change history (data/history.json, built from git by
 // scripts/build_history.py). Newest event first per record.
 import historyRaw from '../../../data/history.json';

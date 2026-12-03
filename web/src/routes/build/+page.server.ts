@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /build — whole-stack composer (logic: mcp/src/composer.ts). Ships only
 // the records in the layers' sections, with only the cells the composer
 // reads, and the edges between them.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Event-driven model release watch (Phase 2 / Gate 8 — issue #102).
 
 Runs every 30 minutes via .github/workflows/model-release-watch.yml.

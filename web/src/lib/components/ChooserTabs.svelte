@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Tabs across the three choosers: memory layer, agent framework, data store.
   import { base } from '$app/paths';

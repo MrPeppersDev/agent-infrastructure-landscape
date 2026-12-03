@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts" module>
   // Shared side-by-side comparison rendering — extracted from
   // /compare/[pair]/+page.svelte so the client-side /compare/custom route

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 apply_round9.py — integrate 9 Round-9 deep-fill CSVs into the catalog.
 

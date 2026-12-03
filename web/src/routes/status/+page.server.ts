@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /status: the catalog's bots (product review, 2026-10-30). data/bot-status.json
 // is written at deploy by scripts/bot_status.py from the GitHub Actions API;
 // local and PR builds have no token, and the page says the status isn't

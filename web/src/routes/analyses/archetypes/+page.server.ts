@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Prerendered loader for the taxonomy archetypes view (issue #25).
 //
 // Edges are required for exemplar selection (we rank candidate

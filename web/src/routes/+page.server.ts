@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time loader for the table view (issue #9).
 //
 // The table needs the full records array. We load it server-side at

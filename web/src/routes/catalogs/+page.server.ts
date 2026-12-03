@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /catalogs: the focused views (taxonomy/silos.json) over the one dataset,
 // with counts, next to the Atlas that shows everything.
 

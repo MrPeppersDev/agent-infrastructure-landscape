@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 fetch_download_trajectories.py — pull monthly cumulative download counts
 for every catalog row that publishes to NPM or PyPI.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure ranking function shared by the /recommend surfaces (issue #96).
 //
 // SINGLE SOURCE OF TRUTH: web/src/lib/analyses/recommender.ts.

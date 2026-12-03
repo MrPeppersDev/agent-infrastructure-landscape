@@ -24,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 - Architecture overview with diagrams (`docs/architecture/ARCHITECTURE.md`) and a workflow inventory generated from the workflow files (`docs/architecture/workflows.md`, checked in CI).
 
 ### Added (operations)
+- SPDX licence headers (`Apache-2.0`) on hand-written source files, checked in CI by `scripts/check_spdx.py`.
 - `docs/operations/RUNBOOK.md`: how to see what the bots are doing, the incidents seen so far with fixes, and one entry per scheduled bot.
 - `scripts/carry_intake_branch.py` copies a bot-researched record onto current `main` when the bot couldn't open its PR.
 

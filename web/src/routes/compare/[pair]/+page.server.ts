@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time loader for side-by-side system comparison pages. Refs #105, #125.
 
 import { error } from '@sveltejs/kit';

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /api/integration-links.json — documented integrations per system (both
 // directions), for the stack checker's upgrade advisor in the GitHub Action
 // (action/check.mjs): a flagged dependency's replacements that work with the

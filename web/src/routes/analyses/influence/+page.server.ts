@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Prerendered loader for the influence-vs-adoption matrix (issue #22).
 //
 // Data is bundled (records + edges) so this just forwards what the page

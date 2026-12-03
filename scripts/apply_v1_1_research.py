@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 apply_v1_1_research.py — write researched v1.1.0 / v1.2.0 cells (issue #150,
 SCHEMA.md §2.5.11) into data/landscape.json.

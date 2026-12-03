@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Route weight budget (issue #324): for each prerendered page, sum the
 // JavaScript it preloads (<link rel="modulepreload">), uncompressed: that
 // is what a phone has to parse. Fails when any page exceeds the budget, so

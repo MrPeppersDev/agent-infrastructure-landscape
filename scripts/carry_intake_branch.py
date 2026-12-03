@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 carry_intake_branch.py — copy the records an intake bot branch adds onto the
 current checkout, for when the bot researched a submission but couldn't open

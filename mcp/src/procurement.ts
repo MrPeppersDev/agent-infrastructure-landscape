@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Procurement / security-review sheet (#366): for every pick in a stack
 // plan, the buyer cells a reviewer asks for, each with its source. Blank
 // cells read "not published" and link the vendor's trust page when the

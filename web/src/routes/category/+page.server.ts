@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /category — overview index linking out to every section landing.
 
 import { getRecords } from '$lib/data';

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Prerendered loader for the leaderboards page (issue #14).
 //
 // All the work happens client-side from the records + edges this

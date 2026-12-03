@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Memory-layer chooser (/choose): turn a few answers about what you're
 // building into three cited picks, plus a side-by-side table.
 //

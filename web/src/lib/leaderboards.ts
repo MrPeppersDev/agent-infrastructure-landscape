@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for top-N leaderboards (issue #14).
 //
 // Why a separate module: the page component would otherwise carry ~150 lines

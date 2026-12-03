@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for graph-centrality measures on the in-catalog edge graph
 // (issue #46). Upgrades the influence view from "raw inbound count" to a
 // proper structural view: who BRIDGES clusters (betweenness) and who sits

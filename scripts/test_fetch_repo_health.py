@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Offline regression test for fetch_repo_health.py (#365): summarizing the
 frozen API payloads in extraction/repo-health-fixtures/ must reproduce
 expected.json. Run: python3 scripts/test_fetch_repo_health.py"""

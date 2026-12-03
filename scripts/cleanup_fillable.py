@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 Round-10 cleanup helper for `fillable-and-missing` cells.
 

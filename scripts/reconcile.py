@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 reconcile.py — dedup + cross-listing reconciliation pass over data/landscape.json
 

@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /stacks: which catalogued systems real projects use together (spec 0003).
   import SeoHead from '$lib/components/SeoHead.svelte';

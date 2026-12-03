@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 fetch_commit_trajectories.py — pull monthly cumulative commit counts for
 every row with a parseable GitHub repo URL.

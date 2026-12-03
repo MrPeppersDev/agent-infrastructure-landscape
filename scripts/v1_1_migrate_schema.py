@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 v1_1_migrate_schema.py — schema v1.1.0 (issues #150 / #166).
 

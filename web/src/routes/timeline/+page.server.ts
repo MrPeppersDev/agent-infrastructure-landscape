@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time loader for /timeline (issue #13): prerendered, with the page
 // doing the bucketing client-side. Server-only, so only the `created`
 // cell ships (in __data.json), not the catalog.

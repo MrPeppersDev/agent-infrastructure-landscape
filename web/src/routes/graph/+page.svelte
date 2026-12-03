@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   import SeoHead from '$lib/components/SeoHead.svelte';
   import { page } from '$app/state';

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Postbuild step: emit /feed.xml — an Atom feed of the 50 most-recently-
 // verified systems in the catalog. Lets RSS readers and AI agents
 // (ChatGPT, Perplexity, etc.) subscribe to catalog motion.

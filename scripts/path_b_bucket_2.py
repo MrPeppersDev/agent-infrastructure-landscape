@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 Path B Bucket 2: Vertical / domain-specific AI memory deep-fill.
 

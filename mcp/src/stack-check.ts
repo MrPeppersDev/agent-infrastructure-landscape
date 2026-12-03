@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Stack checker — "is anything in my stack archived, acquired or stale?"
 //
 // Parses a project's dependency manifest and matches each dependency

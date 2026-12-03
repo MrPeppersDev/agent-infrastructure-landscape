@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /build — answer once, get a whole agent stack: one cited pick per
   // layer, why-not, exit paths, integrations, risk, OWASP coverage, evals

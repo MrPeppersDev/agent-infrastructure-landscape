@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Shared section-name → URL-slug mapping used by both /category/* loaders
 // and any cross-link that needs to point at a section landing page.
 //

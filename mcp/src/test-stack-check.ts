@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Tests for stack-check.ts. Run: npm run build && node dist/test-stack-check.js
 // Uses the real data/stack-index.json, so expectations are about catalogued
 // facts that are stable (Flowise archived, Mem0 active, …).

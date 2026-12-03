@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Shared prerender helpers for /alternatives pages: build chooser items for
 // the whole catalog once per build, then answer "alternatives to X" from
 // the same product family. Logic lives in mcp/src/chooser.ts.

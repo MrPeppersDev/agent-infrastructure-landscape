@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 cron_vendor_price_sweep.py — daily scrape of vendor pricing pages.
 

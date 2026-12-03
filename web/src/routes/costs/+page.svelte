@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /costs — what would a managed memory layer or vector store cost for my
   // workload? Published list prices only (data/pricing/memory.json and

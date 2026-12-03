@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Local test of the hosted MCP handler with data read from the repo.
 import { readFileSync } from 'node:fs';
 import { createHandler } from '../src/handler.js';

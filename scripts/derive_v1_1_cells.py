@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 derive_v1_1_cells.py — compute the three derived v1.1.0 cells (issues #150,
 #166) from data already in each record. Runs inside `make build`, after

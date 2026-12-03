@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Multi-column sort state, kept in a Svelte writable store.
 //
 // Contract: the store holds an ordered array of {column, direction} entries.

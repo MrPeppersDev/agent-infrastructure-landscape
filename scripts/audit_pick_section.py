@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 audit_pick_section.py — pick the section with the oldest last-audited date.
 

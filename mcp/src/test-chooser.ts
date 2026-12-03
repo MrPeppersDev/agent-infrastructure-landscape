@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Tests for chooser.ts (choose + alternatives) against the real catalog.
 // Run: npm run build && node dist/test-chooser.js
 import { readFileSync } from 'node:fs';

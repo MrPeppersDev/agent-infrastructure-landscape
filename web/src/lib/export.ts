@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure CSV/JSON serializers for the landscape records. The +page.svelte
 // toolbar wires the "Export ▾" menu to these via a small Blob download
 // helper. Both functions are pure (input → string) so they can be tested

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /compatibility — "do these work together?" Every pair with integration
 // evidence (typed edges + integration cells naming the other system) is
 // computed once at prerender time; the page looks pairs up client-side.

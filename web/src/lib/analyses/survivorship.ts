@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the /analyses/survivorship view (issue #23).
 //
 // Classifies every record into one of:

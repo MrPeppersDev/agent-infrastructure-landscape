@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Fixture-based tests for rankCandidates (issue #96).
 //
 // Runs under node — no test framework — same convention as

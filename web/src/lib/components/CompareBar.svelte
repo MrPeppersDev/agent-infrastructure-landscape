@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Sticky "Compare N selected" bar under the chooser tables.
   import { base } from '$app/paths';

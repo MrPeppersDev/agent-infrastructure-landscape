@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 phase_2_cost_mechanical_fill.py — Phase 2 Gate 1 / Phase 3 of 4.
 

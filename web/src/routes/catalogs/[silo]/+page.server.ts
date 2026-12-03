@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /catalogs/<silo>: the landing page of one focused view (taxonomy/silos.json).
 // Counts, lifecycle mix, sections, the most-referenced systems, recent
 // changes, and the decision tools, research views and exports for it.

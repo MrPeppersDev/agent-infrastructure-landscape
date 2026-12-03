@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time (server-only) loader for per-finding article pages. Refs #105.
 // Each of the five findings becomes its own crawlable, citable page.
 

@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /alternatives — index of every "<System> alternatives" page.
   import { base } from '$app/paths';

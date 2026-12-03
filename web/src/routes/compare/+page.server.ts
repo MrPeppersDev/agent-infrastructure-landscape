@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /compare — index of every mined comparison pair, grouped by section.
 
 import { getRecords } from '$lib/data';

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Prerendered loader for /lineages (issue #17).
 //
 // All lineage detection happens client-side from the records + edges this
