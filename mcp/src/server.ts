@@ -15,6 +15,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
+import { createRequire } from 'node:module';
 import { loadRecords, loadEdges, getMeta, loadFamilies, familyIdForSection, gateTaxonomy, siloById, inSilo, type Silo, loadStackIndex, loadReplacements, loadLinks, loadChooserItems, loadMigrations, loadHistory, loadSystemAliases, loadRedirects } from './data.js';
 import { chooseInfra, DEFAULT_INFRA, NEEDS, type InfraAnswers } from './chooser-infra.js';
 import { compatibility, worksWith, setAliases } from './compat.js';
@@ -47,6 +48,9 @@ import {
 import { betweenModels, recommendForProject } from './recommender.js';
 import type { RecommendCategory, StructuredForm } from './recommender.js';
 import type { EdgeType } from './types.js';
+
+// Version comes from this package's own package.json (../package.json from both src/ and dist/).
+const PKG_VERSION: string = (createRequire(import.meta.url)('../package.json') as { version: string }).version;
 
 const USE_CASE_TAGS = [
   'scoped-agentic',
@@ -116,7 +120,7 @@ async function main() {
   const server = new McpServer(
     {
       name: 'landscape-mcp',
-      version: '1.0.0',
+      version: PKG_VERSION,
       description: silo
         ? `AI agent infrastructure landscape, ${silo.name} catalog: ${silo.sections.length} sections of the full catalog. Schema ${meta.schemaVersion}, generated ${meta.generatedAt}.`
         : `AI agent infrastructure landscape catalog. Schema ${meta.schemaVersion}, generated ${meta.generatedAt}.`

@@ -18,6 +18,7 @@
 // See README.md in this directory for full examples.
 
 import { Command } from 'commander';
+import { createRequire } from 'node:module';
 import {
   searchRecords,
   getRecord,
@@ -89,15 +90,18 @@ type UseCaseTag = (typeof USE_CASE_TAGS)[number];
 // Setup
 // ===========================================================================
 
+// Version comes from this package's own package.json (../package.json from both src/ and dist/).
+const PKG_VERSION: string = (createRequire(import.meta.url)('../package.json') as { version: string }).version;
+
 const program = new Command();
 
 program
   .name('landscape')
   .description(
-    'CLI for the AI agent infrastructure landscape catalog (912 records × 68 columns, 528 edges). ' +
-      'Read-only query interface; shares the pure query layer with the local-stdio MCP server in ../mcp.'
+    'CLI for the AI agent infrastructure landscape catalog (about 1,000 AI agent systems). ' +
+      'Queries the catalog and plans stacks; shares the query layer with the local-stdio MCP server in ../mcp. Writes local files only for init, context --out and stack --out/--opml/--sheet.'
   )
-  .version('1.0.0')
+  .version(PKG_VERSION)
   .option('--json', 'emit machine-readable JSON to stdout')
   .option('--csv', 'emit CSV to stdout (tabular subcommands only)')
   .option('--silo <id>', 'scope search to one catalog silo (see `landscape silos`)')
@@ -472,7 +476,7 @@ program
 
 program
   .command('show')
-  .description('Print the full record for a stable id (all 68 cells + taxonomy + section memberships).')
+  .description('Print the full record for a stable id (all cells + taxonomy + section memberships).')
   .argument('<id>', 'stable record id (use `landscape search` to find one)')
   .option('--json', 'emit JSON (recommended for full record inspection)')
   .option('--csv', 'emit CSV (one row per cell)')
@@ -885,7 +889,7 @@ program
     const edges = loadEdges();
     const meta = getMeta();
     const payload = {
-      cliVersion: '1.0.0',
+      cliVersion: PKG_VERSION,
       schemaVersion: meta.schemaVersion,
       generatedAt: meta.generatedAt,
       records: records.length,
