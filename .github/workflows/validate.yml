@@ -3,7 +3,7 @@ name: validate
 # Runs the cheap correctness gates on every push to main and on every
 # pull request. Two jobs:
 #
-#   1. validate     — scripts/validate.py (5 gates: schema, determinism,
+#   1. validate     — scripts/validate.py (8 gates: schema, determinism,
 #                     cycle stability, S2 cache integrity, claim-tier
 #                     provenance + freshness). ~25-45s.
 #   2. build-path-a — Path A byte-identity gate (refs #68 Stream B step 1).

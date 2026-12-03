@@ -43,7 +43,7 @@
   // additive and lives on the individual routes.
   const siteLd = [websiteLd(), organizationLd()];
 
-  // Navigation in four groups (#332): deciding on a stack, browsing the
+  // Navigation in five groups (#332): deciding on a stack, browsing the
   // catalog, the research views, and the data itself.
   const groups: { label: string; items: { path: string; label: string }[] }[] = [
     {
