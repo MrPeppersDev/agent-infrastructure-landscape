@@ -367,7 +367,7 @@
 
   <section>
     <h2>stack.yml</h2>
-    <p class="muted">Save this next to your code. <code>npx landscape check stack.yml</code>, the <a href="{base}/check">stack check</a> and the "AI stack check" GitHub Action flag any component that is later archived, acquired or goes stale.</p>
+    <p class="muted">Save this next to your code. The <a href="{base}/check">stack check</a>, the MCP tool <code>check_stack</code> and the "AI stack check" GitHub Action flag any component that is later archived, acquired or goes stale.</p>
     <pre class="yaml">{plan.stackYaml}</pre>
     <p class="actions">
       <button type="button" onclick={copyYaml}>{copied ? 'Copied' : 'Copy'}</button>

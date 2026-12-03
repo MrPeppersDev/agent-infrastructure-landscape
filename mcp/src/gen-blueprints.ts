@@ -137,7 +137,7 @@ function readme(product: ProductType, plan: StackPlan, self: StackPlan): string 
   L.push('| Layer | Pick |', '|---|---|');
   for (const l of self.layers) L.push(`| ${l.label} | ${l.pick ? link(l.pick.item.id) : '—'} |`);
   L.push('');
-  L.push('## Files', '', '- `stack.yml`: check it with `npx landscape check stack.yml` or the "AI stack check" GitHub Action.', '- `stack.self-hosted.yml`: the self-hosted variant.', '- `docker-compose.yml`: a starter for the self-hosted variant.', '');
+  L.push('## Files', '', '- `stack.yml`: check it by pasting it into https://mrpeppersdev.github.io/agent-infrastructure-landscape/check, or with the "AI stack check" GitHub Action.', '- `stack.self-hosted.yml`: the self-hosted variant.', '- `docker-compose.yml`: a starter for the self-hosted variant.', '');
   return L.join('\n');
 }
 

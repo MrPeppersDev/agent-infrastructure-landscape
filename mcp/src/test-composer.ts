@@ -177,7 +177,7 @@ for (const product of Object.keys(PRODUCTS) as ProductType[]) {
   ok(ids.every((id) => plan.layers.some((l) => l.pick?.item.id === id)), 'a pinned stack keeps every stack.yml component');
   const md = contextPack(plan, INDEX.packages, 'https://example.test', '2026-11-01');
   ok(md.startsWith('## AI agent stack') && ids.every((id) => md.includes('`' + id + '`')), 'the pack names every component by id');
-  ok(['### Components', '### Working rules', 'landscape check'].every((s) => md.includes(s)), 'the pack has its sections and points at landscape check');
+  ok(['### Components', '### Working rules', 'check_stack'].every((s) => md.includes(s)) && !/npx landscape/.test(md), 'the pack has its sections, points at check_stack and never says npx landscape');
 }
 
 // --- landscape init (#397): the starter files match the plan --------------

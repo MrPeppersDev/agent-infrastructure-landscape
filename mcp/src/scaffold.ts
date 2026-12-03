@@ -82,7 +82,7 @@ export function initFiles(plan: StackPlan, ctx: { images: Image[]; packages: Rec
     '',
     '## Files',
     '',
-    '- `stack.yml`: the stack, one catalogued system per layer. Check it any time with `npx landscape check stack.yml` or the "AI stack check" GitHub Action.',
+    '- `stack.yml`: the stack, one catalogued system per layer. Check it any time by pasting it into https://mrpeppersdev.github.io/agent-infrastructure-landscape/check, or with the "AI stack check" GitHub Action.',
     '- `docker-compose.yml`: a local starter for the picks with an official container image. It is not a production deployment.',
     '- `.env.example`: the settings those images document, and where each hosted service keeps its credentials.',
     '- `security-review.csv`: attestations, data handling, encryption, SSO/RBAC, deployment and licence per pick, each with its source.',

@@ -12,7 +12,7 @@
 //
 // Run via:
 //   ./dist/landscape.js <subcommand> [args]
-//   npx landscape <subcommand>  (once published)
+//   (not on npm: the npm package named `landscape` is an unrelated project)
 //   node ./dist/landscape.js sections
 //
 // See README.md in this directory for full examples.
