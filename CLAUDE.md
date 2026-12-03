@@ -65,6 +65,25 @@ Apply them with `python3 scripts/apply_reverify.py --date YYYY-MM-DD <files> --r
 
 **Fan-out lesson.** The web-search budget is shared by all subagents in one turn: 200 searches. Five parallel re-verify agents exhausted it after about 25% of rows. Run 1–2 agents per turn, or have them use WebFetch on known URLs (repo pages, vendor pricing and docs) instead of searching.
 
+## Delegating to subagents
+
+Use a subagent when work is independent of what you're doing and can be briefed in full. Pick the cheapest model that can do the job, and say which you used in the PR.
+
+| Task | Model | Examples |
+|---|---|---|
+| Mechanical, fully specified, verifiable by a command | `haiku` | Licence headers by script, renames, regenerating files, running a checklist of test commands |
+| Read code or pages and write it up; verify facts on known URLs | `sonnet` | Retrospective specs, re-verification on vendor pages, runbook entries |
+| Design, ranking logic, data-model or security decisions; anything ambiguous | The session's own model | New features, ADRs, changes to how picks rank |
+| Fetch and read one web page | The `web-fetch` agent | Checking a vendor's pricing or docs page |
+
+Rules:
+- **Brief completely.** The agent knows only the prompt: name the files to read, the exact output, the commit message, what not to touch, and when to stop and report instead of improvising.
+- **Isolate writers.** Any agent that edits files runs with `isolation: "worktree"` and commits there without pushing. Cherry-pick its commit onto the PR branch.
+- **Verify before merging.** Re-run the checks yourself, and spot-check claims against the source. An agent's report is a claim, not evidence.
+- **Don't duplicate.** Once a task is delegated, don't also do it yourself.
+- **Budget.** Web searches are shared across all agents in a turn (see the fan-out lesson above): 1–2 research agents at a time, and prefer fetching known URLs over searching.
+- **Document as you go.** A feature PR carries its spec; a decision carries an ADR; a new bot or failure mode gets a runbook entry; user-visible changes get a changelog line; the roadmap is updated in the same PR.
+
 ## Code map
 
 | Path | What |

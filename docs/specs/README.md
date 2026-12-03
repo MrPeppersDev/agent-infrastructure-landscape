@@ -10,4 +10,6 @@ Copy [`TEMPLATE.md`](TEMPLATE.md), take the next number, open a PR with status `
 | [0006](0006-vendor-page.md) | Vendor page: how listing works, corrections, badge | approved, shipping |
 | [0003](0003-stacks-in-use.md) | Stacks in use: what real projects combine, from public evidence | approved, shipping |
 | [0002](0002-stack-check.md) | Stack check (web, MCP, CLI, AI stack check Action), retrospective | shipped |
+| [0004](0004-stack-planner.md) | Stack planner (web `/build`, MCP `plan_stack`, CLI `landscape stack`, blueprints), retrospective | shipped |
+| [0005](0005-choosers.md) | Single-layer choosers and alternatives (web, MCP, CLI), retrospective | shipped |
 | — | More retrospective specs for features shipped before 2026-11-30 are being written | — |
