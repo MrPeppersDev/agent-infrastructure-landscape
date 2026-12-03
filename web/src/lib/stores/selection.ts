@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Transient selected-record set for the compare panel (issue #18).
 //
 // Why a store rather than URL-sync: this is an in-session, two-step

@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Side-by-side compare panel for 2-4 selected records. Lays out as a
   // table-like grid: leftmost column is the field label, then one column

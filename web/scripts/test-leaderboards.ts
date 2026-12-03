@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Unit tests for the leaderboard funding parser (issue #322).
 // Run: npx tsx web/scripts/test-leaderboards.ts
 import { extractFunding, formatUsd, companyKey, onePerCompany, type Ranked } from '../src/lib/leaderboards';

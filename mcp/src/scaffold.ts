@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Starter files for a stack (#397, roadmap 3.1): what `landscape init`
 // writes and the blueprints share. Everything comes from the plan and the
 // catalog data; a pick with no official container image or documented

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Catalog silos (taxonomy/silos.json): focused views over the one dataset,
 // each for an audience and a job. A silo is a set of sections (which may
 // cross product families), the columns that audience scans first, and the

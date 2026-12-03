@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /benchmarks — memory benchmark results. Two clearly separated parts:
 //   1. our reproducible runs (bench/, same answer model + judge + data for
 //      every system), read from bench/results/leaderboard.json when present;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time loader for the per-system detail page (refs #105).
 //
 // One prerendered page per record. Each page carries only the data it

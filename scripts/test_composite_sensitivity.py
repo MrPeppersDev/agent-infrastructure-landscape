@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """
 test_composite_sensitivity.py — unit / fixture tests for
 scripts/composite_sensitivity.py (issue #130).

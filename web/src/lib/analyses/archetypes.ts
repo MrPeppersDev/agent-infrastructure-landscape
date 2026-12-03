@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Issue #25 — Taxonomy archetypes (co-occurrence clustering).
 //
 // Cluster every record by its 7-axis primary-only taxonomy fingerprint.

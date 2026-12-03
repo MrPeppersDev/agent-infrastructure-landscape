@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Reusable per-route SEO head block. Each route renders this once with
   // its own title/description/path; the component emits the canonical

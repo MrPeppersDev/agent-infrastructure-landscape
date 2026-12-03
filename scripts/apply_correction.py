@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 apply_correction.py — turn a "Correct a record" issue into a reviewable PR.
 

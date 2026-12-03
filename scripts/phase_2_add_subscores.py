@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 phase_2_add_subscores.py — Phase 2 follow-up migration.
 

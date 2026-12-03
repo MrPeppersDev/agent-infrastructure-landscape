@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 dataset_release_notes.py — Markdown notes for a monthly dataset release
 (.github/workflows/dataset-release.yml): catalog size, and the recorded

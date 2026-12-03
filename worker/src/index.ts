@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Cloudflare Worker entry: data files come from the repo's main branch
 // (raw.githubusercontent.com), cached at the edge for an hour.
 import { createHandler } from './handler.js';

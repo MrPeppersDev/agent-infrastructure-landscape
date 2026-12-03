@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Catalog counts for page copy, derived from the data at build time so
 // no template carries a literal number. Server-only (imports the full
 // catalog); pages read it through the root layout's `stats`.

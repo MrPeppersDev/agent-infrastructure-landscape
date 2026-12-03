@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 cron_catalog_pulse.py — daily aggregate catalog snapshot.
 

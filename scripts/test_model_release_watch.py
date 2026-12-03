@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 Regression test for the release-watch filter (scripts/model_release_watch.py).
 

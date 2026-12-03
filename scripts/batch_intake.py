@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 batch_intake.py — run the auto-research intake over a list of candidate
 systems and add them all to the working tree in one pass, so a batch of

@@ -39,6 +39,8 @@ jobs:
         run: make validate
       - name: Workflow docs are current (docs/architecture/workflows.md)
         run: python3 scripts/gen_workflow_dag.py --check
+      - name: Source files carry an SPDX licence header
+        run: python3 scripts/check_spdx.py
       - name: OpenDigger fixture regression (#150)
         run: python3 scripts/test_fetch_opendigger.py
       - name: Repo-health fixtures reproduce expected.json (#365)

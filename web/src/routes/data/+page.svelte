@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /data — how to consume the catalog from code: static JSON/CSV
   // endpoints, change feeds, the MCP server and CLI.

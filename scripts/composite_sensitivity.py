@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 composite_sensitivity.py — Dirichlet weight-perturbation sensitivity
 analysis for the capability composite (methodology §8.1, issue #130).

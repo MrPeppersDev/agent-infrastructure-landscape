@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 gen_workflow_dag.py — document every GitHub Actions workflow as a table and
 a Mermaid graph (trigger → workflow → what it writes), generated from

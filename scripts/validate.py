@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 validate.py — fast round-trip + schema validation for the landscape catalog.
 

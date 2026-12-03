@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Tests for stack-costs.ts with fixed fixture prices (not the live price
 // file), so the arithmetic is checked exactly.
 // Run: npm run build && node dist/test-stack-costs.js

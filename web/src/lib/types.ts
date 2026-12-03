@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Types mirror docs/SCHEMA.md. Keep in sync with that spec.
 
 export type Status =

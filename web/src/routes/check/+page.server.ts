@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /check — stack checker. Matching runs client-side against the prebuilt
 // data/stack-index.json (nothing pasted leaves the browser); live
 // replacements for every flagged dependency are precomputed here at

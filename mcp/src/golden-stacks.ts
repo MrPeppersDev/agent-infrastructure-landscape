@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Golden stack questions (product review, 2026-10-30): twenty plan_stack
 // queries whose picks are recorded in golden-stacks.json. For each layer
 // the file keeps the pick and the two runners-up at the time it was

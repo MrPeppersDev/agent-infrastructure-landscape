@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Prerendered loader for the eval-gap analysis view (issue #40, T1-2).
 //
 // Pure pivot of bundled landscape.json — no network in this view.

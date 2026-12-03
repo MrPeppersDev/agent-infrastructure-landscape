@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 cron_recommendation_drift.py — daily replay of canonical-questions through
 the Phase 2 recommender to surface top-5 movement.

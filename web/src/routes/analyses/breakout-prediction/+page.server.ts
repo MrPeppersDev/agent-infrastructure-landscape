@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time loader for /analyses/breakout-prediction (issue #58).
 //
 // Fits the Wang-Song-Barabási log-normal citation model to every

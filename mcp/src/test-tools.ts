@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Smoke test for the 9 MCP tools — exercises tools.ts directly without
 // the MCP transport layer. Run after `npm run build` via:
 //

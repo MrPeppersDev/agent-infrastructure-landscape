@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /choose/framework, /choose/data — a few answers in, three cited picks
   // out, plus a comparison table. Same honesty rules as the memory chooser.

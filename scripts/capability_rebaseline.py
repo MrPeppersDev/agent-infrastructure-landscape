@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Weekly capability rebaseline cron (Phase 2 / Gate 8 — issue #102).
 
 Once a week (Sundays 06:00 UTC), capture every row's current capability

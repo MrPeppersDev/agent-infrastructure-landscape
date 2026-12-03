@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Renders a single <td> for a record × column. Cell-rendering rules
   // follow SCHEMA.md §3:

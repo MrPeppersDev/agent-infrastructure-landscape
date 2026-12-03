@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the product × benchmark coverage matrix (issue #43).
 //
 // Companion-and-pivot to the existing benchmark coverage matrix

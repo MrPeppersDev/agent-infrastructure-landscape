@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the lineage forward-projection view (issue #27).
 //
 // For each detected lineage, project where the next paper/product is

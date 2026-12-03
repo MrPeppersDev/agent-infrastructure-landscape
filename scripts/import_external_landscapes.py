@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 Import + diff four external agent-landscape sources against data/landscape.json.
 

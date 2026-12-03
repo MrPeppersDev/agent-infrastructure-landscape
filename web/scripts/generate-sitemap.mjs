@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Postbuild step: scan web/build/ for prerendered .html files and emit
 // sitemap.xml at the build root so sync-to-docs.mjs picks it up.
 //

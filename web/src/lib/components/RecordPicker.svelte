@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Searchable single-record picker for the client-side compare route
   // (refs #134). A filterable text input with a bounded results dropdown —

@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /status: when each of the catalog's bots last ran and last succeeded.
   import SeoHead from '$lib/components/SeoHead.svelte';

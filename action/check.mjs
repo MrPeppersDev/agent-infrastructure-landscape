@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
 // GitHub Action entrypoint: check a repo's AI dependencies against the
 // AI Agent Infrastructure Landscape (archived, deprecated, acquired,
 // maintenance-mode, renamed or stale systems) and suggest replacements.

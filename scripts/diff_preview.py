@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 diff_preview.py — render a markdown PR-comment preview of a JSON cell diff.
 

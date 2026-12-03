@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Index for /systems — a flat directory of every record in the catalog.
 // Returns only the fields the index needs (id, name, tier, section, type,
 // short desc) so the page's __data.json stays small.

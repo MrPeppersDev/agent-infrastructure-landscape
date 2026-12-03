@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Context pack for coding agents (#398, roadmap 3.2): a short Markdown
 // section to keep in AGENTS.md or CLAUDE.md, so an agent working in the
 // repo knows which system fills each layer of the stack, how they connect,

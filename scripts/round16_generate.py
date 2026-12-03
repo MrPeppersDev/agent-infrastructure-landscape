@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Round-16 row generator — game and interactive-environment benchmarks.
 
 Generates rows for the new subsection "Game / interactive-environment

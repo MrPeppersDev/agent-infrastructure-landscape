@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /catalogs/<silo>/browse: the silo's rows in the shared table view, with
 // the silo's default columns. Ships only this silo's records.
 

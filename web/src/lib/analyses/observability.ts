@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the observability-coverage matrix (issue #39, T1-1).
 //
 // Observability/debugging is the single highest-demand question in agent

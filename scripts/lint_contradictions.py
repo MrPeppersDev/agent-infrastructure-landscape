@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 lint_contradictions.py — flag records whose own cells disagree with each
 other, plus mechanical defects that make a published row look wrong.

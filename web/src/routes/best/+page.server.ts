@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /best/ — index of long-tail "best of" landing pages. Refs #105.
 
 import { getRecords, getEdges } from '$lib/data';

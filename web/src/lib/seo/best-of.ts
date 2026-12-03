@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Long-tail "best of" landing pages — refs #105.
 //
 // Each predicate becomes a crawlable /best/<slug> page that ranks systems

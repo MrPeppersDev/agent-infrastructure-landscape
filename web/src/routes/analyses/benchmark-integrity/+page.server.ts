@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Prerendered loader for the benchmark-integrity view (issue #33).
 //
 // Companion to /analyses/benchmarks. All classification runs client-side

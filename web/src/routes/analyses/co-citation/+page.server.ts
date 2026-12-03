@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Loader for the co-citation + bibliographic-coupling map (issue #45, T2-2).
 //
 // Pure pivot over bundled records + edges — no network in this view.

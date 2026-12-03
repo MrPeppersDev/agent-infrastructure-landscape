@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Fill rate per cell column (#334): the share of records with a real or
 // estimated value. Server-only (imports the catalog). Columns under
 // SPARSE_THRESHOLD leave the default table for an opt-in "Sparse" group;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /changes (#336): what changed in the catalog, for people. Built from
 // data/history.json (scripts/build_history.py, from git) with lifecycle
 // notes and evidence from data/stack-index.json. No hand-edited input.

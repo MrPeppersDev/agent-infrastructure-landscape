@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the benchmark coverage matrix (issue #24).
 //
 // We scan `cells.perf.value` (primary source) and `cells.claims.value`

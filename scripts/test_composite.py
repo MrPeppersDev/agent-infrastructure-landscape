@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """
 test_composite.py — parity test for scripts/_composite.py.
 

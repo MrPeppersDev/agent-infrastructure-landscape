@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Shared catalog table view: the Atlas (routes/+page.svelte, every row) and
   // each silo's browse page (routes/catalogs/[silo]/browse) render this with

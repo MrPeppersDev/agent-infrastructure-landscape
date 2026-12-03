@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Client-side "compare any two systems" route (refs #134).
 //
 // 528 records → ~139k possible pairs, so prerendering every combination

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Tests for "Stacks in use" (spec 0003): matching, aggregation, the
 // collector with a fake fetch, and production write-ups.
 import { readFileSync } from 'node:fs';

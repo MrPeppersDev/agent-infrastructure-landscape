@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Loads + caches the canonical landscape catalog and edge graph.
 //
 // Both files are bundled with the repo (data/landscape.json and

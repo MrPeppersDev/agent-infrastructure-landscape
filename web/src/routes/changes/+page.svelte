@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /changes (#336): the catalog's lifecycle, price, release, funding and
   // licence changes, newest first, grouped by week. The Atom feed at

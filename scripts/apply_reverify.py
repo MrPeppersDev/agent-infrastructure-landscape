@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 apply_reverify.py — merge research-agent re-verification results into
 data/landscape.json.

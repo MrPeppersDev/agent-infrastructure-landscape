@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Postbuild: machine-readable exports and change feeds.
 //
 //   /api/index.json                 every system: id, name, family, section, status, JSON url

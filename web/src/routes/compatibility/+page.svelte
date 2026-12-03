@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /compatibility — pick 2–6 systems (say a framework, a memory layer and a
   // vector store) and see, for every pair, the catalog's evidence that they

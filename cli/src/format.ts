@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Output formatters for the landscape CLI.
 //
 // Three modes, selectable via global flags:

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Collector for "Stacks in use" (spec 0003). Runs in the Pages workflow
 // with the workflow's GITHUB_TOKEN (public data only), at most once a week
 // (the workflow caches the output by ISO week). Never fails the deploy: on

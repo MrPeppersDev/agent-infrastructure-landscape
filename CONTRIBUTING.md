@@ -56,6 +56,7 @@ Run what applies to the files you changed. CI runs the same checks.
 | `worker/` | `npx tsx worker/test/handler.test.ts` |
 | `web/` | `cd web && NODE_OPTIONS=--max-old-space-size=6144 npx svelte-check --threshold error`, then `npm run build` and `node scripts/smoke.mjs` |
 | `mcp/src/stack-check.ts` | Also `make action` and commit the regenerated `action/dist/` |
+| Any new source file | Start it with the SPDX header; `python3 scripts/check_spdx.py --fix` adds it (CI checks it) |
 | `.github/workflows/` | `make workflow-docs` and commit the regenerated `docs/architecture/workflows.md` (CI checks it) |
 | Ranking or composer logic | If a golden pick moves on purpose, review it and re-record: `cd mcp && node dist/golden-stacks.js --update` |
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the /graph view (issue #16).
 //
 // Cytoscape consumes a flat "elements" array of `{ data: {...} }` objects;

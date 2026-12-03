@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """
 test_check_staleness.py — unit tests for scripts/check_staleness.py.
 

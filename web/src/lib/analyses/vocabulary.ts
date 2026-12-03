@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the vocabulary-drift analysis (issue #26).
 //
 // We track when memory-vocabulary terms first appear and how their

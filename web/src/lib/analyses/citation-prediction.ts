@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for Wang-Song-Barabási citation modelling per record (issue #58).
 //
 // Methodology

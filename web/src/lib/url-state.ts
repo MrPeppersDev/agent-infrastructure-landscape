@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // URL ↔ state codec for issue #12. The three stores (search, filters, sort)
 // are serialised into compact query params so views are bookmarkable and
 // shareable. The codec is intentionally side-effect-free: callers wire it

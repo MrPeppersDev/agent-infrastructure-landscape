@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Free-text search state. Issue #10 wires this up to a real matcher and
 // SearchBox component. Issue #12 mirrors the value into the URL as `q=`.
 //

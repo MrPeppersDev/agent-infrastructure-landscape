@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure ranking function shared by the /recommend surfaces (issue #96).
 //
 // Spec — PHASE_2_SPEC.html §4.1. The function answers two questions, on

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Curated, cited migration notes for archived / deprecated / acquired /
 // maintenance-mode systems (data/migrations.json).
 import raw from '../../../data/migrations.json';

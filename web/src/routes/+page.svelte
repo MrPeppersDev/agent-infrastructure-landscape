@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // The Atlas: every system and every column in one table. The focused
   // views for one audience live under /catalogs (taxonomy/silos.json) and

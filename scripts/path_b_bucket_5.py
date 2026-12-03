@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Path B — Bucket 5: PKM / voice-first / Claude Code / file-backed deep fill.
 
 Sections covered (4):

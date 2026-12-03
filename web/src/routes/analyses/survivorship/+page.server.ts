@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time loader for /analyses/survivorship (issue #23). Same shape as
 // /leaderboards — ship records + edges, let the page do the classification
 // pass client-side. Round 23: also ship detected lineages so the

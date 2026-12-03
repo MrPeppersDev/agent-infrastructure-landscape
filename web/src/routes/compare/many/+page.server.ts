@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /compare/many — 2–5 systems side by side. Only the picker list ships with
 // the page; each selected system's full record is fetched from the static
 // /api/systems/<id>.json export.

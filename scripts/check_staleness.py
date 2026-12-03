@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 check_staleness.py — flag catalog rows whose upstream repo has gone quiet.
 

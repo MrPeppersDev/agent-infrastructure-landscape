@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time loader for /best/[slug] — long-tail landing pages that
 // answer high-intent feature-based queries ("agent memory with MCP",
 // "open-source agent memory", "HIPAA agent memory"). Refs #105.

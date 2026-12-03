@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """
 _llm_client.py — Anthropic LLM plumbing for the capability sweep.
 

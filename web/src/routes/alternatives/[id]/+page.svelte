@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /alternatives/[id] — "<System> alternatives". Live systems that do what
   // this one does, ranked by shared memory design + must-haves (logic:

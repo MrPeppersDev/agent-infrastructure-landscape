@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Keep the README's headline system count equal to data/landscape.json.
 
 Rewrites the first "**N systems**" in README.md. Run by `make build`;

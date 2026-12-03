@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Postbuild link validator: walks build/*.html, extracts href values, and
 // reports broken internal links or links to bare hosts. The point is to
 // fail the build before a regression like the broken `https://github.com/`

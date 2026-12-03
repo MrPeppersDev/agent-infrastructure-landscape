@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Whole-stack composer (/build, MCP `plan_stack`, CLI `landscape stack`):
 // turn one set of answers about the product into one pick per layer of an
 // agent stack, then check the picks against each other.

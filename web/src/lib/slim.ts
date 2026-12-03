@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Server-only: catalog records cut down to the cells a page actually reads,
 // so prerendered pages ship a slice instead of the whole catalog (#324).
 // Top-level fields (id, name, tier, url, sections, taxonomy,

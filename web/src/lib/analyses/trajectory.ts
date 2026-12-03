@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Pure helpers for the /analyses/trajectory view (issue #34).
 //
 // Combines multiple per-record signals (funding cadence, release recency,

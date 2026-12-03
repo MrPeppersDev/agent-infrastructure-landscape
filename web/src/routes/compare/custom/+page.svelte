@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // /compare/custom — compare ANY two catalog systems, client-side (#134).
   //

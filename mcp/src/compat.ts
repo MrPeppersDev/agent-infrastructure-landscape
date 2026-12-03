@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Compatibility check: "do these systems work together?"
 //
 // For every pair of selected systems, collect the catalog's evidence that

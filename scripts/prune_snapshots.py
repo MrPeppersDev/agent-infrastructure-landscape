@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 prune_snapshots.py — retention for the daily bot snapshots in docs/.
 

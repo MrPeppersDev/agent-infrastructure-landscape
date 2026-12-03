@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Build-time numbers for the findings' {tokens} (see findings.ts).
 // Server/prerender only: it reads the full catalog.
 

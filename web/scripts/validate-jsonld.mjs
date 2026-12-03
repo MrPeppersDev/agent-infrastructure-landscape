@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Postbuild structured-data validator: walks build/*.html, extracts every
 // `<script type="application/ld+json">` block, parses it as JSON, and runs
 // a minimal schema.org validation pass. Fails the build on any invalid

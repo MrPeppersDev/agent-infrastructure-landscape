@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 v1_2_migrate_schema.py — schema v1.2.0: four buyer cells.
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Stacks in use (spec 0003): which catalogued systems public open-source
 // agent projects actually combine. Pure functions: matching a repository's
 // manifests to catalog records (the stack check's own parser and package

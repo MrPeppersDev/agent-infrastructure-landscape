@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 fetch_opendigger.py — fill the `developer-activity-opendigger` cell (schema
 v1.1.0, issue #150) from the OpenDigger API (X-lab2017/open-digger).

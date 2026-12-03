@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // JSON-LD schema builders. Return plain objects ready for JSON.stringify
 // and emission inside a <script type="application/ld+json"> tag.
 //

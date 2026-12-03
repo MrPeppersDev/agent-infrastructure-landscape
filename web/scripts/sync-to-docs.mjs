@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Postbuild: sync web/build/ → ../docs/ without clobbering project markdown.
 //
 // Why this script exists: docs/ predates the Pages build target — it's where

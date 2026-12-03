@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // submit-issue.ts — pure function that builds a GitHub Issue URL from
 // the /submit form's state. Per issue #28 (2026-05-13 Option A decision),
 // new-system intake is routed through a pre-filled GitHub Issue rather

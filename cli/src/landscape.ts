@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
 // landscape — CLI for the AI agent infrastructure landscape catalog.
 //
 // Read-only subcommands mirroring the MCP server in ../mcp. The query

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // /api/search-docs.json — the slim documents /search ranks client-side
 // (mcp/src/search.ts). Prerendered; fetched lazily so the page shell stays small.
 import { json } from '@sveltejs/kit';

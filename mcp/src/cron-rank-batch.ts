@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Batch runner that wraps `rankCandidates()` for the recommendation-drift cron.
 //
 // Phase 2 / Gate 6 (issue #100). The drift workflow replays

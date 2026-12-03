@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """
 cron_capability_incremental.py — re-score `capability_composite_score` for
 rows whose `capability_benchmark_sources` cell changed in the past 24h.

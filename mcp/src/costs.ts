@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Memory-layer cost estimator: published list prices (data/pricing/memory.json)
 // applied to a workload (users × messages × size × retrievals).
 //

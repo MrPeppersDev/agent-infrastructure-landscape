@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // URL slug helpers for section and comparison pages. Kept free of any
 // catalog import so client components can use them without pulling the
 // dataset into the browser bundle (issue #324).

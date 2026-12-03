@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Tests for `--silo` scoping (HANDOFF §8.1): each silo's tools exist, a
 // scoped server lists only the discovery tools plus the silo's own, and
 // search defaults to the silo's sections.

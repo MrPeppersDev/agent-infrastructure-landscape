@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Findings — the catalog's five publishable headlines. Shared
 // between /findings (hub) and /findings/[slug] (per-finding article).
 //

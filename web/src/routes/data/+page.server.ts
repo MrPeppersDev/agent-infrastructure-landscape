@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import { getRecords } from '$lib/data';
 import { getFamilies, familyForSection, primarySectionOf } from '$lib/families';
 import { allEvents } from '$lib/history';

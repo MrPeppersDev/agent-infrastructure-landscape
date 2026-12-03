@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Postbuild step: emit per-route Open Graph SVG images. Refs #105.
 //
 // Why SVG (not PNG): zero new dependencies, no native build toolchain.

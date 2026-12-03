@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Prerendered loader for the benchmark coverage matrix (issue #24).
 //
 // All extraction runs client-side from the bundled JSON; nothing here

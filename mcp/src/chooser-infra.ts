@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Agent-framework and data-store chooser (/choose/framework, /choose/data):
 // the same honesty rules as the memory-layer chooser (chooser.ts), with
 // question sets for the Agents and Data catalogs.

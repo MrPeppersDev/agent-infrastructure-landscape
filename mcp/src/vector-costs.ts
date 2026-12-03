@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Vector-store cost estimator: published list prices (data/pricing/vector.json)
 // applied to a workload (vectors stored × dimensions, writes, queries).
 //

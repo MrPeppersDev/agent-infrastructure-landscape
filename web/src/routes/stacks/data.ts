@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Stacks in use (spec 0003). data/stacks-in-use.json is written at deploy
 // by mcp/src/collect-wild.ts (cached weekly); local and PR builds don't
 // have it, and the page says so. Production write-ups come from the

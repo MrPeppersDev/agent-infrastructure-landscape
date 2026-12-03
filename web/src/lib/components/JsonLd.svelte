@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script lang="ts">
   // Emits one or more application/ld+json blocks in the page head. Accepts
   // a single schema object or an array. Uses @html so any stray closing

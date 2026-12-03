@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Round-10 cleanup pass: resolve 134 shallow-prose cells.
 
 For each shallow-prose cell, classify into one of three categories:
