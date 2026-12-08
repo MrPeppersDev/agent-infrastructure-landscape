@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LANDSCAPE = ROOT / "data" / "landscape.json"
 DEFAULT_DRIFT_DIR = ROOT / "docs"
 
-STALE_DAYS = 55  # gate-6 cell-level staleness threshold from scripts/validate.py
+STALE_DAYS = 55  # this script's own row-level cutoff; validate.py gate 6 uses 183/365/730-day cell buckets, not 55
 
 
 def load_landscape() -> dict[str, Any]:

@@ -75,10 +75,14 @@ def capture_snapshot(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]]
     return snap
 
 
-def find_prior_baseline() -> Path | None:
+def find_prior_baseline(today: dt.date | None = None) -> Path | None:
+    """Newest baseline dated strictly before `today` (default: the real
+    today). A same-day re-run overwrites today's file, so it must not count
+    as the prior one: it would diff against itself."""
     if not BASELINE_DIR.exists():
         return None
-    files = sorted(BASELINE_DIR.glob("rebaseline-*.json"), reverse=True)
+    cutoff = f"rebaseline-{(today or dt.date.today()).isoformat()}.json"
+    files = sorted((f for f in BASELINE_DIR.glob("rebaseline-*.json") if f.name < cutoff), reverse=True)
     return files[0] if files else None
 
 
@@ -311,7 +315,7 @@ def run(args: argparse.Namespace) -> int:
     records = data.get("records") or []
     current = capture_snapshot(records)
 
-    prior_path = find_prior_baseline()
+    prior_path = find_prior_baseline(today)
     prior_snapshot: dict[str, dict[str, Any]] | None = None
     if prior_path:
         try:

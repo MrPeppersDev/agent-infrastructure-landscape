@@ -53,6 +53,10 @@ jobs:
         run: python3 scripts/test_check_staleness.py
       - name: Capability-incremental only pins cited benchmark data
         run: python3 scripts/test_capability_incremental.py
+      - name: Section audit tolerates a no-proposal run
+        run: python3 scripts/test_audit_section_workflow.py
+      - name: Capability rebaseline picks the prior week's baseline
+        run: python3 scripts/test_capability_rebaseline.py
       - name: Vendor price sweep picks mapped rows
         run: python3 scripts/test_vendor_price_sweep.py
       - name: Price entries point at catalog records

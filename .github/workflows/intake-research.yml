@@ -2,7 +2,7 @@
 #
 # Trigger: when an Issue is opened OR labelled `intake`. The Issue still
 # gets logged (audit trail). This workflow fans out automated research
-# across the catalog's 85 columns, builds a record dict, opens a draft
+# across the catalog's 110 cell columns, builds a record dict, opens a draft
 # PR for maintainer review. The maintainer-review gate is the whole
 # point — auto-merging is explicitly out of scope.
 #
@@ -10,7 +10,7 @@
 #   research_intake.py  →  /tmp/record.json
 #       (fetches GitHub repo metadata, primary URL HTML, arxiv abstract;
 #        keyword-scans for obs/cost/eval integration mentions; emits a
-#        full 85-cell record dict per docs/SCHEMA.md §3a)
+#        full 110-cell record dict per docs/SCHEMA.md §3a)
 #   apply_intake_pr.py  →  draft PR
 #       (inserts <tr> into landscape.html, runs `make build` + `make
 #        validate`, opens a draft PR with the run-trail markdown body)

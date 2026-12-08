@@ -36,6 +36,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 - `scripts/carry_intake_branch.py` copies a bot-researched record onto current `main` when the bot couldn't open its PR.
 
 ### Changed (bots)
+- The section audit bot records its rotation date when the audit finds nothing to propose; it used to fail that step and pick the same section again.
+- The capability-incremental bot looks back 7 days and skips rows that already have a review PR, so rows over its per-run cap are opened on a later run instead of being lost.
+- The capability rebaseline compares against the newest baseline dated before the run, so a same-day re-run no longer diffs against itself.
 - The release-watch bot no longer drops the release that hits its per-run cap: that entry stays unseen and is opened on the next run.
 - The vendor price sweep checks the vendors with a known pricing page instead of the first 20 hosted rows, and no longer strips letters from host names such as `wandb.ai`.
 - The external-landscapes bot commits new snapshot folders; it used to skip them because they were untracked.

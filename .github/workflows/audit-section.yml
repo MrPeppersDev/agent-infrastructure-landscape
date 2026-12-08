@@ -108,9 +108,19 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # Exit 2 means the audit ran but found nothing to propose. It has
+          # already written today's date to audit/section-rotation.json, so
+          # carry on: the next step commits that date. Any other non-zero
+          # exit is a real failure.
+          rc=0
           python3 scripts/audit_section.py \
             "${{ steps.pick.outputs.section }}" \
-            --mode "${{ steps.pick.outputs.mode }}"
+            --mode "${{ steps.pick.outputs.mode }}" || rc=$?
+          if [ "$rc" -eq 2 ]; then
+            echo "::notice::Audit found nothing to propose; recording the rotation date."
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
 
       - name: Apply audit PR
         env:
