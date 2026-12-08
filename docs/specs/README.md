@@ -16,4 +16,6 @@ Copy [`TEMPLATE.md`](TEMPLATE.md), take the next number, open a PR with status `
 | [0008](0008-cli.md) | Command-line interface (`landscape` CLI), retrospective | shipped |
 | [0009](0009-data-pipeline.md) | Catalog data pipeline: `make build`, 8 validation gates, contradiction lint, apply scripts, stack index, validate workflow, retrospective | shipped |
 | [0010](0010-website-and-exports.md) | Website and exports: SvelteKit site, build chain, static API and feeds, Pages deploy, PR checks, retrospective | shipped |
-| — | More retrospective specs for features shipped before 2026-11-30 are being written | — |
+| [0011](0011-catalog-silos.md) | Catalog silos: `taxonomy/silos.json`, `/catalogs`, per-silo exports and feeds, `--silo` scoping in MCP, the hosted endpoint and the CLI, retrospective | shipped |
+| [0012](0012-bots.md) | Bots: scheduled and event-driven workflows (release watch, repo health, staleness, drift, capability, audit, pulse, price sweep, external landscapes, dataset release, intake, correction, diff preview), retrospective | shipped |
+| [0013](0013-cost-calculators.md) | Cost calculators: memory layers, vector stores and the whole-stack bill, price files, `/costs`, MCP tools, retrospective | shipped |
