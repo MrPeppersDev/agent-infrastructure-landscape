@@ -17,7 +17,7 @@
 # intake-research.yml is still subject to maintainer review.
 #
 # Operational properties:
-#   - Schedule: every 30 minutes (`*/30 * * * *`).
+#   - Schedule: every 2 hours (`17 */2 * * *`).
 #   - Manual trigger: workflow_dispatch is enabled.
 #   - Permissions: contents:write (commit updated _feeds-seen.json),
 #     issues:write (open intake issues).

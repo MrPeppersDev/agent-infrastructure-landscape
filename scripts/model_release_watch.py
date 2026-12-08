@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Event-driven model release watch (Phase 2 / Gate 8 — issue #102).
 
-Runs every 30 minutes via .github/workflows/model-release-watch.yml.
+Runs every 2 hours via .github/workflows/model-release-watch.yml.
 Polls a controlled list of vendor RSS/Atom feeds at data/_feeds.yml.
 For each entry that has not been seen before (per data/_feeds-seen.json)
 AND matches the release-keyword filter, opens a GitHub issue labelled
@@ -12,7 +12,7 @@ enrichment and draft-PR creation.
 
 Architectural note: the spec described webhook + RSS poller. This static
 site has no webhook receiver, so the gate ships only the poller half.
-The "every 30 min" cadence is event-driven enough in practice — most
+The "every 2 hours" cadence is event-driven enough in practice — most
 vendor releases sit on a blog feed for hours before downstream tools
 pick them up.
 
