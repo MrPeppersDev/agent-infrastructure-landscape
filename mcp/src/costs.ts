@@ -30,6 +30,8 @@ export interface VendorPricing {
   record?: string;
   model: 'requests' | 'credits' | 'metered-credits' | 'tokens' | 'agents';
   source: string;
+  /** Date this entry was last compared with the vendor's page; absent → the file's date applies. */
+  checked?: string;
   plans: Plan[];
   beyond: string;
   notes?: string;
@@ -45,6 +47,8 @@ export interface Estimate {
   working: string[];
   caveat: string | null;
   source: string;
+  /** Date the price was last compared with the source page; null when no date is recorded. */
+  checked: string | null;
 }
 
 const TOKENS_PER_BYTE = 0.25;
@@ -55,7 +59,7 @@ export function estimate(v: VendorPricing, w: Workload): Estimate {
   const msgs = w.users * w.messagesPerUser;
   const retrievals = msgs * w.retrievalsPerMessage;
   const tokens = msgs * w.bytesPerMessage * TOKENS_PER_BYTE;
-  const base = { system: v.system, source: v.source };
+  const base = { system: v.system, source: v.source, checked: v.checked ?? null };
   const over = (working: string[]): Estimate => ({ ...base, monthlyUsd: null, plan: v.beyond, working, caveat: 'Usage is beyond the largest published plan; the vendor quotes this privately.' });
 
   switch (v.model) {
@@ -129,8 +133,10 @@ function p(x: unknown): string {
   return num(Number(x));
 }
 
-export function estimateAll(vendors: VendorPricing[], w: Workload): Estimate[] {
+/** `fileChecked` is the pricing file's own date, used for entries without a date of their own. */
+export function estimateAll(vendors: VendorPricing[], w: Workload, fileChecked?: string): Estimate[] {
   return vendors
     .map((v) => estimate(v, w))
+    .map((e) => ({ ...e, checked: e.checked ?? fileChecked ?? null }))
     .sort((a, b) => (a.monthlyUsd ?? Infinity) - (b.monthlyUsd ?? Infinity) || a.system.localeCompare(b.system));
 }

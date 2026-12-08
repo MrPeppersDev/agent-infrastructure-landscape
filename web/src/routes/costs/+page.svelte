@@ -35,8 +35,8 @@
     const qs = p.toString() ? `?${p}` : '';
     if (location.search !== qs) history.replaceState({}, '', `${location.pathname}${qs}`);
   });
-  const results = $derived(estimateAll(data.pricing.vendors, w));
-  const vresults = $derived(vectorEstimateAll(data.vectorPricing.vendors, vw));
+  const results = $derived(estimateAll(data.pricing.vendors, w, data.pricing.checked));
+  const vresults = $derived(vectorEstimateAll(data.vectorPricing.vendors, vw, data.vectorPricing.checked));
   const usd = (n: number | null) => (n == null ? 'Contact sales' : n === 0 ? '$0' : `$${n >= 100 ? Math.round(n).toLocaleString('en-US') : n.toFixed(2)}`);
   const VFIELDS: { k: keyof VectorWorkload; label: string; step: number; hint: string }[] = [
     { k: 'vectors', label: 'Vectors stored', step: 100000, hint: 'chunks or memories in the index' },
@@ -96,7 +96,7 @@
         </div>
         <ul class="work">{#each r.working as x (x)}<li>{x}</li>{/each}</ul>
         {#if r.caveat}<p class="cav">{r.caveat}</p>{/if}
-        <p class="src"><a href={r.source} rel="nofollow noopener">Pricing page</a> · checked {data.pricing.checked}</p>
+        <p class="src"><a href={r.source} rel="nofollow noopener">Pricing page</a> · checked {r.checked ?? 'date not recorded'}</p>
       </li>
     {/each}
   </ol>
@@ -121,7 +121,7 @@
         </div>
         <ul class="work">{#each r.working as x (x)}<li>{x}</li>{/each}</ul>
         {#if r.caveat}<p class="cav">{r.caveat}</p>{/if}
-        <p class="src"><a href={r.source} rel="nofollow noopener">Pricing page</a> · checked {data.vectorPricing.checked}</p>
+        <p class="src"><a href={r.source} rel="nofollow noopener">Pricing page</a> · checked {r.checked ?? 'date not recorded'}</p>
       </li>
     {/each}
   </ol>
@@ -129,8 +129,8 @@
 
   <p class="foot">
     Estimates assume one memory write per message and about 4 bytes per token. They cover the memory layer's own fees only;
-    LLM calls your app makes are extra, and so are LLM calls the layer bills separately. Prices change, so confirm on the vendor's
-    page before you commit. Vector-store estimates assume one namespace / collection and 4 bytes per dimension. Missing a vendor,
+    LLM calls your app makes are extra, and so are LLM calls the layer bills separately. Each price shows the date it was last compared with the vendor's page; the dates differ because
+    a re-check only updates the entries it could confirm. Prices change, so confirm on the vendor's page before you commit. Vector-store estimates assume one namespace / collection and 4 bytes per dimension. Missing a vendor,
     or found a price that changed? Edit the <a href="https://github.com/MrPeppersDev/agent-infrastructure-landscape/blob/main/data/pricing/memory.json">memory</a>
     or <a href="https://github.com/MrPeppersDev/agent-infrastructure-landscape/blob/main/data/pricing/vector.json">vector-store</a> pricing file.
     To pick a layer on features first, use the <a href="{base}/choose">chooser</a>.

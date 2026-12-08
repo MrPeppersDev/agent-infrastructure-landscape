@@ -39,6 +39,8 @@ export interface VectorPricing {
   record?: string;
   model: 'pinecone' | 'turbopuffer' | 'weaviate' | 'zilliz' | 'unpublished';
   source: string;
+  /** Date this entry was last compared with the vendor's page; absent → the file's date applies. */
+  checked?: string;
   units?: string;
   plans?: Plan[];
   rates?: Record<string, number>;
@@ -57,6 +59,8 @@ export interface VectorEstimate {
   working: string[];
   caveat: string | null;
   source: string;
+  /** Date the price was last compared with the source page; null when no date is recorded. */
+  checked: string | null;
 }
 
 const num = (n: number) => Math.round(n).toLocaleString('en-US');
@@ -70,7 +74,7 @@ export function vectorEstimate(v: VectorPricing, w: VectorWorkload): VectorEstim
   const requests = Math.ceil(w.writesPerMonth / Math.max(1, w.batchSize));
   const requestKb = (Math.min(w.batchSize, w.writesPerMonth || w.batchSize) * bytesPerVector) / 1024;
   const size = `${num(w.vectors)} vectors × ${num(bytesPerVector)} bytes (${w.dimensions} dims × 4 + ${w.metadataBytes} metadata) ≈ ${gb(storageGb)} GB stored`;
-  const base = { system: v.system, source: v.source, atLeast: false };
+  const base = { system: v.system, source: v.source, checked: v.checked ?? null, atLeast: false };
   const plans = v.plans ?? [];
   const r = v.unit_rules ?? {};
 
@@ -162,8 +166,10 @@ function p(x: unknown): string {
   return num(Number(x));
 }
 
-export function vectorEstimateAll(vendors: VectorPricing[], w: VectorWorkload): VectorEstimate[] {
+/** `fileChecked` is the pricing file's own date, used for entries without a date of their own. */
+export function vectorEstimateAll(vendors: VectorPricing[], w: VectorWorkload, fileChecked?: string): VectorEstimate[] {
   return vendors
     .map((v) => vectorEstimate(v, w))
+    .map((e) => ({ ...e, checked: e.checked ?? fileChecked ?? null }))
     .sort((a, b) => (a.monthlyUsd ?? Infinity) - (b.monthlyUsd ?? Infinity) || a.system.localeCompare(b.system));
 }
