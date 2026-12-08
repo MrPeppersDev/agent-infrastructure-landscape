@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 ## [Unreleased]
 
 ### Added (product)
+- **Seen in use** on every system page: how many of the sampled public open-source projects list the system in a dependency file (with sample size and date), example projects, what it is most often combined with, and the cited production write-ups that name it. Shown only where there is evidence; a system that wasn't in the sample says so.
 - **For vendors** (`/vendors`): how listing works (free, never paid), which sources count, how to correct a listing, and a "listed" badge snippet that links to your system page. Spec 0006.
 - **Stacks in use** (`/stacks`, `/api/stacks-in-use.json`): which catalogued systems real projects use together, from a weekly sample of public open-source agent projects' dependency files and from the catalog's cited production write-ups, with method, sample size, date and limits on the page. Spec 0003.
 
