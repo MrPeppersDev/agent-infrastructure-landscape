@@ -20,8 +20,9 @@
 #   - Permissions: contents:write (snapshot + FINDINGS commit),
 #     issues:write (tracking issue).
 #   - Auth: GITHUB_TOKEN.
-#   - Idempotency: re-runs on the same date overwrite the FINDINGS doc
-#     and re-use the existing baseline file (date-keyed).
+#   - Idempotency: re-runs on the same date overwrite that day's FINDINGS
+#     doc and baseline file. The prior baseline is always the newest file
+#     dated before the run, so a re-run diffs against last week, not itself.
 
 name: Capability rebaseline
 

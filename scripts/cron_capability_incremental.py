@@ -75,7 +75,7 @@ def load_landscape() -> dict[str, Any]:
     return json.loads(LANDSCAPE.read_text(encoding="utf-8"))
 
 
-def iso_within_24h(iso: str | None, today: dt.datetime) -> bool:
+def iso_within_24h(iso: str | None, today: dt.datetime, hours: int = 24) -> bool:
     if not iso:
         return False
     try:
@@ -87,7 +87,7 @@ def iso_within_24h(iso: str | None, today: dt.datetime) -> bool:
     except ValueError:
         return False
     delta = today - t
-    return delta.total_seconds() < 86400 and delta.total_seconds() >= 0
+    return delta.total_seconds() < hours * 3600 and delta.total_seconds() >= 0
 
 
 def per_cell_changed_at(record: dict[str, Any]) -> str | None:
@@ -102,11 +102,11 @@ def per_cell_changed_at(record: dict[str, Any]) -> str | None:
     return None
 
 
-def affected_via_git(today: dt.datetime) -> set[str]:
+def affected_via_git(today: dt.datetime, hours: int = 24) -> set[str]:
     """Run `git log --since=24h -p data/landscape.json` and find row ids
     whose hunks also touched the capability-benchmark-sources cell.
     """
-    since = (today - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%S")
+    since = (today - dt.timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%S")
     try:
         proc = subprocess.run(
             ["git", "log", f"--since={since}", "-p", "--", "data/landscape.json"],
@@ -159,9 +159,9 @@ def has_benchmark_data(record: dict[str, Any]) -> bool:
     return bool(cell.get("citation")) and (cell.get("status") == "real-data" or prov.get("verified") is True)
 
 
-def find_affected(today: dt.datetime) -> list[dict[str, Any]]:
+def find_affected(today: dt.datetime, hours: int = 24) -> list[dict[str, Any]]:
     """Return list of records whose capability-benchmark-sources changed
-    in the past 24h. Each entry is the raw record (used by the PR body).
+    in the past `hours` hours. Each entry is the raw record (used by the PR body).
     """
     data = load_landscape()
     records = data.get("records") or []
@@ -174,11 +174,11 @@ def find_affected(today: dt.datetime) -> list[dict[str, Any]]:
             continue
         # 1. per-cell timestamp
         ts = per_cell_changed_at(rec)
-        if iso_within_24h(ts, today):
+        if iso_within_24h(ts, today, hours):
             affected_ids.add(rec["id"])
 
     # 3. git fallback (cell-level hunks)
-    affected_ids.update(affected_via_git(today))
+    affected_ids.update(affected_via_git(today, hours))
 
     return [r for r in records if r.get("id") in affected_ids and has_benchmark_data(r)]
 
@@ -197,7 +197,7 @@ def render_pr_body(record: dict[str, Any]) -> str:
     lines = [
         f"## Auto-PR — capability re-score request for `{record['id']}`",
         "",
-        f"Row **{record.get('name','?')}** had its `{CELL_SLUG}` cell change in the past 24h. "
+        f"Row **{record.get('name','?')}** had its `{CELL_SLUG}` cell change recently. "
         "Phase 2 / Gate 6 (issue #100) requires a re-score review — the recommender "
         f"reads `{SCORE_SLUG}` verbatim, so a sources change should be reflected in the "
         "score (or explicitly noted as not).",
@@ -224,6 +224,51 @@ def render_pr_body(record: dict[str, Any]) -> str:
         "(Phase 2 / Gate 6). Daily runs move signal, not state._",
     ]
     return "\n".join(lines)
+
+
+TITLE_PREFIX = "capability-incremental: review "
+
+
+def handled_from_prs(prs: list[dict[str, Any]], since: dt.datetime) -> set[str]:
+    """Row ids that already have a review PR (open, merged or closed)
+    created at or after `since`. Title format: `<prefix><id> (<date>)`."""
+    handled: set[str] = set()
+    for pr in prs:
+        title = str(pr.get("title") or "")
+        if not title.startswith(TITLE_PREFIX) or " (" not in title:
+            continue
+        try:
+            created = dt.datetime.fromisoformat(str(pr.get("createdAt")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if created >= since:
+            handled.add(title[len(TITLE_PREFIX):].rsplit(" (", 1)[0])
+    return handled
+
+
+def list_handled(since: dt.datetime) -> set[str]:
+    """Ask GitHub which rows already got a review PR since `since`. On any
+    failure return an empty set: the PR-title dedupe in open_pr_for still
+    stops same-day duplicates."""
+    proc = subprocess.run(
+        ["gh", "pr", "list", "--state", "all", "--limit", "500",
+         "--search", f"\"{TITLE_PREFIX.strip()}\" in:title",
+         "--json", "title,createdAt"],
+        capture_output=True, text=True, cwd=str(ROOT),
+    )
+    if proc.returncode != 0:
+        print(f"cron_capability_incremental: gh pr list failed: {proc.stderr.strip()}", file=sys.stderr)
+        return set()
+    try:
+        return handled_from_prs(json.loads(proc.stdout or "[]"), since)
+    except json.JSONDecodeError:
+        return set()
+
+
+def split_by_cap(affected: list[dict[str, Any]], handled: set[str], max_emit: int):
+    """Drop rows that already have a PR, then split into (emit, left_over)."""
+    pending = [r for r in affected if r["id"] not in handled]
+    return pending[:max_emit], pending[max_emit:]
 
 
 # ---------------------------------------------------------------------------
@@ -280,10 +325,13 @@ def run(args: argparse.Namespace) -> int:
         today_dt = dt.datetime.now(dt.timezone.utc)
     today = today_dt.date()
 
-    affected = find_affected(today_dt)
+    # Look back --window-hours, not 24h: rows over the --max-emit cap on an
+    # earlier run are still inside the window and get picked up, because rows
+    # that already have a review PR are skipped.
+    affected = find_affected(today_dt, args.window_hours)
     print(
         f"cron_capability_incremental: {len(affected)} row(s) affected "
-        f"(window=24h, today={today.isoformat()}).",
+        f"(window={args.window_hours}h, today={today.isoformat()}).",
         file=sys.stderr,
     )
     if args.output:
@@ -293,12 +341,15 @@ def run(args: argparse.Namespace) -> int:
         )
     if not affected:
         return 0
-    for rec in affected[: args.max_emit]:
+    handled = set() if args.dry_run else list_handled(today_dt - dt.timedelta(hours=args.window_hours))
+    emit, left_over = split_by_cap(affected, handled, args.max_emit)
+    for rec in emit:
         open_pr_for(rec, today, args.dry_run)
-    if len(affected) > args.max_emit:
+    if left_over:
         print(
             f"cron_capability_incremental: capped at {args.max_emit}; "
-            f"{len(affected) - args.max_emit} more queued for next run.",
+            f"{len(left_over)} more will be picked up by the next run "
+            f"(they stay in the {args.window_hours}h window and have no PR yet).",
             file=sys.stderr,
         )
     return 0
@@ -311,6 +362,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                    help="Override today (ISO date). Default: actual UTC today.")
     p.add_argument("--max-emit", type=int, default=20,
                    help="Cap on PRs opened per run (default: 20).")
+    p.add_argument("--window-hours", type=int, default=168,
+                   help="Look-back window for changed cells (default: 168 = 7 days). "
+                        "Wider than a day so rows over --max-emit are seen again.")
     p.add_argument("--output", type=Path, default=None,
                    help="Optional: write JSON list of affected rows to PATH.")
     p.add_argument("--dry-run", action="store_true",

@@ -7,7 +7,7 @@ Reads a GitHub Issue (intake-labelled, body in the format produced by
 .github/ISSUE_TEMPLATE/intake.yml and web/src/lib/submit-issue.ts) and
 emits a complete record dict matching `data/landscape.json`'s records[].
 
-Each of the 96 cells is filled with `{value, citation, status, tier}`
+Each of the 110 cells is filled with `{value, citation, status, tier}`
 per docs/SCHEMA.md §3a. Per-cell strategy:
 
   T1 cells (auto-verifiable):

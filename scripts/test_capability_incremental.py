@@ -7,6 +7,7 @@ with cited benchmark data open a review PR (#500–#505 were no-op pins).
 """
 from __future__ import annotations
 
+import datetime as dt
 import sys
 from pathlib import Path
 
@@ -30,11 +31,51 @@ CASES = [
 ]
 
 
+def over_cap_rows_reach_a_later_run() -> bool:
+    """3 rows changed on 2026-12-07, cap 2. Day 2 must open the third one."""
+    ts = "2026-12-07T10:00:00+00:00"
+    records = []
+    for i in "abc":
+        r = rec("SWE-bench Verified 72.1% (vendor model card)", prov={"source": "scrape", "verified": True, "scraped_at": ts})
+        r["id"] = i
+        r["name"] = i
+        records.append(r)
+    saved = (c.load_landscape, c.affected_via_git, c.open_pr_for, getattr(c, "list_handled", None))
+    opened: list[str] = []
+    c.load_landscape = lambda: {"records": records}
+    c.affected_via_git = lambda today, hours=24: set()
+    c.open_pr_for = lambda record, today, dry_run: opened.append(record["id"])
+    c.list_handled = lambda since: set(opened)  # stands in for `gh pr list`
+    try:
+        c.main(["--today", "2026-12-08", "--max-emit", "2"])
+        c.main(["--today", "2026-12-09", "--max-emit", "2"])
+    finally:
+        c.load_landscape, c.affected_via_git, c.open_pr_for = saved[:3]
+        if saved[3] is not None:
+            c.list_handled = saved[3]
+    return sorted(opened) == ["a", "b", "c"]
+
+
+def handled_parsing() -> bool:
+    since = dt.datetime(2026, 12, 1, tzinfo=dt.timezone.utc)
+    prs = [
+        {"title": "capability-incremental: review foo-bar (2026-12-05)", "createdAt": "2026-12-05T14:00:00Z"},
+        {"title": "capability-incremental: review old (2026-11-01)", "createdAt": "2026-11-01T14:00:00Z"},
+        {"title": "something else", "createdAt": "2026-12-05T14:00:00Z"},
+    ]
+    return c.handled_from_prs(prs, since) == {"foo-bar"}
+
+
 def main() -> int:
     fails = [name for name, r, want in CASES if c.has_benchmark_data(r) != want]
+    for name, fn in (("over-cap rows reach a later run", over_cap_rows_reach_a_later_run),
+                     ("handled ids parsed from PR titles", handled_parsing)):
+        if not fn():
+            fails.append(name)
     for f in fails:
         print("FAIL:", f)
-    print(f"capability-incremental filter: {len(CASES) - len(fails)}/{len(CASES)} passed")
+    total = len(CASES) + 2
+    print(f"capability-incremental: {total - len(fails)}/{total} passed")
     return 1 if fails else 0
 
 
