@@ -89,7 +89,7 @@ export function contextPack(plan: StackPlan, packages: Record<string, string>, s
     '### Working rules',
     '',
     '- Use the component above for its layer. Ask before adding a second system for a layer that is already covered.',
-    '- Before adding or upgrading an AI dependency, check the manifest (`package.json`, `requirements.txt`, `pyproject.toml` or `stack.yml`): call `check_stack` on the landscape MCP server, or paste it into https://mrpeppersdev.github.io/agent-infrastructure-landscape/check. It flags archived, acquired, deprecated and stale systems and version drift.',
+    `- Before adding or upgrading an AI dependency, check the manifest (\`package.json\`, \`requirements.txt\`, \`pyproject.toml\` or \`stack.yml\`): call \`check_stack\` on the landscape MCP server, or paste it into ${site}/check. It flags archived, acquired, deprecated and stale systems and version drift. For one package, fetch \`${site}/api/packages/<npm|pypi|docker>/<name>.json\`; a 404 means the catalog does not track it.`,
     `- For a fact about a system (licence, pricing, deployment, MCP support, attestations), call \`get_record\` / \`get_system\` or open its catalog page. Don't rely on memory: the catalog dates and cites every value.`,
     `- To re-plan or compare: ${site}/build or the \`plan_stack\` tool.`,
     ''

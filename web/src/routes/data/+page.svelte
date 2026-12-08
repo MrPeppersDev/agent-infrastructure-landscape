@@ -82,6 +82,8 @@
     <li><a href="{REPO}/tree/main/mcp">MCP server</a>: <code>choose_memory_layer</code>, <code>check_stack</code>, <code>find_alternatives</code>, <code>search_records</code>, <code>compare</code>, <code>recent_changes</code> and more, for Claude, Cursor or any MCP client.</li>
     <li><a href="{REPO}/tree/main/cli">CLI</a>: <code>landscape check package.json --fail-on-attention</code> for CI, plus <code>choose</code>, <code>alternatives</code> and search with <code>--json</code>/<code>--csv</code>.</li>
     <li><a href="{base}/llms.txt">llms.txt</a>: a map of the site and data for LLM crawlers.</li>
+    <li><a href="{base}/agents">A rule for coding agents</a>: a section for <code>AGENTS.md</code> or <code>CLAUDE.md</code> that makes an agent check each AI package before adding it.</li>
+    <li>One package: <code>{base}/api/packages/&lt;npm|pypi|docker&gt;/&lt;name&gt;.json</code> gives its system, lifecycle status and, when it needs attention, live alternatives. A 404 means the package is not tracked. <a href="{base}/api/packages/index.json">List of tracked packages</a>.</li>
     <li><a href="{base}/api/stack-index.json">Stack-checker index</a>: npm, PyPI and Docker package names and GitHub repos mapped to systems and their lifecycle status.</li>
   </ul>
 

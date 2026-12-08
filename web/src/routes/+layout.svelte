@@ -93,6 +93,7 @@
       label: 'Data',
       items: [
         { path: '/data', label: 'Data & API' },
+        { path: '/agents', label: 'For coding agents' },
         { path: '/status', label: 'Bot status' },
         { path: '/submit', label: 'Submit a system' },
         { path: '/vendors', label: 'For vendors' },

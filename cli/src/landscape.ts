@@ -49,6 +49,7 @@ import type { Answers } from '../../mcp/dist/chooser.js';
 import { checkManifest, STATUS_LABEL, LICENCE_LABEL } from '../../mcp/dist/stack-check.js';
 import { procurementSheet, sheetToCsv, sheetToMarkdown } from '../../mcp/dist/procurement.js';
 import { contextPack, answersFromStackYaml } from '../../mcp/dist/context-pack.js';
+import { agentRules } from '../../mcp/dist/agent-rules.js';
 import { initFiles } from '../../mcp/dist/scaffold.js';
 import { planStack, slimPlan, toOpml, PRODUCTS, LAYERS, SITE } from '../../mcp/dist/composer.js';
 import type { StackAnswers, LayerId, ProductType } from '../../mcp/dist/composer.js';
@@ -359,6 +360,17 @@ program
     if (!o.out) return emit(md);
     appendFileSync(o.out, (existsSync(o.out) ? '\n' : '') + md);
     process.stderr.write(`landscape: wrote the context pack to ${o.out}\n`);
+  });
+
+program
+  .command('rules')
+  .description('A Markdown section for AGENTS.md, CLAUDE.md or .github/copilot-instructions.md that tells a coding agent to check each AI dependency against the catalog before adding it. Needs no stack.')
+  .option('--out <file>', 'write to a file instead of stdout (appended if it exists)')
+  .action((o: { out?: string }) => {
+    const md = agentRules(SITE);
+    if (!o.out) return emit(md);
+    appendFileSync(o.out, (existsSync(o.out) ? '\n' : '') + md);
+    process.stderr.write(`landscape: wrote the rule to ${o.out}\n`);
   });
 
 program
