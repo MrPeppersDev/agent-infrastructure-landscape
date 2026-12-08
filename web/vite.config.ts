@@ -1,11 +1,11 @@
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
-import { readFileSync } from 'node:fs';
+import stackIndex from '../data/stack-index.json';
 
 // The catalog's snapshot date (the stack index's generatedAt, which is the
 // latest last_verified_at in the data). Analyses measure ages against it, so
 // "active / stale / abandoned" move with the data, not with a hard-coded day.
-const SNAPSHOT_DATE: string = JSON.parse(readFileSync(new URL('../data/stack-index.json', import.meta.url), 'utf8')).generatedAt;
+const SNAPSHOT_DATE: string = (stackIndex as { generatedAt: string }).generatedAt;
 
 export default defineConfig({
   plugins: [sveltekit()],
