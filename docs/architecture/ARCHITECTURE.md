@@ -76,7 +76,7 @@ flowchart TB
 
   subgraph surf["Surfaces"]
     web["web/ SvelteKit"]
-    srv["mcp/src/server.ts<br>stdio MCP, 25 tools"]
+    srv["mcp/src/server.ts<br>stdio MCP, 26 tools"]
     wrk["worker/<br>Streamable HTTP MCP"]
     clib["cli/ landscape"]
     act["action/dist/stack-check.mjs"]
