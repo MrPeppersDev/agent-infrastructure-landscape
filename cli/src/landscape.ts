@@ -429,7 +429,12 @@ program
     if (plan.cost) {
       const c = plan.cost;
       lines.push('', `Monthly cost from published list prices: ${c.lowerBound ? 'at least ' : ''}$${Math.round(c.knownMonthlyUsd).toLocaleString('en-US')} (prices checked ${c.checked}; ${c.workload.runsPerDay} runs/day)`);
-      for (const l of c.lines) lines.push(`  ${l.name}: ${l.status === 'priced' ? '$' + Math.round(l.monthlyUsd ?? 0).toLocaleString('en-US') : l.status === 'contact-sales' ? 'contact sales' : 'no published price'}${l.plan ? ' — ' + l.plan : ''}`);
+      for (const l of c.lines) lines.push(`  ${l.name}: ${l.status === 'priced' ? '$' + Math.round(l.monthlyUsd ?? 0).toLocaleString('en-US') : l.status === 'contact-sales' ? 'contact sales' : 'no published price'}${l.plan ? ' — ' + l.plan : ''}`);      const r = c.range;
+      if (r && r.estimatedLines) {
+        const m = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+        lines.push(`With self-hosting estimates for the ${r.estimatedLines} component${r.estimatedLines === 1 ? '' : 's'} that have no published price: ${m(r.lowUsd)} to ${m(r.highUsd)} a month${r.unquotedLines ? `, plus ${r.unquotedLines} "contact sales" line${r.unquotedLines === 1 ? '' : 's'}` : ''} (assumptions checked ${r.checked})`);
+        for (const a of r.assumptions) lines.push(`  ${a.name}: ${m(a.lowUsd)} to ${m(a.highUsd)} — ${a.basis}${a.sources[0] ? '  ' + a.sources[0] : ''}`);
+      }
     }
     lines.push('', o.out ? `stack.yml written to ${o.out}` : plan.stackYaml);
     emit(lines.join('\n'));

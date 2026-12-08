@@ -389,7 +389,7 @@ export function selfHostEstimate(layer: string, sh: SelfHostAssumptions): CostLi
   if (lo && hi && lo !== hi) parts.push(`${lo.label} at ${usd(lo.usdPerHour)}/h to ${hi.label} at ${usd(hi.usdPerHour)}/h, ${HOURS} h a month`);
   else if (hi) parts.push(`${hi.label} at ${usd(hi.usdPerHour)}/h, ${HOURS} h a month`);
   const sources = [...new Set([lo?.source, hi?.source].filter((x): x is string => !!x))];
-  return { lowUsd, highUsd, basis: parts.join('. '), sources };
+  return { lowUsd, highUsd, basis: parts.map((p) => p.replace(/\.$/, '')).join('. '), sources };
 }
 
 /** Fill `estimate` on unpriced lines and sum the range. Lines beyond
