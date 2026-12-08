@@ -43,7 +43,7 @@
     { href: '/costs', title: 'Estimate the monthly bill', text: 'Price memory layers and vector stores for your workload from the vendors’ published list prices.' },
     { href: '/catalog', title: 'Browse everything', text: 'Every system in one table, with filters for layer, lifecycle, licence and more.' }
   ];
-  const TYPE_LABEL: Record<string, string> = { acquired: 'Acquired', dead: 'Shut down', deprecated: 'Deprecated', archived: 'Archived', renamed: 'Renamed' };
+  const TYPE_LABEL: Record<string, string> = { acquired: 'Acquired', dead: 'Shut down', deprecated: 'Deprecated', archived: 'Archived' };
 </script>
 
 <SeoHead
@@ -122,6 +122,7 @@
   {#if data.changes.length}
     <section aria-labelledby="h-changes" id="recent">
       <h2 id="h-changes">Recently acquired, archived or shut down</h2>
+      <p class="sub">Dates are when the catalog recorded the change; the note gives the date of the event where the source states one.</p>
       <ul class="rows">
         {#each data.changes as c}
           <li>

@@ -41,7 +41,7 @@ The root was a 1,006-row table. Nothing on the first screen said who the site is
 - **R2** Tasks MUST link to: build a stack, choose a component, check a stack, compare, costs, and the full catalog.
 - **R3** The layers section MUST list the focused catalogs (`taxonomy/silos.json`) with each one's tagline and system count, linking to the catalog's page.
 - **R4** Usage evidence MUST come from the stacks-in-use sample: the most used system in each core layer with its count and the sample size and date. Without a sample in the build it MUST say so and show the number of cited production write-ups instead. It MUST link to `/stacks` and MUST NOT call usage a reason to pick.
-- **R5** Recent changes MUST list the newest lifecycle events (acquired, shut down, deprecated, archived, renamed) with date, system link and note, and link to `/changes`.
+- **R5** Recent changes MUST list the newest lifecycle events (acquired, shut down, deprecated, archived) with date, system link and note, and link to `/changes`.
 - **R6** The sourcing section MUST state: facts cite primary sources, the data date, listing is never paid, and how to correct a record. It links to `/about`, `/vendors` and `/data`.
 - **R7** The tools section MUST name the MCP server, the GitHub Action, the JSON API and feeds, each with a link. It MUST NOT show an install command for a package that isn't published.
 - **R8** The full table MUST be served at `/catalog` with the same behaviour, filters and URL parameters it had at `/`.

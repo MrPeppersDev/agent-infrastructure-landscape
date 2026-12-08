@@ -10,7 +10,7 @@ import { load as loadChanges } from './changes/+page.server';
 
 export const prerender = true;
 
-const LIFECYCLE_TYPES = new Set(['acquired', 'dead', 'deprecated', 'archived', 'renamed']);
+const LIFECYCLE_TYPES = new Set(['acquired', 'dead', 'deprecated', 'archived']);
 
 export function load() {
   const records = getRecords();
