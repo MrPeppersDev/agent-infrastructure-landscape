@@ -21,7 +21,7 @@ Owner key: **M** = maintainer (needs an account, a setting or a decision only th
 |---|---|---|---|---|---|
 | R24 | **Vendor page** (`/vendors`): listing rules, corrections, "listed" badge | C | Shipping 2026-12-03 | — | [Spec 0006](../specs/0006-vendor-page.md) |
 | R27 | **Beginner's guide** at `/guide`: the parts of an agent stack in plain words, with counts, examples and the right tool for each | C | Shipping 2026-12-08 | R26 | [Spec 0016](../specs/0016-stack-guide.md) |
-| R26 | **Landing page** at the root; full table at `/catalog` | C | Shipping 2026-12-08 | — | [Spec 0015](../specs/0015-landing-page.md), [ADR-0006](../adr/0006-landing-page-at-root.md) |
+| R26 | **Landing page** at the root; full table at `/catalog` | C | **Done** 2026-12-08 | — | [Spec 0015](../specs/0015-landing-page.md), [ADR-0006](../adr/0006-landing-page-at-root.md) |
 | R25 | **Usage on system pages**: sampled-project counts, "used with" and cited write-ups per system | C | **Done** 2026-12-08 | R23 | [Spec 0014](../specs/0014-usage-on-system-pages.md) |
 | R23 | **Stacks in use**: what real projects combine, from open-source dependency files and cited write-ups | C | **Done** 2026-12-02; live sample: 120 stack repositories | — | [Spec 0003](../specs/0003-stacks-in-use.md) |
 | R7 | Spec and migrate the 6 bots that commit to `main`; give bot PRs an identity that runs CI | C, then M (GitHub App) | Spec drafted 2026-12-02, awaiting approval | R2 | [Spec 0001](../specs/0001-bot-writes-via-prs.md), [ADR-0005](../adr/0005-bot-identity-github-app.md) |
