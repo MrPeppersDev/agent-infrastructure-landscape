@@ -65,6 +65,10 @@ const postTo = async (path: string, body: unknown) => {
   const r = await handle(new Request(`https://x${path}`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify(body) }));
   return { status: r.status, json: await r.json() };
 };
+const negative = await post({ jsonrpc: '2.0', id: 10, method: 'tools/call', params: { name: 'estimate_vector_store_cost', arguments: { vectors: -5 } } });
+check('estimate_vector_store_cost rejects a negative workload', !!negative.json.error || negative.json.result?.isError === true, JSON.stringify(negative.json).slice(0, 200));
+const zeroBytes = await post({ jsonrpc: '2.0', id: 11, method: 'tools/call', params: { name: 'estimate_memory_cost', arguments: { bytesPerMessage: 0 } } });
+check('estimate_memory_cost rejects 0 bytes per message', !!zeroBytes.json.error || zeroBytes.json.result?.isError === true, JSON.stringify(zeroBytes.json).slice(0, 200));
 const silo = await postTo('/mcp/retrieval', { jsonrpc: '2.0', id: 1, method: 'tools/list' });
 const siloTools = silo.json.result.tools.map((t: { name: string }) => t.name);
 check('/mcp/retrieval lists its tools', siloTools.includes('estimate_vector_store_cost') && siloTools.includes('ask_catalog') && !siloTools.includes('estimate_memory_cost'), siloTools.join(','));

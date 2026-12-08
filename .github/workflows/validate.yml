@@ -53,6 +53,10 @@ jobs:
         run: python3 scripts/test_check_staleness.py
       - name: Capability-incremental only pins cited benchmark data
         run: python3 scripts/test_capability_incremental.py
+      - name: Vendor price sweep picks mapped rows
+        run: python3 scripts/test_vendor_price_sweep.py
+      - name: Price entries point at catalog records
+        run: python3 scripts/test_pricing_records.py
       - name: Contradiction lint (report only)
         run: |
           python3 scripts/lint_contradictions.py --json /tmp/lint.json | tee -a "$GITHUB_STEP_SUMMARY"

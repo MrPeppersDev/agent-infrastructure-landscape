@@ -74,7 +74,7 @@ jobs:
       - name: Commit refreshed snapshots and artefacts
         run: |
           set -euo pipefail
-          if git diff --quiet extraction/external/ 2>/dev/null; then
+          if [ -z "$(git status --porcelain -- extraction/external/)" ]; then
             echo "no snapshot changes to commit"
             exit 0
           fi

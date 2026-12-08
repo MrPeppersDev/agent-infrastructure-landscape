@@ -26,6 +26,8 @@ export const DEFAULT_WORKLOAD: Workload = { users: 1000, messagesPerUser: 60, by
 type Plan = Record<string, number | string | boolean | undefined> & { name: string; usd: number };
 export interface VendorPricing {
   system: string;
+  /** Catalog record id this price applies to, when the vendor's name differs from the pick's. */
+  record?: string;
   model: 'requests' | 'credits' | 'metered-credits' | 'tokens' | 'agents';
   source: string;
   plans: Plan[];
