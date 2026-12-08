@@ -10,6 +10,7 @@
   import { hasMemoryTaxonomy, memoryTaxonomyOf } from '$lib/families';
   import type { LifecycleInfo } from '$lib/lifecycle';
   import type { RepoHealth } from '../../../../../mcp/src/stack-check';
+  import type { SystemUsage } from '../../../../../mcp/src/wild';
   import { LIFECYCLE_LABEL, LIFECYCLE_TONE, LIFECYCLE_BANNER } from '$lib/lifecycle-labels';
   import { correctionUrl, REPO, type HistoryEvent } from '$lib/history';
   import { sourceClass, corroboration, citationUrl, SOURCE_TITLE } from '$lib/source-class.js';
@@ -38,6 +39,7 @@
       citedCells: number;
       lifecycle: LifecycleInfo;
       health: { health: RepoHealth; concerns: string[] } | null;
+      usage: SystemUsage;
     };
   } = $props();
 
@@ -342,6 +344,40 @@
           {/if}
         {/each}
       </dl>
+    </section>
+  {/if}
+
+  {#if data.usage.repos > 0 || data.usage.writeUps.length}
+    {@const u = data.usage}
+    <section class="usage" id="usage">
+      <h2>Seen in use</h2>
+      {#if !u.sampled}
+        <p>The sample of public open-source projects isn't available in this build, so only production write-ups are shown.</p>
+      {:else if u.repos === 0}
+        <p>Not seen in the dependency files of the {u.sampleSize} public open-source agent projects sampled on {u.collectedAt?.slice(0, 10)}.</p>
+      {:else}
+        <p>
+          <strong>{u.repos} of {u.sampleSize}</strong> sampled public open-source agent projects list {record.name} in a dependency file
+          ({Math.round(u.share * 1000) / 10}%; sample of {u.collectedAt?.slice(0, 10)}).{#if u.rankInLayer && u.rankInLayer.of > 1}
+            That is number {u.rankInLayer.rank} of the {u.rankInLayer.of} systems seen in its layer.{/if}
+          This is a sample of public GitHub projects, not market share, and it isn't a reason to pick.
+        </p>
+        {#if u.examples.length}
+          <p>Examples: {#each u.examples as ex, i}{i ? ', ' : ''}<a href={ex.url} rel="nofollow noopener">{ex.fullName}</a>{/each}.</p>
+        {/if}
+        {#if u.usedWith.length}
+          <p>Most often in the same project as: {#each u.usedWith as w, i}{i ? ', ' : ''}<a href="{base}/systems/{w.id}">{w.name}</a> ({w.repos}){/each}. Counts are sampled projects; this describes what was seen, not what works together.</p>
+        {/if}
+      {/if}
+      {#if u.writeUps.length}
+        <h3>Production write-ups that name it ({u.writeUps.length})</h3>
+        <ul>
+          {#each u.writeUps as w}
+            <li><a href={w.url} rel="nofollow noopener">{w.company}: {w.title}</a> <span class="ev">({w.publisher}{w.date ? `, ${w.date}` : ''})</span></li>
+          {/each}
+        </ul>
+      {/if}
+      <p><a href="{base}/stacks">How the sample is collected, and its limits</a></p>
     </section>
   {/if}
 
@@ -680,6 +716,10 @@
   .edges .rel {
     color: #888;
     margin-left: 0.4rem;
+    font-size: 0.9rem;
+  }
+  .usage .ev {
+    color: #aaa;
     font-size: 0.9rem;
   }
   .edges .ev {

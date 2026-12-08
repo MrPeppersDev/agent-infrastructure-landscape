@@ -18,6 +18,12 @@ import { lifecycleOf, healthOf, type LifecycleInfo } from '$lib/lifecycle';
 // Families with /alternatives/<id> pages (mirror of $lib/alternatives ALT_FAMILIES).
 const ALT_FAMILIES = new Set(['memory', 'agents', 'data']);
 import type { LandscapeRecord, Edge } from '$lib/types';
+import { usageFor, type SystemUsage } from '../../../../../mcp/src/wild';
+import { wildData, writeUps } from '../../stacks/data';
+
+// Usage evidence (spec 0014): computed once, sliced per page.
+const WILD = wildData();
+const WRITE_UPS = writeUps().bySystem;
 
 export const prerender = true;
 
@@ -58,6 +64,7 @@ export function load({ params }: { params: { slug: string } }): {
   citedCells: number;
   lifecycle: LifecycleInfo;
   health: ReturnType<typeof healthOf>;
+  usage: SystemUsage;
 } {
   const records = getRecords();
   const record = records.find((r) => r.id === params.slug);
@@ -130,5 +137,5 @@ export function load({ params }: { params: { slug: string } }): {
 
   const citedCells = Object.values(record.cells).filter((c) => c && c.citation && c.status === 'real-data').length;
 
-  return { record, outgoing, incoming, relatedNames, relatedPairs, similar, hasAlternatives, history: historyFor(record.id), citedCells, lifecycle: lifecycleOf(record.id), health: healthOf(record.id) };
+  return { record, outgoing, incoming, relatedNames, relatedPairs, similar, hasAlternatives, history: historyFor(record.id), citedCells, lifecycle: lifecycleOf(record.id), health: healthOf(record.id), usage: usageFor(record.id, WILD, WRITE_UPS, (id) => nameById.get(id)) };
 }

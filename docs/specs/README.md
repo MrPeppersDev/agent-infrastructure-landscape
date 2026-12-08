@@ -19,3 +19,4 @@ Copy [`TEMPLATE.md`](TEMPLATE.md), take the next number, open a PR with status `
 | [0011](0011-catalog-silos.md) | Catalog silos: `taxonomy/silos.json`, `/catalogs`, per-silo exports and feeds, `--silo` scoping in MCP, the hosted endpoint and the CLI, retrospective | shipped |
 | [0012](0012-bots.md) | Bots: scheduled and event-driven workflows (release watch, repo health, staleness, drift, capability, audit, pulse, price sweep, external landscapes, dataset release, intake, correction, diff preview), retrospective | shipped |
 | [0013](0013-cost-calculators.md) | Cost calculators: memory layers, vector stores and the whole-stack bill, price files, `/costs`, MCP tools, retrospective | shipped |
+| [0014](0014-usage-on-system-pages.md) | Usage evidence on system pages: sampled-project counts, "used with" and cited write-ups per system | approved |
