@@ -153,6 +153,19 @@ try {
   check('landing usage section names its sample or says it is missing', /isn't available in this build|public open-source agent projects/.test(usageLanding) && (await page.locator('#usage a[href$="/stacks"]').count()) === 1, usageLanding.slice(0, 120));
   check('landing lists recent lifecycle changes with system links', (await page.locator('#recent li a[href*="/systems/"]').count()) >= 1);
   check('landing has no horizontal scroll', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  // Beginner's guide (spec 0016): 15 layer cards with counts, examples, three starting paths.
+  await go('/guide');
+  check('/guide has one h1', (await page.locator('h1').count()) === 1);
+  const guideCounts = (await texts('.layer .count')).map((t) => Number(t.replace(/,/g, '')));
+  check('/guide shows 15 layer cards, each with a count above 0', (await page.locator('.layer').count()) === 15 && guideCounts.length === 15 && guideCounts.every((c) => c > 0), guideCounts.join(','));
+  const egHrefs = await page.locator('.layer .eg a').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
+  check('/guide example links point at /systems/', egHrefs.length > 0 && egHrefs.every((h) => /\/systems\/[^/]+$/.test(h)), egHrefs.slice(0, 4).join(' '));
+  const startHrefs = await page.locator('#start a').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
+  check('/guide has the three where-to-start links', ['/build', '/check', '/choose'].every((t) => startHrefs.some((h) => h.endsWith(t))), startHrefs.join(' '));
+  check('/guide has no horizontal scroll', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await go('/');
+  check('landing links to the guide', (await page.locator('.hero a[href$="/guide"]').count()) === 1);
+
   await go('/?q=mem0');
   await page.waitForURL(/\/catalog\?q=mem0/, { timeout: 10000 }).catch(() => {});
   check('old /?q= links land on /catalog with the search applied', /\/catalog\?q=mem0/.test(page.url()), page.url());

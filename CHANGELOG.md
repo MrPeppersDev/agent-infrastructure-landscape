@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 ## [Unreleased]
 
 ### Added (product)
+- **A beginner's guide** (`/guide`, "What goes into an AI agent"): the 15 parts of an agent stack in plain words, with what each does, when you need it, how many systems the catalog lists for it, example systems and a link to the right chooser or catalog. It also has the five steps of a request, three starting paths and a short glossary. Linked from the home page and the Decide menu.
 - **A landing page at the site root.** It says what the catalog is, links the six main tasks, lists the focused catalogs with counts, and shows what sampled projects use, recent acquisitions and shutdowns, how facts are sourced, and how to use the catalog from tools. The full table moved to `/catalog`; old links to `/?…` are sent there. On phones, the catalog's filter panel no longer flashes open while the page loads.
 - **Seen in use** on every system page: how many of the sampled public open-source projects list the system in a dependency file (with sample size and date), example projects, what it is most often combined with, and the cited production write-ups that name it. Shown only where there is evidence; a system that wasn't in the sample says so.
 - **For vendors** (`/vendors`): how listing works (free, never paid), which sources count, how to correct a listing, and a "listed" badge snippet that links to your system page. Spec 0006.

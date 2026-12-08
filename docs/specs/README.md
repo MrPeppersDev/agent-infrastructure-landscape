@@ -21,3 +21,4 @@ Copy [`TEMPLATE.md`](TEMPLATE.md), take the next number, open a PR with status `
 | [0013](0013-cost-calculators.md) | Cost calculators: memory layers, vector stores and the whole-stack bill, price files, `/costs`, MCP tools, retrospective | shipped |
 | [0014](0014-usage-on-system-pages.md) | Usage evidence on system pages: sampled-project counts, "used with" and cited write-ups per system | approved |
 | [0015](0015-landing-page.md) | Landing page at the site root; the full table moves to `/catalog` | approved |
+| [0016](0016-stack-guide.md) | Beginner's guide at `/guide`: the parts of an agent stack in plain words, with counts, examples and the right tool for each | approved |
