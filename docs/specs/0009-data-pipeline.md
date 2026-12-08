@@ -116,7 +116,7 @@ The catalog has about a thousand records with more than 100 cells each, edited b
 - [ ] **Gap (R4, R11)** No CI step runs `make build` and checks for a diff, or runs `sync_readme_count.py --check`. A stale `data/stack-index.json` or README count passes CI. Only gate 2 and `build-path-a` cover the JSON, the edges and the HTML.
 - [ ] **Gap (R25, R26)** The lint is report-only in CI (no `--fail-on`), so "keep at 0" is a convention, not a check.
 - [ ] **Gap (R28 to R40)** No `scripts/test_*.py` covers `apply_reverify.py`, `apply_correction.py`, `apply_audit_pr.py`, `merge_records.py`, `carry_intake_branch.py` or `build_stack_index.py`. The stack index is checked only indirectly, through `mcp/src/test-stack-check.ts`.
-- [ ] **Gap (R19)** Gate 5 measures freshness against the constant `FRESHNESS_TODAY = 2026-05-14`, not the current date, so its survivorship classification and the "active row with a decay cause" rule do not age with the data. Gate 6 uses `date.today()`.
+- [x] **(R19)** Fixed 2026-12-08: gate 5 measures freshness against the data's snapshot date (the latest row-level `last_verified_at`), not a constant. It was fixed at 2026-05-14 before. Gate 6 uses `date.today()`.
 
 ## Design
 

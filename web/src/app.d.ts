@@ -1,5 +1,7 @@
 // See https://svelte.dev/docs/kit/types#app
 declare global {
+  /** The catalog's snapshot date, YYYY-MM-DD, injected by vite.config.ts. */
+  const __SNAPSHOT_DATE__: string;
   namespace App {
     // interface Error {}
     // interface Locals {}

@@ -131,7 +131,21 @@ STALE_MAX_MONTHS = 24
 # constant for deterministic test reporting (the value isn't reset
 # from system time on every call — change in lock-step with the
 # survivorship analyses if/when the catalog snapshot date moves).
-FRESHNESS_TODAY = _dt.date.fromisoformat("2026-05-14")
+#
+# It is the data's own snapshot date: the latest row-level last_verified_at
+# in data/landscape.json (the same rule build_stack_index.py uses for
+# generatedAt). That keeps runs deterministic for a given data file and
+# moves the buckets with the data. Until 2026-12-08 it was a fixed
+# 2026-05-14, so nothing that went stale after May could be seen.
+def _snapshot_date() -> _dt.date:
+    try:
+        recs = json.loads(LANDSCAPE_JSON.read_text())["records"]
+        return _dt.date.fromisoformat(max((r.get("last_verified_at") or "") for r in recs))
+    except Exception:  # missing or unparseable data: gate 1 reports that
+        return _dt.date.fromisoformat("2026-05-14")
+
+
+FRESHNESS_TODAY = _snapshot_date()
 
 
 # ---------------------------------------------------------------------------

@@ -50,8 +50,11 @@ export interface Classification {
   unknownSub?: UnknownSubBucket;
 }
 
-// Snapshot date used as "today" for age calculations.
-export const TODAY = new Date('2026-05-12T00:00:00Z');
+// Snapshot date used as "today" for age calculations: the latest
+// verification date in the data (vite.config.ts injects it from
+// data/stack-index.json). It was a fixed 2026-05-12 until 2026-12-08, which
+// made every age seven months too young.
+export const TODAY = new Date(`${typeof __SNAPSHOT_DATE__ === 'string' ? __SNAPSHOT_DATE__ : '2026-12-02'}T00:00:00Z`);
 
 /** Bucket boundaries in whole months. */
 export const ACTIVE_MAX_MONTHS = 12;

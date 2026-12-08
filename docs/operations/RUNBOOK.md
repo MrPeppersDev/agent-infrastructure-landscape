@@ -64,6 +64,12 @@ Owner: the maintainer. Agents may run every step marked **(C)**; steps marked **
 - **Cause:** a change under `.github/workflows/` without regenerating the inventory.
 - **Fix (C):** `make workflow-docs` and commit `docs/architecture/workflows.md`.
 
+### The deploy fails on "Route weight budget" or "Browser smoke test"
+
+- **Since 2026-12-08** the Pages deploy runs the same route-weight and smoke checks as pull requests. Bots commit data to `main` without a pull request, so this is where their changes get tested. When a check fails, nothing is deployed and the site keeps serving the last good build.
+- **Check (C):** the failed run's annotations titled "smoke" or "route weight".
+- **Fix (C):** if a data change broke a page, fix the data or the page in a PR. If the smoke test relied on a record that changed (it uses a few fixed ids and thresholds), update the test in the same PR and say why.
+
 ### The site or `/status` looks out of date
 
 - **Check:** the "As of" time on `/status` and the latest **Deploy to GitHub Pages** run.
