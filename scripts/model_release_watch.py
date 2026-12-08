@@ -239,15 +239,18 @@ def process_feed(
         eid = entry_id(entry)
         if eid in seen_ids:
             continue
-        next_seen.add(eid)
         if prime_only:
             # First time this feed is seen — just prime, never open.
+            next_seen.add(eid)
             continue
         if not is_release_shaped(entry):
+            next_seen.add(eid)
             continue
         if emitted_so_far + opened >= max_emit:
+            # Leave this entry (and the rest) unseen so a later run opens them.
             print(f"model_release_watch: max-emit cap ({max_emit}) reached", file=sys.stderr)
             break
+        next_seen.add(eid)
         if open_issue(vendor, entry, url, dry_run):
             opened += 1
 

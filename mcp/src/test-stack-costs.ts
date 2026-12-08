@@ -106,6 +106,25 @@ ok(ranged.range?.unquotedLines === 1 && ranged.range?.estimatedLines === 2 && ra
 ok(ranged.knownMonthlyUsd === 202.5, 'estimates never enter the published-price total');
 ok(stackCost([{ layer: 'memory', id: 'mem', name: 'Mem' }], pricing, w).range === null, 'no assumptions table → no range');
 
+// price entries match by record id first: a Milvus pick is priced from the
+// Zilliz Cloud entry and says so; a name that merely starts with a priced
+// vendor's first word is not priced when the entry names a different record.
+const vecEntry = { system: 'Zilliz Cloud', record: 'milvus--milvus-io', model: 'zilliz' as const, source: 'https://zilliz.com/pricing', plans: [{ name: 'Free', usd: 0, storage_gb: 5, vcus: 2500000 }, { name: 'Serverless', per_m_vcus: 4 }], unit_rules: { insert_vcus_per_kb: 0.25, min_read_vcus_per_query: 6 } };
+const vecPricing = { ...pricing, vector: { checked: '2026-10-27', vendors: [vecEntry] } };
+const milvus = stackCost([{ layer: 'vectors', id: 'milvus--milvus-io', name: 'Milvus' }], vecPricing, w).lines[0];
+ok(milvus.status === 'priced' && milvus.source === 'https://zilliz.com/pricing', `a Milvus pick is priced from the Zilliz entry (got ${milvus.status} ${milvus.source})`);
+ok(/Zilliz Cloud/.test(milvus.caveat ?? '') && /Milvus/.test(milvus.caveat ?? ''), `the line names Zilliz Cloud as the priced vendor (got ${milvus.caveat})`);
+const lookalike = stackCost([{ layer: 'vectors', id: 'zilliz--other', name: 'Zilliz Toolkit (community)' }], vecPricing, w).lines[0];
+ok(lookalike.status === 'unpriced', `a name that starts with a priced vendor's first word but has another record id stays unpriced (got ${lookalike.status})`);
+const memEntry = { system: 'Mem0', record: 'mem0--mem0-ai', model: 'requests' as const, source: 'https://mem0.ai/pricing', plans: [{ name: 'Free', usd: 0, requests: 1000000 }], beyond: 'Contact sales' };
+const memPricing = { ...pricing, memory: { checked: '2026-10-27', vendors: [memEntry] } };
+ok(stackCost([{ layer: 'memory', id: 'mem0-mcp--x', name: 'Mem0 MCP (official)' }], memPricing, w).lines[0].status === 'unpriced', 'a Mem0 MCP wrapper is not priced as Mem0 when the entry has a record');
+ok(stackCost([{ layer: 'memory', id: 'mem0--mem0-ai', name: 'Mem0' }], memPricing, w).lines[0].status !== 'unpriced', 'the Mem0 record itself is priced');
+// entries without a record keep the first-word name rule
+const { record: _r, ...memNoRecord } = memEntry;
+const noRec = { ...pricing, memory: { checked: '2026-10-27', vendors: [memNoRecord] } };
+ok(stackCost([{ layer: 'memory', id: 'whatever', name: 'Mem0' }], noRec, w).lines[0].status !== 'unpriced', 'an entry with no record still matches by first word');
+
 if (failures) {
   console.error(`${failures} stack-cost test(s) failed`);
   process.exit(1);

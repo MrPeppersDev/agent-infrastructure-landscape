@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 ### Fixed
 - The survivorship, trajectory and S-curve analyses measured ages against a fixed 2026-05-12; they now use the catalog's snapshot date, so "active", "stale" and "abandoned" are current. The matching data gate (gate 5) had the same fixed date and now reports 28 stale or abandoned rows, up from 11.
 - The site deploy now runs the route-weight and smoke checks before publishing; it used to deploy untested.
+- A Milvus pick is priced from Zilliz Cloud's published prices, and the line says so. Prices match by catalog record, not by the first word of a name, so "Mem0 MCP (official)" is no longer priced as Mem0.
 - Generated `stack.yml` files, blueprints, the coding-agent context pack and `/build` no longer say `npx landscape check`. The CLI isn't on npm, and the npm package named `landscape` is an unrelated project. They now point to the web stack check, the `check_stack` MCP tool and the GitHub Action.
 - The MCP and CLI READMEs list every tool and command (they described 13 of 26 tools and 12 of 25 commands), no longer quote stale catalog counts, and a test keeps them in step with the code. The server and CLI report the version from their package.json.
 - General-purpose packages no longer map to one specific product: `torch`/`pytorch` (was FSDP), `huggingface-hub` (was the Hugging Face Embeddings API), `ray` (was Ray Train), `google-cloud-aiplatform` (was Vertex AI Training). They're listed under `exclude` in `taxonomy/package-aliases.json`. Found in the first live Stacks in use sample.
@@ -33,6 +34,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 - `scripts/carry_intake_branch.py` copies a bot-researched record onto current `main` when the bot couldn't open its PR.
 
 ### Changed (bots)
+- The release-watch bot no longer drops the release that hits its per-run cap: that entry stays unseen and is opened on the next run.
+- The vendor price sweep checks the vendors with a known pricing page instead of the first 20 hosted rows, and no longer strips letters from host names such as `wandb.ai`.
+- The external-landscapes bot commits new snapshot folders; it used to skip them because they were untracked.
 - The capability-incremental bot opens a review PR only when a row's benchmark-sources cell holds cited benchmark data and itself changed; re-verifying or adding a row no longer pins it (#500–#505 were no-ops).
 - The release-watch bot opens an intake issue only for agent-infrastructure releases: release wording in the title, a model, API, agent or tool in the post, no customer stories or partnerships, and nothing older than 30 days. 37 off-topic issues it had opened were closed.
 

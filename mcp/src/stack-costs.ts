@@ -272,6 +272,20 @@ export function estimateModel(m: ModelPrice, w: StackWorkload): Omit<CostLine, '
  * catalog records ("Zep & Graphiti" ↔ "Zep"). */
 const key = (s: string) => (s.toLowerCase().match(/[a-z0-9]+/) ?? [''])[0];
 
+/** Find the price entry for a component. An entry that names a catalog
+ * `record` matches only that record id; the first-word name rule is the
+ * fallback for entries with no `record`. */
+function findVendor<T extends { system: string; record?: string }>(vendors: T[], c: { id: string; name: string }): T | undefined {
+  return vendors.find((x) => (x.record ? x.record === c.id : key(x.system) === key(c.name)));
+}
+
+/** When a price entry belongs to a different vendor than the pick (Zilliz
+ * Cloud for Milvus), say whose published prices were used. */
+function viaVendor(system: string, c: { name: string }, caveat: string | null): string | null {
+  if (key(system) === key(c.name)) return caveat;
+  return [`Priced from ${system}'s published prices, the managed service for ${c.name}; self-hosting ${c.name} costs your own infrastructure.`, caveat].filter(Boolean).join(' ');
+}
+
 export function stackCost(
   components: { layer: string; id: string; name: string }[],
   pricing: { stack: StackPricing; memory: { checked: string; vendors: VendorPricing[] }; vector: { checked: string; vendors: VectorPricing[] } },
@@ -315,18 +329,18 @@ export function stackCost(
       continue;
     }
     if (c.layer === 'memory') {
-      const v = pricing.memory.vendors.find((x) => key(x.system) === key(c.name));
+      const v = findVendor(pricing.memory.vendors, c);
       if (v) {
         const e = memoryEstimate(v, { users: w.users, messagesPerUser: Math.round((w.runsPerDay * DAYS) / Math.max(1, w.users)) * 2, bytesPerMessage: 600, retrievalsPerMessage: 1, agentsPerUser: 1 });
-        lines.push({ layer: c.layer, id: c.id, name: c.name, status: e.monthlyUsd === null ? 'contact-sales' : 'priced', monthlyUsd: e.monthlyUsd, plan: e.plan, working: e.working, caveat: e.caveat, source: e.source });
+        lines.push({ layer: c.layer, id: c.id, name: c.name, status: e.monthlyUsd === null ? 'contact-sales' : 'priced', monthlyUsd: e.monthlyUsd, plan: e.plan, working: e.working, caveat: viaVendor(v.system, c, e.caveat), source: e.source });
         continue;
       }
     }
     if (c.layer === 'vectors') {
-      const v = pricing.vector.vendors.find((x) => key(x.system) === key(c.name));
+      const v = findVendor(pricing.vector.vendors, c);
       if (v) {
         const e = vectorEstimate(v, { ...DEFAULT_VECTOR_WORKLOAD, vectors: w.vectors, queriesPerMonth: w.runsPerDay * DAYS * Math.max(1, w.llmCallsPerRun / 2) });
-        lines.push({ layer: c.layer, id: c.id, name: c.name, status: e.monthlyUsd === null ? 'contact-sales' : 'priced', monthlyUsd: e.monthlyUsd, plan: e.plan, working: e.working, caveat: e.caveat ?? (e.atLeast ? 'Some cost components have no published rate.' : null), source: e.source });
+        lines.push({ layer: c.layer, id: c.id, name: c.name, status: e.monthlyUsd === null ? 'contact-sales' : 'priced', monthlyUsd: e.monthlyUsd, plan: e.plan, working: e.working, caveat: viaVendor(v.system, c, e.caveat ?? (e.atLeast ? 'Some cost components have no published rate.' : null)), source: e.source });
         continue;
       }
     }

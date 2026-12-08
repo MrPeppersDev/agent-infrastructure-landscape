@@ -82,8 +82,44 @@ def entry(title: str, days_old: float = 1, summary: str = "") -> SimpleNamespace
     return SimpleNamespace(title=title, summary=summary, published_parsed=time.gmtime(NOW - days_old * 86400))
 
 
+def check_cap_keeps_unopened_entry_unseen() -> list[str]:
+    """The entry that hits max_emit must stay unseen so a later run opens it."""
+    import types
+    fails: list[str] = []
+    titles = ["Introducing GPT-6.2 Astra and Sol", "Introducing Tool Retrieval in the Gemini API",
+              "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips"]
+    now_t = time.gmtime()
+    entries = [SimpleNamespace(id=f"e{i}", title=t, summary="", published_parsed=now_t)
+               for i, t in enumerate(titles)]
+    fake = types.ModuleType("feedparser")
+    fake.parse = lambda url: SimpleNamespace(bozo=False, entries=entries)
+    saved_fp, saved_open = sys.modules.get("feedparser"), mrw.open_issue
+    sys.modules["feedparser"] = fake
+    mrw.open_issue = lambda *a, **k: True
+    try:
+        feed = {"url": "https://example.test/feed", "vendor": "Example"}
+        seen, opened = mrw.process_feed(feed, set(), prime_only=False, dry_run=True,
+                                        max_emit=2, emitted_so_far=0)
+        if opened != 2:
+            fails.append(f"cap: expected 2 opened, got {opened}")
+        if "e2" in seen:
+            fails.append("cap: third entry was marked seen although never opened")
+        seen2, opened2 = mrw.process_feed(feed, seen, prime_only=False, dry_run=True,
+                                          max_emit=2, emitted_so_far=0)
+        if opened2 != 1 or "e2" not in seen2:
+            fails.append(f"cap: second run should open the third entry (opened={opened2})")
+    finally:
+        mrw.open_issue = saved_open
+        if saved_fp is None:
+            sys.modules.pop("feedparser", None)
+        else:
+            sys.modules["feedparser"] = saved_fp
+    return fails
+
+
 def main() -> int:
     fails = []
+    fails += check_cap_keeps_unopened_entry_unseen()
     for t in REJECT:
         if mrw.is_release_shaped(entry(t), now=NOW):
             fails.append(f"should reject: {t}")

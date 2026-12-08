@@ -99,7 +99,7 @@ def lookup_pricing_page(url: str | None) -> str | None:
         host = urllib.parse.urlparse(url).hostname or ""
     except Exception:  # noqa: BLE001
         return None
-    host = host.lower().lstrip("www.")
+    host = host.lower().removeprefix("www.")
     if host in VENDOR_PRICING_PAGES:
         return VENDOR_PRICING_PAGES[host]
     # also try stripping subdomain
@@ -211,6 +211,17 @@ def hosted_service_rows(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if cpm.get("status") == "real-data" and val in PRICING_MODELS:
             out.append(r)
     return out
+
+
+def rows_to_check(hosted: list[dict[str, Any]], max_emit: int) -> list[tuple[dict[str, Any], str]]:
+    """Rows that have a known pricing page, capped at max_emit. The cap
+    applies after the lookup so unmapped rows don't use up the budget."""
+    out: list[tuple[dict[str, Any], str]] = []
+    for rec in hosted:
+        page = lookup_pricing_page(rec.get("url"))
+        if page:
+            out.append((rec, page))
+    return out[:max_emit]
 
 
 def cell_float(cells: dict[str, Any], slug: str) -> float | None:
@@ -384,10 +395,7 @@ def run(args: argparse.Namespace) -> int:
     ensure_label(args.dry_run)
     changes = 0
     crossings = 0
-    for rec in hosted[: args.max_emit]:
-        page = lookup_pricing_page(rec.get("url"))
-        if not page:
-            continue
+    for rec, page in rows_to_check(hosted, args.max_emit):
         try:
             scrape = scrape_vendor_pricing(page)
         except Exception as e:  # noqa: BLE001

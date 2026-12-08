@@ -35,6 +35,8 @@ export const DEFAULT_VECTOR_WORKLOAD: VectorWorkload = {
 type Plan = Record<string, number | string | undefined> & { name: string };
 export interface VectorPricing {
   system: string;
+  /** Catalog record id this price applies to, when the vendor's name differs from the pick's. */
+  record?: string;
   model: 'pinecone' | 'turbopuffer' | 'weaviate' | 'zilliz' | 'unpublished';
   source: string;
   units?: string;
