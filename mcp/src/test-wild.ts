@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { StackIndex } from './stack-check.js';
-import { pickManifests, matchManifests, isCatalogued, aggregate, writeUpsBySystem, type WildRepo, type WriteUp } from './wild.js';
+import { pickManifests, matchManifests, isCatalogued, aggregate, writeUpsBySystem, usageFor, type WildData, type WildRepo, type WriteUp } from './wild.js';
 import { collect, CONFIG } from './collect-wild.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -102,6 +102,30 @@ const sample: WildRepo[] = [
   check('write-ups use the catalog name, not the write-up\'s wording', lgUps?.name === index.records[LG].name);
   const nulls = Object.values(evidence).flat().flatMap((w) => w.components).filter((c) => !c.id).length;
   check('components without a catalog id are counted apart, never grouped as one system', uncatalogued === nulls && ups.every((u) => !!u.id), `${uncatalogued} vs ${nulls}`);
+}
+
+// usage per system (spec 0014)
+{
+  const agg = aggregate(sample, index);
+  const lg = agg.systems.find((s) => s.id === LG)!;
+  check('usedWith lists systems sharing 2+ repos, highest first, at most 5', !!lg.usedWith && lg.usedWith.length <= 5 && lg.usedWith[0].id === CHROMA && lg.usedWith[0].repos === 3 && lg.usedWith.every((u, i, a) => u.repos >= 2 && (i === 0 || a[i - 1].repos >= u.repos)), JSON.stringify(lg.usedWith));
+  const once = new Map<string, number>();
+  for (const r of sample.filter((r) => r.systems.length >= 2 && r.systems.includes(LG))) for (const id of r.systems) if (id !== LG) once.set(id, (once.get(id) ?? 0) + 1);
+  const singles = [...once.entries()].filter(([, c]) => c === 1).map(([id]) => id);
+  check('usedWith omits systems that share only 1 repo', singles.length > 0 && singles.every((id) => !lg.usedWith!.some((u) => u.id === id)), singles.join(','));
+  const names: WildData['names'] = {};
+  for (const s of agg.systems) names[s.id] = { name: s.name, layer: s.layer };
+  const data = { available: true, collectedAt: '2026-12-02', counts: { stacks: 5 }, ...agg, repos: [], names } as unknown as WildData;
+  const ups = writeUpsBySystem(evidence, (id) => index.records[id]?.name).systems;
+  const u = usageFor(LG, data, ups);
+  check('usageFor: count, share, sample size, date and examples', u.sampled && u.repos === 4 && u.share === 0.8 && u.sampleSize === 5 && u.collectedAt === '2026-12-02' && u.examples.length === 3, JSON.stringify(u).slice(0, 200));
+  check('usageFor: rank within the layer', u.rankInLayer?.rank === 1 && u.rankInLayer.of >= 1, JSON.stringify(u.rankInLayer));
+  check('usageFor: usedWith carries catalog names', u.usedWith[0]?.name === index.records[CHROMA].name);
+  check('usageFor: cited write-ups come along', u.writeUps.length > 0 && u.writeUps.every((w) => w.url.startsWith('http')));
+  const absent = usageFor('no-such--id', data, ups);
+  check('usageFor: a system not in the sample is a zero, not unknown', absent.sampled && absent.repos === 0 && absent.rankInLayer === null && absent.writeUps.length === 0);
+  const none = usageFor(LG, { available: false }, ups);
+  check('usageFor: no sample in this build → sampled false, write-ups kept', !none.sampled && none.repos === 0 && none.writeUps.length === u.writeUps.length);
 }
 
 if (failures) {

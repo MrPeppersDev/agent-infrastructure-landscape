@@ -27,6 +27,8 @@ export interface WildSystem {
   /** Share of stack repos (2+ systems) that use it, 0–1. */
   share: number;
   examples: { fullName: string; url: string; stars: number }[];
+  /** Up to 5 systems it shares the most stack repos with (2 or more), any layer (spec 0014 R1). */
+  usedWith?: { id: string; repos: number }[];
 }
 
 export interface WildPair {
@@ -137,6 +139,16 @@ export function aggregate(
       examples: [...rs].sort((a, b) => b.stars - a.stars).slice(0, 3).map((r) => ({ fullName: r.fullName, url: r.url, stars: r.stars }))
     }))
     .sort((a, b) => b.repos - a.repos || a.name.localeCompare(b.name));
+  const nameOf = (id: string) => index.records[id]?.name ?? id;
+  for (const s of systems) {
+    const together = new Map<string, number>();
+    for (const r of byId.get(s.id) ?? []) for (const id of r.systems) if (id !== s.id) together.set(id, (together.get(id) ?? 0) + 1);
+    s.usedWith = [...together.entries()]
+      .filter(([, c]) => c >= 2)
+      .sort((x, y) => y[1] - x[1] || nameOf(x[0]).localeCompare(nameOf(y[0])))
+      .slice(0, 5)
+      .map(([id, repos]) => ({ id, repos }));
+  }
 
   const pairCount = new Map<string, number>();
   for (const r of stacks) {
@@ -215,6 +227,46 @@ export function writeUpsBySystem(
     .map(([id, v]) => ({ id, name: v.name, writeUps: [...v.ups.values()].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')) }))
     .sort((a, b) => b.writeUps.length - a.writeUps.length || a.name.localeCompare(b.name));
   return { systems, uncatalogued };
+}
+
+/** Usage evidence for one system (spec 0014 R2). */
+export interface SystemUsage {
+  /** False when this build has no open-source sample. */
+  sampled: boolean;
+  collectedAt: string | null;
+  /** Stack repositories in the sample (2 or more matched systems). */
+  sampleSize: number;
+  repos: number;
+  share: number;
+  layer: string | null;
+  /** 1-based rank by repos among sampled systems in the same layer, with the layer's count. */
+  rankInLayer: { rank: number; of: number } | null;
+  examples: { fullName: string; url: string; stars: number }[];
+  usedWith: { id: string; name: string; repos: number }[];
+  writeUps: { company: string; title: string; url: string; date: string | null; publisher: string }[];
+}
+
+export function usageFor(
+  id: string,
+  sample: WildFile,
+  writeUps: ReturnType<typeof writeUpsBySystem>['systems'],
+  nameOf: (id: string) => string | undefined = () => undefined
+): SystemUsage {
+  const ups = writeUps.find((s) => s.id === id)?.writeUps ?? [];
+  if (!sample.available) return { sampled: false, collectedAt: null, sampleSize: 0, repos: 0, share: 0, layer: null, rankInLayer: null, examples: [], usedWith: [], writeUps: ups };
+  const base = { sampled: true, collectedAt: sample.collectedAt, sampleSize: sample.counts.stacks, writeUps: ups };
+  const s = sample.systems.find((x) => x.id === id);
+  if (!s) return { ...base, repos: 0, share: 0, layer: null, rankInLayer: null, examples: [], usedWith: [] };
+  const peers = sample.systems.filter((x) => x.layer === s.layer);
+  return {
+    ...base,
+    repos: s.repos,
+    share: s.share,
+    layer: s.layer,
+    rankInLayer: { rank: 1 + peers.filter((x) => x.repos > s.repos).length, of: peers.length },
+    examples: s.examples,
+    usedWith: (s.usedWith ?? []).map((u) => ({ id: u.id, name: sample.names[u.id]?.name ?? nameOf(u.id) ?? u.id, repos: u.repos }))
+  };
 }
 
 export const LAYER_LABEL = (l: string): string => AUDIT_LAYER_BY_ID[l]?.label ?? 'Other';

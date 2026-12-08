@@ -110,6 +110,12 @@ try {
   check('system page has change log', (await page.locator('#changes li').count()) > 0);
   check('system page has correction link', (await page.locator('a[href*="template=correction.yml"]').count()) > 0);
 
+  // Usage evidence on system pages (spec 0014): PR builds have no sample, write-ups still show.
+  await go('/systems/qdrant--qdrant-tech');
+  const usageText = (await texts('#usage')).join(' ');
+  check('system page shows "Seen in use" with linked write-ups', (await page.locator('#usage ul a[href^="http"]').count()) > 0 && /Seen in use/.test(usageText), usageText.slice(0, 120));
+  check('system page says so when the sample is missing, or shows its size', /isn't available in this build|sampled/.test(usageText), usageText.slice(0, 160));
+
   // Catalog silos (taxonomy/silos.json): index, landing page and scoped table.
   await go('/catalogs');
   check('/catalogs lists every silo', (await page.locator('.grid a').count()) >= 10);
