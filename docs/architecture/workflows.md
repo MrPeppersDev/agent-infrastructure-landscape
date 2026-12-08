@@ -158,7 +158,7 @@ flowchart LR
 | Staleness check | [`staleness.yml`](../../.github/workflows/staleness.yml) | cron `0 12 * * *`<br>workflow_dispatch | contents: read, issues: write | may open or comment on issues | `scan` |
 | validate | [`validate.yml`](../../.github/workflows/validate.yml) | push (branches main)<br>pull_request (branches main) | contents: read | checks only | `validate`, `build-path-a` |
 | Vendor price sweep | [`vendor-price-sweep.yml`](../../.github/workflows/vendor-price-sweep.yml) | cron `0 16 * * *`<br>workflow_dispatch | contents: write, issues: write, pull-requests: write | may open or comment on PRs<br>may open or comment on issues | `sweep` |
-| PR checks (web + MCP) | [`web-check.yml`](../../.github/workflows/web-check.yml) | pull_request (7 path filters)<br>workflow_dispatch | contents: read | checks only | `build`, `mcp` |
+| PR checks (web + MCP) | [`web-check.yml`](../../.github/workflows/web-check.yml) | pull_request (8 path filters)<br>workflow_dispatch | contents: read | checks only | `build`, `mcp` |
 
 ## Workflows that commit to `main` directly
 

@@ -81,7 +81,7 @@ The catalog is only useful if people and agents can read it without cloning a 32
 - **R27** The workflow MUST run on pull requests that touch `web/**`, `data/**`, `taxonomy/**`, `mcp/**`, `worker/**`, `bench/results/**` or `.github/workflows/web-check.yml`, and on manual dispatch. Concurrency group `web-check-<ref>` with `cancel-in-progress: true`; permission `contents: read`.
 - **R28** Job `build` MUST run, in order: checkout; Node 20 with the npm cache; `npm ci` in `web`; type-check (`npm run check -- --threshold error --output machine`, with `NODE_OPTIONS=--max-old-space-size=6144`, failing on any error and printing up to 40 as `::error` annotations); build with `BASE_PATH=/agent-infrastructure-landscape` (on failure, an annotation with the last 45 lines of output); route weight budget (R25); and the browser smoke test (`npm install --no-save playwright@1.49.1`, `npx playwright install --with-deps chromium`, `node scripts/smoke.mjs`, annotating up to 20 `FAIL` or `Error` lines).
 - **R29** Job `mcp` MUST run: `npm install`, `npm run build` and `npm test` in `mcp`; `npx -y tsx worker/test/handler.test.ts`; `npx -y tsx web/scripts/test-leaderboards.ts`; `npx -y tsx web/scripts/test-best-of.ts`.
-- **R30** Pushes to `main` MUST NOT deploy unless the build in R13 passes; the deploy workflow does not itself run the type-check, the route weight check or the smoke test, which are PR-only.
+- **R30** Pushes to `main` MUST NOT deploy unless the build in R13 passes; since 2026-12-08 the deploy workflow also runs the route weight check and the smoke test and stops when either fails. The type-check stays PR-only.
 
 ## Acceptance criteria (as checked)
 
@@ -96,7 +96,7 @@ The catalog is only useful if people and agents can read it without cloning a 32
 - [x] **AC9 (R29)** The `mcp` job runs the MCP tests, the worker handler test and the leaderboard and best-of tests.
 - [ ] **Gap (R14 to R17)** No test reads the sitemap, `feed.xml`, `changes.xml`, `llms.txt`, per-system feeds or OG images beyond the two smoke checks above; their shape is not asserted.
 - [ ] **Gap (R12, R19)** Nothing asserts the `<link rel="alternate">` tags or the `WebSite` and `Organization` JSON-LD on every page beyond R19's shape checks.
-- [ ] **Gap (R30)** `pages.yml` does not run the type-check, route weight check or smoke test, and `web-check.yml` does not list `pages.yml` or `scripts/**` in its path filter. A change to the deploy workflow is first run on `main`.
+- [ ] **Gap (R30)** Partly closed 2026-12-08: `pages.yml` runs the route weight check and the smoke test, and `web-check.yml` lists `pages.yml` in its path filter. Still open: the deploy doesn't run the type-check, `scripts/**` isn't in the filter, and a change to the deploy workflow's own steps is first exercised on `main`.
 - [ ] **Gap (R23)** No test covers the stacks-in-use cache steps; the collector's own tests are in spec 0003.
 - [ ] **Gap (R26)** The smoke test depends on fixed record ids (for example `mem0--mem0-ai`, `smithery--smithery-ai`, `bytebot--bytebot-ai`) and thresholds (for example at least 10 silos, at least 50 changes); a catalog change can fail it without any site bug.
 
