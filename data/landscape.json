@@ -141924,7 +141924,7 @@
       "name": "Bolt.new (StackBlitz)",
       "tier": 2,
       "url": "https://bolt.new",
-      "last_verified_at": "2026-10-28",
+      "last_verified_at": "2026-12-08",
       "sections": [
         {
           "section": "Coding-agent memory",
@@ -142030,11 +142030,11 @@
           "tier": "T1"
         },
         "gh": {
-          "value": "stackblitz/bolt.new — ~16.6k stars, last commit 2024-12 (open-source repo, not archived)",
-          "citation": "https://github.com/stackblitz/bolt.new",
+          "value": "stackblitz/bolt.new — ~16.6k stars, last commit 2024-12 (open-source repo, not archived); the hosted product at bolt.new is live and sells paid plans (pricing page checked 2026-12-08), so repo commits do not track the product",
+          "citation": "https://bolt.new/pricing",
           "status": "real-data",
-          "tier": "T1",
-          "last_verified_at": "2026-10-28"
+          "tier": "T2",
+          "last_verified_at": "2026-12-08"
         },
         "mindshare": {
           "value": "n/a (web IDE) 3 press ~50 (StackBlitz jobs",
@@ -142649,7 +142649,7 @@
           "last_verified_at": "2026-10-28"
         },
         "freshness-date": {
-          "value": "2026-10-28",
+          "value": "2026-12-08",
           "citation": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/bolt-new-stackblitz--bolt-new",
           "status": "real-data",
           "tier": "T2"
@@ -142709,11 +142709,11 @@
           "verified": true
         },
         "gh": {
-          "scrape_url": "https://github.com/stackblitz/bolt.new",
-          "scraped_at": "2026-10-28",
+          "scrape_url": "https://bolt.new/pricing",
+          "scraped_at": "2026-12-08",
           "script": "scripts/apply_reverify.py",
           "source": "scrape",
-          "verified": false
+          "verified": true
         },
         "mindshare": {
           "source": "legacy",
@@ -143052,7 +143052,7 @@
         },
         "freshness-date": {
           "scrape_url": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/bolt-new-stackblitz--bolt-new",
-          "scraped_at": "2026-10-28",
+          "scraped_at": "2026-12-08",
           "script": "scripts/derive_v1_1_cells.py",
           "source": "scrape",
           "verified": true
@@ -143071,10 +143071,7 @@
       "name": "Bolt.new (StackBlitz) — harness",
       "tier": 1,
       "url": "https://bolt.new",
-      "last_verified_at": "2026-10-28",
-      "decay_cause": "pivoted",
-      "decay_date": "2024-12-17",
-      "decay_evidence": "https://github.com/stackblitz-labs/bolt.diy",
+      "last_verified_at": "2026-12-08",
       "sections": [
         {
           "section": "Agent IDEs & coding harnesses",
@@ -143185,11 +143182,11 @@
           "tier": "T3"
         },
         "gh": {
-          "value": "stackblitz/bolt.new — ~16.6k stars, last commit 2024-12 (open-source repo, not archived)",
-          "citation": "https://github.com/stackblitz/bolt.new",
+          "value": "stackblitz/bolt.new — ~16.6k stars, last commit 2024-12 (open-source repo, not archived); the hosted product at bolt.new is live and sells paid plans (pricing page checked 2026-12-08), so repo commits do not track the product",
+          "citation": "https://bolt.new/pricing",
           "status": "real-data",
-          "tier": "T1",
-          "last_verified_at": "2026-10-28"
+          "tier": "T2",
+          "last_verified_at": "2026-12-08"
         },
         "mindshare": {
           "value": "Front-page HN multiple times; one of the fastest-growing dev products of 2024",
@@ -143804,7 +143801,7 @@
           "last_verified_at": "2026-10-28"
         },
         "freshness-date": {
-          "value": "2026-10-28",
+          "value": "2026-12-08",
           "citation": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/bolt-new-stackblitz-harness--bolt-new",
           "status": "real-data",
           "tier": "T2"
@@ -143864,11 +143861,11 @@
           "verified": true
         },
         "gh": {
-          "scrape_url": "https://github.com/stackblitz/bolt.new",
-          "scraped_at": "2026-10-28",
+          "scrape_url": "https://bolt.new/pricing",
+          "scraped_at": "2026-12-08",
           "script": "scripts/apply_reverify.py",
           "source": "scrape",
-          "verified": false
+          "verified": true
         },
         "mindshare": {
           "source": "legacy",
@@ -144290,7 +144287,7 @@
         },
         "freshness-date": {
           "scrape_url": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/bolt-new-stackblitz-harness--bolt-new",
-          "scraped_at": "2026-10-28",
+          "scraped_at": "2026-12-08",
           "script": "scripts/derive_v1_1_cells.py",
           "source": "scrape",
           "verified": true
@@ -297952,7 +297949,9 @@
       "name": "DPO",
       "tier": 3,
       "url": "https://arxiv.org/abs/2305.18290",
-      "last_verified_at": "2026-10-27",
+      "last_verified_at": "2026-12-08",
+      "decay_cause": "research-complete",
+      "decay_evidence": "https://arxiv.org/abs/2305.18290",
       "sections": [
         {
           "section": "Training infrastructure",
@@ -298677,7 +298676,7 @@
           "last_verified_at": "2026-10-28"
         },
         "freshness-date": {
-          "value": "2026-10-27",
+          "value": "2026-12-08",
           "citation": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/dpo--arxiv-2305-18290",
           "status": "real-data",
           "tier": "T2"
@@ -299048,7 +299047,7 @@
         },
         "freshness-date": {
           "scrape_url": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/dpo--arxiv-2305-18290",
-          "scraped_at": "2026-10-28",
+          "scraped_at": "2026-12-08",
           "script": "scripts/derive_v1_1_cells.py",
           "source": "scrape",
           "verified": true
@@ -416546,7 +416545,9 @@
       "name": "GWM (Gaussian World Models)",
       "tier": 3,
       "url": "https://gaussian-world-model.github.io/",
-      "last_verified_at": "2026-10-28",
+      "last_verified_at": "2026-12-08",
+      "decay_cause": "research-complete",
+      "decay_evidence": "https://github.com/Gaussian-World-Model/gaussianwm",
       "sections": [
         {
           "section": "Vertical / domain-specific AI memory",
@@ -417270,7 +417271,7 @@
           "tier": "T2"
         },
         "freshness-date": {
-          "value": "2026-10-28",
+          "value": "2026-12-08",
           "citation": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/gwm-gaussian-world-models--gaussian-world-model-github-io",
           "status": "real-data",
           "tier": "T2"
@@ -417658,7 +417659,7 @@
         },
         "freshness-date": {
           "scrape_url": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/gwm-gaussian-world-models--gaussian-world-model-github-io",
-          "scraped_at": "2026-10-28",
+          "scraped_at": "2026-12-08",
           "script": "scripts/derive_v1_1_cells.py",
           "source": "scrape",
           "verified": true
@@ -582929,7 +582930,9 @@
       "name": "LoRA",
       "tier": 3,
       "url": "https://arxiv.org/abs/2106.09685",
-      "last_verified_at": "2026-10-27",
+      "last_verified_at": "2026-12-08",
+      "decay_cause": "research-complete",
+      "decay_evidence": "https://github.com/microsoft/LoRA",
       "sections": [
         {
           "section": "Training infrastructure",
@@ -583654,7 +583657,7 @@
           "last_verified_at": "2026-10-28"
         },
         "freshness-date": {
-          "value": "2026-10-27",
+          "value": "2026-12-08",
           "citation": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/lora--arxiv-2106-09685",
           "status": "real-data",
           "tier": "T2"
@@ -584042,7 +584045,7 @@
         },
         "freshness-date": {
           "scrape_url": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/lora--arxiv-2106-09685",
-          "scraped_at": "2026-10-28",
+          "scraped_at": "2026-12-08",
           "script": "scripts/derive_v1_1_cells.py",
           "source": "scrape",
           "verified": true
@@ -778346,7 +778349,7 @@
       "name": "Nomic Embed",
       "tier": 2,
       "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
-      "last_verified_at": "2026-10-29",
+      "last_verified_at": "2026-12-08",
       "sections": [
         {
           "section": "Embedding & reranker services",
@@ -778452,11 +778455,11 @@
           "tier": "T2"
         },
         "gh": {
-          "value": "nomic-ai/nomic — ~1.9k stars, last commit 2025-11",
-          "citation": "https://github.com/nomic-ai/nomic",
+          "value": "nomic-ai/nomic — ~1.9k stars, last commit 2025-11 (the Nomic Python client; the embedding weights are published at huggingface.co/nomic-ai/nomic-embed-text-v1.5, checked 2026-12-08, so repo commits do not track the product)",
+          "citation": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
           "status": "real-data",
-          "tier": "T1",
-          "last_verified_at": "2026-10-27"
+          "tier": "T2",
+          "last_verified_at": "2026-12-08"
         },
         "mindshare": {
           "value": "searched not found",
@@ -779071,7 +779074,7 @@
           "last_verified_at": "2026-10-28"
         },
         "freshness-date": {
-          "value": "2026-10-29",
+          "value": "2026-12-08",
           "citation": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/nomic-embed--nomic-ai",
           "status": "real-data",
           "tier": "T2"
@@ -779140,11 +779143,11 @@
           "verified": true
         },
         "gh": {
-          "scrape_url": "https://github.com/nomic-ai/nomic",
-          "scraped_at": "2026-10-27",
+          "scrape_url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+          "scraped_at": "2026-12-08",
           "script": "scripts/apply_reverify.py",
           "source": "scrape",
-          "verified": false
+          "verified": true
         },
         "mindshare": {
           "source": "legacy",
@@ -779465,7 +779468,7 @@
         },
         "freshness-date": {
           "scrape_url": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/nomic-embed--nomic-ai",
-          "scraped_at": "2026-10-29",
+          "scraped_at": "2026-12-08",
           "script": "scripts/derive_v1_1_cells.py",
           "source": "scrape",
           "verified": true
@@ -906489,7 +906492,9 @@
       "name": "QLoRA",
       "tier": 3,
       "url": "https://arxiv.org/abs/2305.14314",
-      "last_verified_at": "2026-10-27",
+      "last_verified_at": "2026-12-08",
+      "decay_cause": "research-complete",
+      "decay_evidence": "https://github.com/artidoro/qlora",
       "sections": [
         {
           "section": "Training infrastructure",
@@ -907214,7 +907219,7 @@
           "last_verified_at": "2026-10-28"
         },
         "freshness-date": {
-          "value": "2026-10-27",
+          "value": "2026-12-08",
           "citation": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/qlora--arxiv-2305-14314",
           "status": "real-data",
           "tier": "T2"
@@ -907599,7 +907604,7 @@
         },
         "freshness-date": {
           "scrape_url": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/qlora--arxiv-2305-14314",
-          "scraped_at": "2026-10-28",
+          "scraped_at": "2026-12-08",
           "script": "scripts/derive_v1_1_cells.py",
           "source": "scrape",
           "verified": true
@@ -1057343,7 +1057348,7 @@
       "name": "StackBlitz WebContainers",
       "tier": 3,
       "url": "https://webcontainers.io/",
-      "last_verified_at": "2026-10-27",
+      "last_verified_at": "2026-12-08",
       "sections": [
         {
           "section": "AI sandbox & runtime environments",
@@ -1057449,11 +1057454,11 @@
           "tier": "T3"
         },
         "gh": {
-          "value": "stackblitz/webcontainer-core — ~4.7k stars, last commit 2025-04 (public issue tracker and docs only; the runtime source is not published)",
-          "citation": "https://github.com/stackblitz/webcontainer-core",
+          "value": "stackblitz/webcontainer-core — ~4.7k stars, last commit 2025-04 (public issue tracker and docs only; the runtime source is not published, so repo commits do not track the product; webcontainers.io checked live 2026-12-08)",
+          "citation": "https://webcontainers.io/",
           "status": "real-data",
-          "tier": "T1",
-          "last_verified_at": "2026-10-27"
+          "tier": "T2",
+          "last_verified_at": "2026-12-08"
         },
         "mindshare": {
           "value": "not applicable — sandbox/runtime, not memory product",
@@ -1058068,7 +1058073,7 @@
           "last_verified_at": "2026-10-28"
         },
         "freshness-date": {
-          "value": "2026-10-27",
+          "value": "2026-12-08",
           "citation": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/stackblitz-webcontainers--webcontainers-io",
           "status": "real-data",
           "tier": "T2"
@@ -1058131,11 +1058136,11 @@
           "verified": true
         },
         "gh": {
-          "scrape_url": "https://github.com/stackblitz/webcontainer-core",
-          "scraped_at": "2026-10-27",
+          "scrape_url": "https://webcontainers.io/",
+          "scraped_at": "2026-12-08",
           "script": "scripts/apply_reverify.py",
           "source": "scrape",
-          "verified": false
+          "verified": true
         },
         "mindshare": {
           "source": "legacy",
@@ -1058468,7 +1058473,7 @@
         },
         "freshness-date": {
           "scrape_url": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/stackblitz-webcontainers--webcontainers-io",
-          "scraped_at": "2026-10-28",
+          "scraped_at": "2026-12-08",
           "script": "scripts/derive_v1_1_cells.py",
           "source": "scrape",
           "verified": true

@@ -61,6 +61,8 @@ jobs:
         run: python3 scripts/test_vendor_price_sweep.py
       - name: Price entries point at catalog records
         run: python3 scripts/test_pricing_records.py
+      - name: Lifecycle labels (a quiet repo is stale only when it is the product)
+        run: python3 scripts/test_stack_index_lifecycle.py
       - name: Contradiction lint (report only)
         run: |
           python3 scripts/lint_contradictions.py --json /tmp/lint.json | tee -a "$GITHUB_STEP_SUMMARY"
