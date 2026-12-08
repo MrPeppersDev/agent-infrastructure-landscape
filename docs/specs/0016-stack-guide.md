@@ -40,7 +40,7 @@ The landing page offers tasks ("plan a stack", "pick one component") but assumes
 - **R1** `/guide` MUST show, in order: an h1 and a two-sentence intro; "The short version" as a 5-step numbered list; "The parts"; "Where to start"; "Words you'll see"; and a closing line linking to `/about`.
 - **R2** "The parts" MUST have one card for each of the 15 layers in `AUDIT_LAYERS` (`mcp/src/stack-check.ts`), grouped under plain headings.
 - **R3** Each card MUST show the layer label, one sentence on what it does, one sentence on when you need it (or "Skip this at first" where true), the count of catalogued systems in the layer, up to 3 example systems linked to `/systems/<id>`, and one link to a tool.
-- **R4** Counts and examples MUST be computed at build time by the page's server loader using `auditLayerOf` on each record's primary section. Examples MUST be active systems only, ordered by evidence tier and then name. The page MUST say that examples are not picks.
+- **R4** Counts and examples MUST be computed at build time by the page's server loader using `auditLayerOf` on each record's primary section. Examples MUST be active systems only, ordered by how many other catalog entries reference them (inbound edges), then evidence tier, then name. The page MUST say that examples are not picks.
 - **R5** The tool link MUST be a chooser where one exists (`/choose` for memory; `/choose/framework` and `/choose/framework?need=durable|sandbox`; `/choose/data?need=vectors|graph|embeddings`), otherwise the focused catalog for the layer's area, otherwise `/catalog`.
 - **R6** "Where to start" MUST link to `/build` (first agent), `/check` (already running something) and `/choose` (pick one part).
 - **R7** The glossary MUST define 8 to 12 terms in one general sentence each, with no claim about any vendor or product.
@@ -73,7 +73,7 @@ flowchart TD
 
 - `web/src/routes/guide/+page.server.ts` prerenders and returns one entry per layer: id, label, count and up to 3 examples. The page's prose is static; only counts and examples come from data.
 - Layer assignment reuses `auditLayerOf` (the same mapping `/check` and the stack index use). Records that map to no layer are not shown.
-- Example order is the catalog's own signal (tier, then name), as on `/catalogs/<silo>`. It is a display order and the page says it is not a pick.
+- Example order is inbound references, the signal system pages use for "similar systems". It is a display order and the page says it is not a pick. The MCP specification is excluded from the framework examples: it is a protocol, not a framework.
 
 ## Test plan
 

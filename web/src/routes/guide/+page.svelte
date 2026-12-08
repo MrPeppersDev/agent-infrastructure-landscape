@@ -154,8 +154,8 @@
   <section aria-labelledby="h-parts">
     <h2 id="h-parts">The parts</h2>
     <p class="sub">
-      There are {data.layers.length} kinds of part. You do not need all of them. “Examples in the catalog” are active systems listed in
-      the order the catalog already uses, evidence tier first and then name. They are not picks. Counts are from the catalog as of
+      There are {data.layers.length} kinds of part. You do not need all of them. “Examples in the catalog” are the active systems that
+      other catalog entries refer to most. They are not picks. Counts are from the catalog as of
       {stats.dataAsOf}.
     </p>
     {#each groups as g}
@@ -219,7 +219,7 @@
     </dl>
   </section>
 
-  <p class="closing">Every fact in the catalog cites its source. <a href="{base}/about">How facts are sourced</a>.</p>
+  <p class="closing">Facts in the catalog cite their sources. <a href="{base}/about">How facts are sourced</a>.</p>
 </main>
 
 <style>
