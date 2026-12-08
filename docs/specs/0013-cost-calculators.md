@@ -140,9 +140,9 @@ Visits to `/costs` and `/build`, hosted `estimate_*` and `plan_stack` calls, and
 ## Known gaps
 
 - The six Gap items under acceptance criteria.
-- **A Milvus pick gets no Zilliz price.** The stack calculator matches vendors by the first word of the name (R15). `vector.json` names the vendor "Zilliz Cloud", whose catalog record is `milvus--milvus-io` ("Milvus"), so a plan that picks Milvus finds no vendor and the line is `unpriced`, although `/costs` links the two. The `record` field already holds the id (`mcp/src/stack-costs.ts`, the `key` helper and the `vectors` branch). The same first-word rule would price any record whose name starts with "Mem0", "Zep", "Cognee" or "Letta" (for example "Mem0 MCP (official)") as that vendor if it were picked for the memory layer.
+- **Fixed 2026-12-08.** A Milvus pick got no Zilliz price, because the stack calculator matched vendors by the first word of the name. Price entries in both files now carry a `record` id and match on it first; the plan label and caveat name the vendor whose price was used ("Zilliz Cloud Serverless (managed Milvus)"). `scripts/test_pricing_records.py` checks every entry points at a catalog record.
 - **The CLI hides the range.** `landscape stack` prints the published total and "at least", and no self-hosting range or workload option, while `/build` and the blueprints show the range (`cli/src/landscape.ts`, the `plan.cost` block).
-- **The worker accepts unbounded inputs.** The hosted `estimate_*` tools take any number, including negatives, where the stdio tools bound them (`worker/src/handler.ts`, the two `estimate_*` cases). A negative workload prices at the cheapest plan.
+- **Fixed 2026-12-08.** The hosted `estimate_*` tools took any number, including negatives; they now reject negative or non-finite inputs as the stdio tools do (`boundedNumbers` in `worker/src/handler.ts`).
 - The price files carry one date each, not one per vendor, so a single stale vendor can't be seen. The `checked` text on a result is the file's date.
 - `extraction/pricing-2026-10-29/REPORT.md` says 20 model prices in 10 families and 25 metered services; the file has 24 prices in 12 families and 26 services.
 - `costs.ts` matches `requests` plans in file order (the first plan that fits), so a vendor's plans MUST be listed smallest first; nothing checks that.
