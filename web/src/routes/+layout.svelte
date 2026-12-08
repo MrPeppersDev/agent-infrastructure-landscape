@@ -49,6 +49,7 @@
     {
       label: 'Decide',
       items: [
+        { path: '/guide', label: 'New here? Start with the guide' },
         { path: '/build', label: 'Build a stack' },
         { path: '/choose', label: 'Choose a component' },
         { path: '/check', label: 'Check your stack' },

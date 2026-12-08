@@ -60,6 +60,7 @@
       A catalog of {n(stats.records)} agent frameworks, models, memory layers, vector stores, gateways and tools. Facts link to their
       sources, and every system shows whether it is still maintained. Free, and no vendor pays to be listed.
     </p>
+    <p class="sub">New to agents? Read <a href="{base}/guide">what goes into an AI agent</a>.</p>
     <p class="cta">
       <a class="btn primary" href="{base}/build">Plan a stack</a>
       <a class="btn" href="{base}/check">Check my stack</a>
