@@ -41,7 +41,7 @@
     <tbody>
       {#each data.catalogs as c (c.id)}
         <tr>
-          <td><a href="{base}/?product={c.id}">{c.name}</a></td>
+          <td><a href="{base}/catalog?product={c.id}">{c.name}</a></td>
           <td class="num">{c.count}</td>
           <td><a href="{base}/api/catalogs/{c.id}.json">JSON</a> · <a href="{base}/api/catalogs/{c.id}.csv">CSV</a></td>
         </tr>

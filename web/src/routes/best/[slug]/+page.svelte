@@ -65,7 +65,7 @@
 <article class="bestof">
   <header>
     <p class="breadcrumbs">
-      <a href="{base}/">Catalog</a>
+      <a href="{base}/catalog">Catalog</a>
       <span aria-hidden="true">›</span>
       <a href="{base}/best">Best of</a>
       <span aria-hidden="true">›</span>

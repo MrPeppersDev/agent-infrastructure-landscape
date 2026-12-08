@@ -195,7 +195,7 @@
       {:else if showAll && denseStart(allBuckets) > 0}
         <button type="button" class="linkish" onclick={() => (showAll = false)}>start at {allBuckets[denseStart(allBuckets)]?.key}</button>
       {/if}
-      <a class="back" href="{base}/">← back to table</a>
+      <a class="back" href="{base}/catalog">← back to table</a>
     </p>
   </header>
 

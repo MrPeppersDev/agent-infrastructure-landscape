@@ -37,7 +37,7 @@
 <article class="bestidx">
   <header>
     <p class="breadcrumbs">
-      <a href="{base}/">Catalog</a>
+      <a href="{base}/catalog">Catalog</a>
       <span aria-hidden="true">›</span>
       <span>Best of</span>
     </p>

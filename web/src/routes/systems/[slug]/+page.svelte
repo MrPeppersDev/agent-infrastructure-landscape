@@ -214,7 +214,7 @@
 <article class="system">
   <header class="system-header">
     <p class="breadcrumbs">
-      <a href="{base}/">Catalog</a>
+      <a href="{base}/catalog">Catalog</a>
       <span aria-hidden="true">›</span>
       <a href="{base}/systems">Systems</a>
       {#if primarySection && primarySectionSlug}

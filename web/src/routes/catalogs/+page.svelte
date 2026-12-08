@@ -28,12 +28,12 @@
 
 <article class="wrap">
   <header>
-    <p class="crumbs"><a href="{base}/">Catalog</a> <span aria-hidden="true">›</span> <span>Catalogs</span></p>
+    <p class="crumbs"><a href="{base}/catalog">Catalog</a> <span aria-hidden="true">›</span> <span>Catalogs</span></p>
     <h1>Catalogs</h1>
     <p class="lede">
       One dataset of {data.total.toLocaleString()} systems, as of {page.data.stats.dataAsOf}, viewed one audience at a time.
       Each catalog shows the rows, the columns and the decision tools that matter for its job, and nothing is left out:
-      the <a href="{base}/">Atlas</a> is every system and every column in one table.
+      the <a href="{base}/catalog">Atlas</a> is every system and every column in one table.
     </p>
   </header>
 
@@ -73,7 +73,7 @@
   <section class="atlas">
     <h2>The Atlas</h2>
     <p>
-      <a href="{base}/">Every system in one table</a>, with every column behind the "All columns" toggle, every filter, export and comparison.
+      <a href="{base}/catalog">Every system in one table</a>, with every column behind the "All columns" toggle, every filter, export and comparison.
       Add a catalog of your own by editing <code>taxonomy/silos.json</code>: a list of sections, the columns to show first, and the tools that apply.
     </p>
   </section>

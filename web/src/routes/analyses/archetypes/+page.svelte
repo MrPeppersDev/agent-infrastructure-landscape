@@ -138,10 +138,10 @@
     // The most-recognisable member is also the exemplar (usually).
     const ex = bundle.exemplars.get(a.fingerprint);
     const q = ex?.name ?? a.memberNames[0] ?? '';
-    return `${base}/?q=${encodeURIComponent(q)}`;
+    return `${base}/catalog?q=${encodeURIComponent(q)}`;
   }
   function tableHrefForName(name: string): string {
-    return `${base}/?q=${encodeURIComponent(name)}`;
+    return `${base}/catalog?q=${encodeURIComponent(name)}`;
   }
 
   // Tier colour scale — matches /sections + /leaderboards.
@@ -198,7 +198,7 @@
       </p>
     </div>
     <nav class="nav">
-      <a href="{base}/">Table</a>
+      <a href="{base}/catalog">Table</a>
       <a href="{base}/sections">Sections</a>
     </nav>
   </header>

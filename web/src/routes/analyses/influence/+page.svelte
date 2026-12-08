@@ -260,7 +260,7 @@
   // param so the table opens scoped to that name; survivorship + forecast
   // use deep anchors that those views own.
   function tableHref(p: InfluencePoint): string {
-    return `${base}/?q=${encodeURIComponent(p.name)}`;
+    return `${base}/catalog?q=${encodeURIComponent(p.name)}`;
   }
   function survivorshipHref(p: InfluencePoint): string {
     // Spec asks for `#<id>` anchors here, but the survivorship view doesn't
@@ -444,7 +444,7 @@
               {#each centrality.topBridgeSurprises.slice(0, 5) as r (r.recordId)}
                 <tr>
                   <td
-                    ><a href={`${base}/?q=${encodeURIComponent(r.recordName)}`}
+                    ><a href={`${base}/catalog?q=${encodeURIComponent(r.recordName)}`}
                       >{r.recordName}</a
                     ></td
                   >
@@ -505,7 +505,7 @@
           <ul class="nucleus-list">
             {#each centrality.nucleus.slice(0, 10) as r (r.recordId)}
               <li>
-                <a href={`${base}/?q=${encodeURIComponent(r.recordName)}`}
+                <a href={`${base}/catalog?q=${encodeURIComponent(r.recordName)}`}
                   >{r.recordName}</a
                 >
                 <span class="muted small"

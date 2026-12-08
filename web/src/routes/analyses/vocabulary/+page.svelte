@@ -675,7 +675,7 @@
           <p class="top">
             <span class="top-label">Top mentions:</span>
             {#each s.top as r, i}
-              <a href="{base}/?id={r.id}">{r.name}</a>{#if i < s.top.length - 1}, {/if}
+              <a href="{base}/catalog?id={r.id}">{r.name}</a>{#if i < s.top.length - 1}, {/if}
             {/each}
           </p>
         {/if}
@@ -833,7 +833,7 @@
         </p>
         <div class="drill-list">
           {#each drillMentions as m}
-            <a class="drill-row" href="{base}/?id={m.id}">
+            <a class="drill-row" href="{base}/catalog?id={m.id}">
               <span class="drill-year">{m.year ?? '—'}{m.year && m.quarter ? `-Q${m.quarter}` : ''}</span>
               <span class="drill-tier" data-tier={m.tier}>T{m.tier}</span>
               <span class="drill-name">{m.name}</span>

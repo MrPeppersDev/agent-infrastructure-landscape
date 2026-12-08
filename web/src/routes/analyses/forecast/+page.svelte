@@ -115,7 +115,7 @@
     if (!r) return;
     const params = new URLSearchParams();
     params.set('q', r.name);
-    goto(`${base}/?${params.toString()}`);
+    goto(`${base}/catalog?${params.toString()}`);
   }
 
   function lineageDrillUrl(lineageId: string): string {

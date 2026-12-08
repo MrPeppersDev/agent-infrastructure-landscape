@@ -142,7 +142,22 @@ try {
   await page.waitForTimeout(1500);
   check('/graph mounts the canvas', (await page.locator('canvas').count()) >= 1);
 
+  // Landing page (spec 0015): tasks, areas, evidence, recent changes; no table.
   await go('/');
+  const hrefs = await page.locator('main a, .page a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  check('landing has one h1 and the six task links', (await page.locator('h1').count()) === 1 && ['/build', '/choose', '/check', '/compare', '/costs', '/catalog'].every((t) => hrefs.some((h) => h?.endsWith(t))), hrefs.slice(0, 12).join(' '));
+  check('landing ships no table of systems', (await page.locator('table').count()) === 0);
+  const siloCounts = (await texts('#silos .count')).map((t) => Number(t.replace(/,/g, '')));
+  check('landing lists every focused catalog with a count', siloCounts.length >= 11 && siloCounts.every((c) => c > 0), siloCounts.join(','));
+  const usageLanding = (await texts('#usage')).join(' ');
+  check('landing usage section names its sample or says it is missing', /isn't available in this build|public open-source agent projects/.test(usageLanding) && (await page.locator('#usage a[href$="/stacks"]').count()) === 1, usageLanding.slice(0, 120));
+  check('landing lists recent lifecycle changes with system links', (await page.locator('#recent li a[href*="/systems/"]').count()) >= 1);
+  check('landing has no horizontal scroll', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await go('/?q=mem0');
+  await page.waitForURL(/\/catalog\?q=mem0/, { timeout: 10000 }).catch(() => {});
+  check('old /?q= links land on /catalog with the search applied', /\/catalog\?q=mem0/.test(page.url()), page.url());
+
+  await go('/catalog');
   // Match the group's own summary, not an item that happens to contain the word.
   const group = (name) => page.locator('nav.topnav .groups details').filter({ has: page.locator('summary', { hasText: new RegExp('^' + name + '\\b') }) });
   await group('Decide').locator('summary').click();
@@ -162,7 +177,7 @@ try {
   await page.waitForTimeout(400);
   check('phone menu link navigates and closes the menu', page.url().endsWith('/check') && !(await page.locator('#nav-panel').count()));
   // #335: on a phone the catalog is a card list with no sideways scroll.
-  await go('/');
+  await go('/catalog');
   await page.locator('main.table-shell[data-hydrated]').waitFor();
   const phone = await page.evaluate(() => ({ cards: document.querySelectorAll('ul.cards li').length, table: document.querySelectorAll('.row').length, overflow: document.documentElement.scrollWidth - window.innerWidth }));
   check('phone home shows cards, no table and no sideways scroll', phone.cards > 0 && phone.table === 0 && phone.overflow <= 0, JSON.stringify(phone));
@@ -182,7 +197,7 @@ try {
     const i = l.querySelector('input'); return i && i.getBoundingClientRect().right > l.getBoundingClientRect().right + 1;
   }).length);
   check('/costs inputs stay inside their fields at 1440px', overflow === 0, `${overflow} overflowing`);
-  await go('/?view=full');
+  await go('/catalog?view=full');
   const sticky = await page.evaluate(() => {
     const sc = [...document.querySelectorAll('*')].find((e) => e.scrollWidth > e.clientWidth + 50 && ['auto', 'scroll'].includes(getComputedStyle(e).overflowX));
     if (sc) sc.scrollLeft = 700;
@@ -199,27 +214,27 @@ try {
     return { pills: cells.filter((td) => td.querySelector('.tax-pill')).length, na: cells.filter((td) => td.querySelector('.na')).length };
   });
   const memTax = await taxCells();
-  await go('/?product=agents&view=full');
+  await go('/catalog?product=agents&view=full');
   await page.locator('main.table-shell[data-hydrated]').waitFor();
   const agentTax = await taxCells();
   check('taxonomy columns: pills on memory rows, n/a on framework rows', memTax.pills > 0 && agentTax.pills === 0 && agentTax.na > 0, JSON.stringify({ memTax, agentTax }));
 
   // #331: compact default view, lifecycle column and filter, system-page banner.
   await page.setViewportSize({ width: 1440, height: 900 });
-  await go('/');
+  await go('/catalog');
   const rowH = await page.evaluate(() => document.querySelector('.row')?.getBoundingClientRect().height ?? 0);
   check('compact rows fit about 20 to a 900px screen', rowH > 0 && rowH <= 40, `${rowH}px`);
   check('compact view has a Status column', (await page.locator('.row td[data-col="lifecycle"] .life').count()) > 0);
-  await go('/?lifecycle=archived');
+  await go('/catalog?lifecycle=archived');
   await page.locator('main.table-shell[data-hydrated]').waitFor();
   const lives = await texts('.row td[data-col="lifecycle"]');
   check('?lifecycle=archived shows only archived rows', lives.length > 0 && lives.every((t) => t === 'Archived'), lives.slice(0, 3).join(', '));
   // #334: sparse columns are opt-in in the full view; exports drop empty columns.
-  await go('/?view=full');
+  await go('/catalog?view=full');
   await page.locator('main.table-shell[data-hydrated]').waitFor();
   const heads = await texts('.head-row th');
   check('full view hides sparse columns', heads.length > 30 && !heads.includes('Throughput'), `${heads.length} headers`);
-  await go('/?view=full&sparse=1');
+  await go('/catalog?view=full&sparse=1');
   await page.locator('main.table-shell[data-hydrated]').waitFor();
   check('sparse toggle adds them', (await texts('.head-row th')).includes('Throughput'));
   const agentsCsv = (await readFile(join(BUILD, 'api/catalogs/agents.csv'), 'utf8')).split('\n')[0].split(',');

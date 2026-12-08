@@ -183,6 +183,13 @@
   /* Drawer mode: parent sets `drawer` when the viewport is narrow.
      The rail becomes a fixed-position slide-in panel — translateX
      animates between -100% (closed) and 0 (open). */
+  /* Before hydration marks the rail as a drawer, keep it out of view on
+     narrow screens: it used to render in the flow and slide away on load. */
+  @media (max-width: 900px) {
+    .rail:not(.drawer) {
+      display: none;
+    }
+  }
   .rail.drawer {
     position: fixed;
     top: 0;

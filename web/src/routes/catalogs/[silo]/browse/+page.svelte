@@ -28,7 +28,7 @@
       <a class="back" href="{base}/catalogs/{silo.id}">← {silo.short} overview</a>
       <span class="sep" aria-hidden="true">·</span>
       {#each others as o (o.id)}<a href="{base}/catalogs/{o.id}/browse">{o.short}</a>{/each}
-      <a class="atlas" href="{base}/">Atlas: everything</a>
+      <a class="atlas" href="{base}/catalog">Atlas: everything</a>
     </nav>
   {/snippet}
 </CatalogView>

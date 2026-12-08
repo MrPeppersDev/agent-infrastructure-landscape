@@ -66,7 +66,7 @@
     {
       label: 'Browse',
       items: [
-        { path: '/', label: 'Atlas (every system)' },
+        { path: '/catalog', label: 'Full catalog (every system)' },
         { path: '/search', label: 'Ask the catalog' },
         { path: '/alternatives', label: 'Alternatives' },
         { path: '/compare', label: 'Compare' },

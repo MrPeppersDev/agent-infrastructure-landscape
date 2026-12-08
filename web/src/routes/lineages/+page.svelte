@@ -259,7 +259,7 @@
     // We URL-encode the name so quotes / spaces survive.
     const params = new URLSearchParams();
     params.set('q', n.name);
-    goto(`${base}/?${params.toString()}`);
+    goto(`${base}/catalog?${params.toString()}`);
   }
 
   // Bezier control points for an inter-track edge — gives the diagram
@@ -321,7 +321,7 @@
       ({stats.curated} curated · {stats.auto} auto-detected) ·
       {stats.nodes} systems plotted across {stats.quarters} quarters ·
       {stats.edges} descent edges
-      <a class="back" href="{base}/">← back to table</a>
+      <a class="back" href="{base}/catalog">← back to table</a>
     </p>
   </header>
 
