@@ -155,6 +155,19 @@ export const TOOLS = [
 ];
 
 const EMPTY = new Set(['no-data', 'not-applicable', 'depth-floor-reached']);
+/** Numeric tool inputs, bounded the way the stdio server bounds them:
+ * finite, at least 0 (or the per-field minimum). Anything else is rejected. */
+function boundedNumbers(a: Record<string, unknown>, mins: Record<string, number> = {}): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(a)) {
+    if (typeof v !== 'number') continue;
+    const min = mins[k] ?? 0;
+    if (!Number.isFinite(v) || v < min) throw Object.assign(new Error(`${k} must be a number of at least ${min}`), { code: -32602 });
+    out[k] = v;
+  }
+  return out;
+}
+
 const withText = (s: ProcurementSheet) => ({ ...s, csv: sheetToCsv(s), markdown: sheetToMarkdown(s) });
 
 export function createHandler(load: Loader) {
@@ -253,11 +266,11 @@ export function createHandler(load: Loader) {
         return a.sheet ? { ...slim, sheet: withText(procurementSheet(plan, d.records as never, SITE)) } : slim;
       }
       case 'estimate_memory_cost': {
-        const w = { ...DEFAULT_WORKLOAD, ...Object.fromEntries(Object.entries(a).filter(([, v]) => typeof v === 'number')) };
+        const w = { ...DEFAULT_WORKLOAD, ...boundedNumbers(a, { bytesPerMessage: 1 }) };
         return { workload: w, pricesChecked: d.pricing.checked, estimates: estimateAll(d.pricing.vendors, w) };
       }
       case 'estimate_vector_store_cost': {
-        const w = { ...DEFAULT_VECTOR_WORKLOAD, ...Object.fromEntries(Object.entries(a).filter(([, v]) => typeof v === 'number')) };
+        const w = { ...DEFAULT_VECTOR_WORKLOAD, ...boundedNumbers(a, { dimensions: 1, batchSize: 1 }) };
         return { workload: w, pricesChecked: d.vectorPricing.checked, estimates: vectorEstimateAll(d.vectorPricing.vendors, w) };
       }
     }

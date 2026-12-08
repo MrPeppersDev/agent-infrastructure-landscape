@@ -4,6 +4,7 @@
   "vendors": [
     {
       "system": "Mem0",
+      "record": "mem0--mem0-ai",
       "model": "requests",
       "source": "https://mem0.ai/pricing",
       "plans": [
@@ -16,6 +17,7 @@
     },
     {
       "system": "Zep & Graphiti",
+      "record": "zep-graphiti--getzep-com",
       "model": "credits",
       "source": "https://www.getzep.com/pricing",
       "credit_bytes": 350,
@@ -29,6 +31,7 @@
     },
     {
       "system": "Supermemory",
+      "record": "supermemory--supermemory-ai",
       "model": "metered-credits",
       "source": "https://supermemory.ai/pricing",
       "rates": { "memory_text_per_m_tokens": 5, "search_per_m_queries": 5 },
@@ -43,6 +46,7 @@
     },
     {
       "system": "Cognee",
+      "record": "cognee--cognee-ai",
       "model": "tokens",
       "source": "https://cognee.ai/pricing",
       "plans": [
@@ -54,6 +58,7 @@
     },
     {
       "system": "Letta / MemGPT",
+      "record": "letta-memgpt--letta-com",
       "model": "agents",
       "source": "https://docs.letta.com/pricing",
       "plans": [
@@ -66,6 +71,7 @@
     },
     {
       "system": "Honcho (Plastic Labs)",
+      "record": "honcho-plastic-labs--honcho-dev",
       "model": "metered-credits",
       "source": "https://honcho.dev",
       "plans": [
