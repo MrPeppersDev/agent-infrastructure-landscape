@@ -22,3 +22,4 @@ Copy [`TEMPLATE.md`](TEMPLATE.md), take the next number, open a PR with status `
 | [0014](0014-usage-on-system-pages.md) | Usage evidence on system pages: sampled-project counts, "used with" and cited write-ups per system | approved |
 | [0015](0015-landing-page.md) | Landing page at the site root; the full table moves to `/catalog` | approved |
 | [0016](0016-stack-guide.md) | Beginner's guide at `/guide`: the parts of an agent stack in plain words, with counts, examples and the right tool for each | approved |
+| [0017](0017-coding-agent-rules.md) | Rule for coding agents at `/agents` and a per-package lookup at `/api/packages/` | approved |

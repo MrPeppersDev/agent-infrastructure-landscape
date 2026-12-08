@@ -257,6 +257,22 @@ try {
   await go('/stacks');
   check('/stacks renders the production write-ups', (await page.locator('#production').count()) === 1 && (await page.locator('main table tbody tr').count()) > 3);
   check('/stacks shows the sample or the not-available note', (await page.locator('#by-layer').count()) === 1 || (await page.locator('p.none').count()) >= 1);
+  // Coding-agent rule and per-package lookup (spec 0017).
+  {
+    const lookup = JSON.parse(await readFile(join(BUILD, 'api/packages/pypi/mem0ai.json'), 'utf8').catch(() => '{}'));
+    check('/api/packages/pypi/mem0ai.json names its system and lifecycle', lookup.system?.id === 'mem0--mem0-ai' && typeof lookup.lifecycle?.needs_attention === 'boolean' && Array.isArray(lookup.alternatives), JSON.stringify(lookup).slice(0, 80));
+    const pkgIndex = JSON.parse(await readFile(join(BUILD, 'api/packages/index.json'), 'utf8').catch(() => '{}'));
+    const paths = Object.values(pkgIndex.packages ?? {}).map((p) => p.path);
+    let missing = 0;
+    for (const p of paths) if (!(await readFile(join(BUILD, 'api/packages', p)).catch(() => null))) missing++;
+    check('every package in /api/packages/index.json has its lookup file', paths.length > 900 && pkgIndex.count === paths.length && missing === 0, `${paths.length} listed, ${missing} missing`);
+    const rule = await readFile(join(BUILD, 'rules/ai-dependencies.md'), 'utf8').catch(() => '');
+    check('/rules/ai-dependencies.md is the rule', rule.startsWith('## AI dependency checks') && rule.includes('/api/packages/<npm|pypi|docker>/<name>.json'));
+    await go('/agents');
+    check('/agents has the add, rule, lookup and limits sections', (await page.locator('#add, #rule, #lookup, #limits').count()) === 4 && (await page.locator('main h1').count()) === 1);
+    check('/agents shows one command per target and the rule text', (await page.locator('#add ~ .snippet pre').count()) >= 4 && (await page.locator('pre.rule').innerText()).includes('AI dependency checks'));
+    check('/agents has no horizontal scroll', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+  }
   // Vendor page (spec 0006): rules, corrections and a badge snippet that follows the typed id.
   await go('/vendors');
   check('/vendors has listing, sources, corrections and badge sections and links /submit', (await page.locator('#listing, #sources, #corrections, #badge').count()) === 4 && (await page.locator('main a[href$="/submit"]').count()) >= 1);

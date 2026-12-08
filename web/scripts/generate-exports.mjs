@@ -270,6 +270,7 @@ ${silos.map((s) => `- [${s.name}](${PUBLIC}/catalogs/${s.id}): ${s.tagline} Tabl
 - One system: \`${PUBLIC}/api/systems/<id>.json\` — every cell with value, citation, status and tier; taxonomy; edges; change history; lifecycle.
 ${famLines}
 - [Full catalog, flattened](${PUBLIC}/api/catalogs/all.json) ([CSV](${PUBLIC}/api/catalogs/all.csv)); canonical source: [landscape.json](${REPO}/raw/main/data/landscape.json), [edges](${REPO}/raw/main/data/landscape.edges.json).
+- One package: \`${PUBLIC}/api/packages/<npm|pypi|docker>/<name>.json\` — its system, lifecycle status and, when it needs attention, live alternatives. 404 = not tracked (unknown, not a verdict). [Tracked packages](${PUBLIC}/api/packages/index.json).
 - [Stack-checker index](${PUBLIC}/api/stack-index.json): npm / PyPI / Docker package and GitHub repo → system and lifecycle status.
 
 ## Change feeds
@@ -279,6 +280,7 @@ ${famLines}
 
 ## Tools
 
+- [Rule for coding agents](${PUBLIC}/agents): a section for AGENTS.md / CLAUDE.md / Copilot instructions that makes an agent check each AI package before adding it. Plain file: ${PUBLIC}/rules/ai-dependencies.md
 - [MCP server](${REPO}/tree/main/mcp): ask_catalog, choose_memory_layer, choose_framework_or_store, check_stack, check_compatibility, find_alternatives, system_history, estimate_memory_cost, estimate_vector_store_cost, search_records, compare, recent_changes and more.
 - [CLI](${REPO}/tree/main/cli): \`landscape check package.json --fail-on-attention\` for CI.
 - [GitHub Action](${REPO}/tree/main/action): \`uses: MrPeppersDev/agent-infrastructure-landscape@main\` flags archived, acquired or stale AI dependencies on pull requests.

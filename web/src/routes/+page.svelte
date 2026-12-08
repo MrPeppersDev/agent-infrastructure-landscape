@@ -153,6 +153,10 @@
   <section aria-labelledby="h-tools">
     <h2 id="h-tools">Use it from your tools</h2>
     <div class="grid">
+      <a class="card" href="{base}/agents">
+        <strong>A rule for your coding agent</strong>
+        <span>One section in AGENTS.md or CLAUDE.md. The agent then checks each AI package against the catalog before adding it. Nothing to install.</span>
+      </a>
       <a class="card" href="{REPO}/tree/main/mcp">
         <strong>MCP server</strong>
         <span>Let a coding agent look up systems, check a stack and plan one, with citations, from inside your editor.</span>

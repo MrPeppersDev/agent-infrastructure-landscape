@@ -20,6 +20,7 @@ Owner key: **M** = maintainer (needs an account, a setting or a decision only th
 | ID | Item | Owner | Status | Depends on | Link |
 |---|---|---|---|---|---|
 | R24 | **Vendor page** (`/vendors`): listing rules, corrections, "listed" badge | C | Shipping 2026-12-03 | — | [Spec 0006](../specs/0006-vendor-page.md) |
+| R28 | **Rule for coding agents** at `/agents`: a section for `AGENTS.md` / `CLAUDE.md` that checks each AI package before it is added, and a per-package lookup at `/api/packages/` | C | **Done** 2026-12-08 | — | [Spec 0017](../specs/0017-coding-agent-rules.md) |
 | R27 | **Beginner's guide** at `/guide`: the parts of an agent stack in plain words, with counts, examples and the right tool for each | C | **Done** 2026-12-08 | R26 | [Spec 0016](../specs/0016-stack-guide.md) |
 | R26 | **Landing page** at the root; full table at `/catalog` | C | **Done** 2026-12-08 | — | [Spec 0015](../specs/0015-landing-page.md), [ADR-0006](../adr/0006-landing-page-at-root.md) |
 | R25 | **Usage on system pages**: sampled-project counts, "used with" and cited write-ups per system | C | **Done** 2026-12-08 | R23 | [Spec 0014](../specs/0014-usage-on-system-pages.md) |
