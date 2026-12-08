@@ -101,6 +101,9 @@ def latest_release(text: str) -> dict | None:
     return {"version": version, "date": d.group(1) if d else None}
 
 
+NOT_TRACKING = re.compile(r"do(?:es)? not track the product", re.I)
+
+
 def norm_pkg(eco: str, name: str) -> str:
     name = name.strip().lower()
     if eco == "pypi":
@@ -165,7 +168,10 @@ def lifecycle(rec: dict, today: dt.date) -> dict:
     elif nm and note and "now " not in note:
         note = f"{note}; now {nm.group(1)}"
 
-    if status == "active" and last_commit:
+    # A quiet public repo only means "stale" when the repo is the product.
+    # A gh cell that says the repo does not track the product (a hosted
+    # product with an issues-only or frozen open-source repo) is exempt.
+    if status == "active" and last_commit and not NOT_TRACKING.search(gh):
         y, mo = map(int, last_commit.split("-"))
         months = (today.year - y) * 12 + (today.month - mo)
         if months >= 12:

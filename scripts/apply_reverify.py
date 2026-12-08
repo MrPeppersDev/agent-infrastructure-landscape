@@ -47,7 +47,7 @@ from extract import VOLATILE_CELL_SLUGS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LANDSCAPE = ROOT / "data" / "landscape.json"
-DECAY_MAP = {"archived": "archived", "deprecated": "superseded"}
+DECAY_MAP = {"archived": "archived", "deprecated": "superseded", "research-code": "research-complete"}
 _URL = re.compile(r"^https?://\S+$")
 
 
