@@ -500,7 +500,7 @@ async function main() {
     async (args) => {
       const p = loadPricing();
       const w = { ...DEFAULT_WORKLOAD, ...Object.fromEntries(Object.entries(args).filter(([, v]) => v !== undefined)) };
-      return jsonResult({ workload: w, pricesChecked: p.checked, estimates: estimateAll(p.vendors as VendorPricing[], w) });
+      return jsonResult({ workload: w, pricesChecked: p.checked, estimates: estimateAll(p.vendors as VendorPricing[], w, p.checked) });
     }
   );
 
@@ -524,7 +524,7 @@ async function main() {
     async (args) => {
       const p = loadVectorPricing();
       const w = { ...DEFAULT_VECTOR_WORKLOAD, ...Object.fromEntries(Object.entries(args).filter(([, v]) => v !== undefined)) };
-      return jsonResult({ workload: w, pricesChecked: p.checked, estimates: vectorEstimateAll(p.vendors as VectorPricing[], w) });
+      return jsonResult({ workload: w, pricesChecked: p.checked, estimates: vectorEstimateAll(p.vendors as VectorPricing[], w, p.checked) });
     }
   );
 

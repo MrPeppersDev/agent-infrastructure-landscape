@@ -13,6 +13,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 - **For vendors** (`/vendors`): how listing works (free, never paid), which sources count, how to correct a listing, and a "listed" badge snippet that links to your system page. Spec 0006.
 - **Stacks in use** (`/stacks`, `/api/stacks-in-use.json`): which catalogued systems real projects use together, from a weekly sample of public open-source agent projects' dependency files and from the catalog's cited production write-ups, with method, sample size, date and limits on the page. Spec 0003.
 
+### Changed (product)
+- **Cost estimates show a check date per price.** `/costs`, the memory and vector-store cost MCP tools and the hosted endpoint now give each estimate the date that price was last compared with the vendor's page. Before, every row showed one date for the whole file, which hid that a re-check had confirmed some entries and not others.
+
 ### Changed (data)
 - Lifecycle labels corrected for 8 systems after a check against primary sources on 2026-12-08. Bolt.new (both records), StackBlitz WebContainers and Nomic Embed are live products whose public repository is quiet or unrelated; they were shown as stale or inactive and are now active. LoRA, QLoRA, DPO and Gaussian World Models are paper code and are now labelled research code. A quiet repository no longer makes a system stale when its record says the repository does not track the product. Report: `extraction/reverify-2026-12-08/REPORT.md`.
 - Published prices re-checked on 2026-12-08: 47 of 67 entries confirmed, 4 changed (Gemini 4 Argon is now $4 / $20 per 1M tokens, E2B Enterprise starts at $2,000 a month, Browser Use Cloud browsers are $0.06 an hour, Cartesia's note), and 16 could not be confirmed from the vendor's page and keep their October figures. Each confirmed entry now carries its own check date. Report: `extraction/pricing-2026-12-08/REPORT.md`.

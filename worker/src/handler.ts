@@ -267,11 +267,11 @@ export function createHandler(load: Loader) {
       }
       case 'estimate_memory_cost': {
         const w = { ...DEFAULT_WORKLOAD, ...boundedNumbers(a, { bytesPerMessage: 1 }) };
-        return { workload: w, pricesChecked: d.pricing.checked, estimates: estimateAll(d.pricing.vendors, w) };
+        return { workload: w, pricesChecked: d.pricing.checked, estimates: estimateAll(d.pricing.vendors, w, d.pricing.checked) };
       }
       case 'estimate_vector_store_cost': {
         const w = { ...DEFAULT_VECTOR_WORKLOAD, ...boundedNumbers(a, { dimensions: 1, batchSize: 1 }) };
-        return { workload: w, pricesChecked: d.vectorPricing.checked, estimates: vectorEstimateAll(d.vectorPricing.vendors, w) };
+        return { workload: w, pricesChecked: d.vectorPricing.checked, estimates: vectorEstimateAll(d.vectorPricing.vendors, w, d.vectorPricing.checked) };
       }
     }
     throw Object.assign(new Error(`unknown tool ${name}`), { code: -32602 });

@@ -25,6 +25,15 @@ function check(name: string, ok: boolean, detail?: unknown) {
 }
 const near = (a: number | null, b: number) => a != null && Math.abs(a - b) < 0.05;
 
+console.log('check dates');
+{
+  const own = V.find((v) => v.checked), none = V.find((v) => !v.checked);
+  const r = Object.fromEntries(vectorEstimateAll(V, DEFAULT_VECTOR_WORKLOAD, '2000-01-01').map((e) => [e.system, e]));
+  if (own) check('an entry with its own date keeps it', r[own.system].checked === own.checked, r[own.system].checked);
+  if (none) check('an entry without a date takes the file date', r[none.system].checked === '2000-01-01', r[none.system].checked);
+  check('no file date and no entry date gives null', vectorEstimateAll([{ ...V[0], checked: undefined }], DEFAULT_VECTOR_WORKLOAD)[0].checked === null);
+}
+
 console.log('vector costs (default workload: 1M × 1536-dim vectors, 100k writes, 1M queries)');
 {
   const r = Object.fromEntries(vectorEstimateAll(V, DEFAULT_VECTOR_WORKLOAD).map((e) => [e.system, e]));
