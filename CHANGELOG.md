@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 - **Stacks in use** (`/stacks`, `/api/stacks-in-use.json`): which catalogued systems real projects use together, from a weekly sample of public open-source agent projects' dependency files and from the catalog's cited production write-ups, with method, sample size, date and limits on the page. Spec 0003.
 
 ### Changed (product)
+- **`landscape stack` prints the self-hosting cost range.** Where a plan has components with no published price, the CLI now shows the same low-to-high monthly range as `/build`, with each estimate's basis and source.
 - **Cost estimates show a check date per price.** `/costs`, the memory and vector-store cost MCP tools and the hosted endpoint now give each estimate the date that price was last compared with the vendor's page. Before, every row showed one date for the whole file, which hid that a re-check had confirmed some entries and not others.
 
 ### Changed (data)
