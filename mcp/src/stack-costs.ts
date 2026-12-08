@@ -286,6 +286,11 @@ function viaVendor(system: string, c: { name: string }, caveat: string | null): 
   return [`Priced from ${system}'s published prices, the managed service for ${c.name}; self-hosting ${c.name} costs your own infrastructure.`, caveat].filter(Boolean).join(' ');
 }
 
+/** The plan label names the vendor when it isn't the pick itself. */
+function viaPlan(system: string, c: { name: string }, plan: string): string {
+  return key(system) === key(c.name) || !plan ? plan : `${system} ${plan} (managed ${c.name})`;
+}
+
 export function stackCost(
   components: { layer: string; id: string; name: string }[],
   pricing: { stack: StackPricing; memory: { checked: string; vendors: VendorPricing[] }; vector: { checked: string; vendors: VectorPricing[] } },
@@ -332,7 +337,7 @@ export function stackCost(
       const v = findVendor(pricing.memory.vendors, c);
       if (v) {
         const e = memoryEstimate(v, { users: w.users, messagesPerUser: Math.round((w.runsPerDay * DAYS) / Math.max(1, w.users)) * 2, bytesPerMessage: 600, retrievalsPerMessage: 1, agentsPerUser: 1 });
-        lines.push({ layer: c.layer, id: c.id, name: c.name, status: e.monthlyUsd === null ? 'contact-sales' : 'priced', monthlyUsd: e.monthlyUsd, plan: e.plan, working: e.working, caveat: viaVendor(v.system, c, e.caveat), source: e.source });
+        lines.push({ layer: c.layer, id: c.id, name: c.name, status: e.monthlyUsd === null ? 'contact-sales' : 'priced', monthlyUsd: e.monthlyUsd, plan: viaPlan(v.system, c, e.plan), working: e.working, caveat: viaVendor(v.system, c, e.caveat), source: e.source });
         continue;
       }
     }
@@ -340,7 +345,7 @@ export function stackCost(
       const v = findVendor(pricing.vector.vendors, c);
       if (v) {
         const e = vectorEstimate(v, { ...DEFAULT_VECTOR_WORKLOAD, vectors: w.vectors, queriesPerMonth: w.runsPerDay * DAYS * Math.max(1, w.llmCallsPerRun / 2) });
-        lines.push({ layer: c.layer, id: c.id, name: c.name, status: e.monthlyUsd === null ? 'contact-sales' : 'priced', monthlyUsd: e.monthlyUsd, plan: e.plan, working: e.working, caveat: viaVendor(v.system, c, e.caveat ?? (e.atLeast ? 'Some cost components have no published rate.' : null)), source: e.source });
+        lines.push({ layer: c.layer, id: c.id, name: c.name, status: e.monthlyUsd === null ? 'contact-sales' : 'priced', monthlyUsd: e.monthlyUsd, plan: viaPlan(v.system, c, e.plan), working: e.working, caveat: viaVendor(v.system, c, e.caveat ?? (e.atLeast ? 'Some cost components have no published rate.' : null)), source: e.source });
         continue;
       }
     }

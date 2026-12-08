@@ -113,6 +113,7 @@ const vecEntry = { system: 'Zilliz Cloud', record: 'milvus--milvus-io', model: '
 const vecPricing = { ...pricing, vector: { checked: '2026-10-27', vendors: [vecEntry] } };
 const milvus = stackCost([{ layer: 'vectors', id: 'milvus--milvus-io', name: 'Milvus' }], vecPricing, w).lines[0];
 ok(milvus.status === 'priced' && milvus.source === 'https://zilliz.com/pricing', `a Milvus pick is priced from the Zilliz entry (got ${milvus.status} ${milvus.source})`);
+ok(/^Zilliz Cloud .*\(managed Milvus\)$/.test(milvus.plan ?? ''), `the plan label names Zilliz Cloud (got ${milvus.plan})`);
 ok(/Zilliz Cloud/.test(milvus.caveat ?? '') && /Milvus/.test(milvus.caveat ?? ''), `the line names Zilliz Cloud as the priced vendor (got ${milvus.caveat})`);
 const lookalike = stackCost([{ layer: 'vectors', id: 'zilliz--other', name: 'Zilliz Toolkit (community)' }], vecPricing, w).lines[0];
 ok(lookalike.status === 'unpriced', `a name that starts with a priced vendor's first word but has another record id stays unpriced (got ${lookalike.status})`);
