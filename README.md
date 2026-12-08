@@ -16,11 +16,11 @@ The catalog is split into five product families. Each one stands on its own; the
 
 | Catalog | Systems | What's in it | Open it |
 |---|---:|---|---|
-| **Agent Memory** | 283 | Shipping memory layers (Mem0, Zep/Graphiti, Letta, Cognee…), platform memory (ChatGPT, Claude, Gemini, AgentCore, Vertex), coding-agent memory, personal/lifelogging memory, memory governance | [`?product=memory`](https://mrpeppersdev.github.io/agent-infrastructure-landscape/?product=memory) |
-| **Memory Research & Benchmarks** | 247 | Method papers, benchmarks (LongMemEval, LoCoMo…), research systems and informal ideas, before they ship as products | [`?product=memory-research`](https://mrpeppersdev.github.io/agent-infrastructure-landscape/?product=memory-research) |
-| **Agent Frameworks & Harnesses** | 206 | Agent frameworks, multi-agent orchestration, coding IDEs and harnesses, computer-use and voice agents, sandboxes | [`?product=agents`](https://mrpeppersdev.github.io/agent-infrastructure-landscape/?product=agents) |
-| **Retrieval & Data Infrastructure** | 67 | Vector databases, knowledge-graph platforms, embedding/reranker services, search | [`?product=data`](https://mrpeppersdev.github.io/agent-infrastructure-landscape/?product=data) |
-| **Models, Serving & Ops** | 109 | Foundation models, inference gateways, training infra, eval/observability, robotics stacks | [`?product=models-ops`](https://mrpeppersdev.github.io/agent-infrastructure-landscape/?product=models-ops) |
+| **Agent Memory** | 314 | Shipping memory layers (Mem0, Zep/Graphiti, Letta, Cognee…), platform memory (ChatGPT, Claude, Gemini, AgentCore, Vertex), coding-agent memory, personal/lifelogging memory, memory governance | [`?product=memory`](https://mrpeppersdev.github.io/agent-infrastructure-landscape/catalog?product=memory) |
+| **Memory Research & Benchmarks** | 264 | Method papers, benchmarks (LongMemEval, LoCoMo…), research systems and informal ideas, before they ship as products | [`?product=memory-research`](https://mrpeppersdev.github.io/agent-infrastructure-landscape/catalog?product=memory-research) |
+| **Agent Frameworks & Harnesses** | 236 | Agent frameworks, multi-agent orchestration, coding IDEs and harnesses, computer-use and voice agents, sandboxes | [`?product=agents`](https://mrpeppersdev.github.io/agent-infrastructure-landscape/catalog?product=agents) |
+| **Retrieval & Data Infrastructure** | 58 | Vector databases, knowledge-graph platforms, embedding/reranker services, search | [`?product=data`](https://mrpeppersdev.github.io/agent-infrastructure-landscape/catalog?product=data) |
+| **Models, Serving & Ops** | 134 | Foundation models, inference gateways, training infra, eval/observability, robotics stacks | [`?product=models-ops`](https://mrpeppersdev.github.io/agent-infrastructure-landscape/catalog?product=models-ops) |
 
 The section → family map lives in [`taxonomy/families.json`](./taxonomy/families.json).
 
