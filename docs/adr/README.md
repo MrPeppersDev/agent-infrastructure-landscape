@@ -11,6 +11,7 @@ A decision is never edited after it's accepted except to change its status. To r
 | [0003](0003-spec-first-and-definition-of-done.md) | Features need a spec; every PR meets a Definition of Done | accepted | 2026-11-30 |
 | [0004](0004-protect-main-bots-via-prs.md) | Protect `main`; bots change it only through pull requests | accepted | 2026-11-30 |
 | [0005](0005-bot-identity-github-app.md) | Bots open pull requests as a GitHub App, not with `GITHUB_TOKEN` | proposed | 2026-12-02 |
+| [0006](0006-landing-page-at-root.md) | The site root is a landing page; the full table moves to `/catalog` | accepted | 2026-12-08 |
 
 ## Earlier decisions
 

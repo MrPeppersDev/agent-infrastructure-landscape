@@ -42,7 +42,7 @@
 <article class="finding">
   <header>
     <p class="breadcrumbs">
-      <a href="{base}/">Catalog</a>
+      <a href="{base}/catalog">Catalog</a>
       <span aria-hidden="true">›</span>
       <a href="{base}/findings">Findings</a>
       <span aria-hidden="true">›</span>

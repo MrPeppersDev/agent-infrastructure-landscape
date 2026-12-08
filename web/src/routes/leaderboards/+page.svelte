@@ -131,7 +131,7 @@
   // for the record's name. The table page's URL codec uses ?q= (see
   // lib/url-state.ts) so we match that.
   function tableHref(r: LandscapeRecord): string {
-    return `${base}/?q=${encodeURIComponent(r.name)}`;
+    return `${base}/catalog?q=${encodeURIComponent(r.name)}`;
   }
 
   // Stats line for the commit message + page footer.
@@ -296,7 +296,7 @@
   </section>
 
   <footer class="lb-footer">
-    <a href="{base}/">← Back to table</a>
+    <a href="{base}/catalog">← Back to table</a>
     <span class="muted">
       {totalRanked} rows across 6 curated boards · {CUSTOM_COLUMNS.length}
       custom ranking columns

@@ -129,7 +129,7 @@
   };
 
   function productHref(name: string): string {
-    return `${base}/?q=${encodeURIComponent(name)}`;
+    return `${base}/catalog?q=${encodeURIComponent(name)}`;
   }
 
   function pct(n: number): string {

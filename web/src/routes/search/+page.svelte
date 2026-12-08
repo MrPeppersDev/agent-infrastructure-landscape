@@ -65,7 +65,7 @@
   </p>
 
   {#if failed}
-    <p class="none">Couldn't load the search index. Try the <a href="{base}/">catalog table</a> filters instead.</p>
+    <p class="none">Couldn't load the search index. Try the <a href="{base}/catalog">catalog table</a> filters instead.</p>
   {:else if !index && q.trim()}
     <p class="meta">Loading the catalog…</p>
   {:else if result}

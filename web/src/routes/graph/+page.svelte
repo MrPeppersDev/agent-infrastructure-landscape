@@ -470,7 +470,7 @@
     <p class="subtitle">
       {data.records.length.toLocaleString()} systems · {data.edges.length.toLocaleString()} edges
       · fcose layout
-      <a class="back" href="{base}/">← back to table</a>
+      <a class="back" href="{base}/catalog">← back to table</a>
     </p>
   </header>
 

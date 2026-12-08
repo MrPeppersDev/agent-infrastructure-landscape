@@ -27,7 +27,7 @@
 
   <h2>Hubs</h2>
   <ul>
-    <li><a href="{base}/">Catalog</a> <span class="sub">— the full table view</span></li>
+    <li><a href="{base}/catalog">Catalog</a> <span class="sub">— the full table view</span></li>
     <li><a href="{base}/findings">Findings</a> <span class="sub">— the five publishable headlines</span></li>
     <li><a href="{base}/systems">Systems</a> <span class="sub">— every system by section</span></li>
     <li><a href="{base}/category">Categories</a> <span class="sub">— {n ? `${n.sections} ` : ''}section landings</span></li>

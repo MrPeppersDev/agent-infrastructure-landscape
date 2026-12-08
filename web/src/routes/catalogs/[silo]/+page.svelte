@@ -51,13 +51,13 @@
 <article class="wrap">
   <header>
     <p class="crumbs">
-      <a href="{base}/">Catalog</a> <span aria-hidden="true">›</span>
+      <a href="{base}/catalog">Catalog</a> <span aria-hidden="true">›</span>
       <a href="{base}/catalogs">Catalogs</a> <span aria-hidden="true">›</span>
       <span>{s.name}</span>
     </p>
     <nav class="switch" aria-label="Other catalogs">
       {#each data.others as o (o.id)}<a href="{base}/catalogs/{o.id}">{o.short}</a>{/each}
-      <a href="{base}/" class="atlas">Atlas</a>
+      <a href="{base}/catalog" class="atlas">Atlas</a>
     </nav>
     <h1>{s.name}</h1>
     <p class="tagline">{s.tagline} <span class="aud">For {s.audience.replace(/\.$/, '').toLowerCase()}.</span></p>

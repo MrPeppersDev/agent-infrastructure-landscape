@@ -111,7 +111,7 @@
   }
 
   function tableHref(rid: string, name: string): string {
-    return `${base}/?q=${encodeURIComponent(name)}`;
+    return `${base}/catalog?q=${encodeURIComponent(name)}`;
   }
 
   function scrollToLeaderboard(bench: string, e: Event) {
