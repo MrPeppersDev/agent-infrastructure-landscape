@@ -11,6 +11,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 - **For vendors** (`/vendors`): how listing works (free, never paid), which sources count, how to correct a listing, and a "listed" badge snippet that links to your system page. Spec 0006.
 - **Stacks in use** (`/stacks`, `/api/stacks-in-use.json`): which catalogued systems real projects use together, from a weekly sample of public open-source agent projects' dependency files and from the catalog's cited production write-ups, with method, sample size, date and limits on the page. Spec 0003.
 
+### Changed (data)
+- Published prices re-checked on 2026-12-08: 47 of 67 entries confirmed, 4 changed (Gemini 4 Argon is now $4 / $20 per 1M tokens, E2B Enterprise starts at $2,000 a month, Browser Use Cloud browsers are $0.06 an hour, Cartesia's note), and 16 could not be confirmed from the vendor's page and keep their October figures. Each confirmed entry now carries its own check date. Report: `extraction/pricing-2026-12-08/REPORT.md`.
+
 ### Fixed
 - The survivorship, trajectory and S-curve analyses measured ages against a fixed 2026-05-12; they now use the catalog's snapshot date, so "active", "stale" and "abandoned" are current. The matching data gate (gate 5) had the same fixed date and now reports 28 stale or abandoned rows, up from 11.
 - The site deploy now runs the route-weight and smoke checks before publishing; it used to deploy untested.
