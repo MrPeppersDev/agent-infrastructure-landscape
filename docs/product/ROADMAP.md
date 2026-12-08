@@ -20,6 +20,7 @@ Owner key: **M** = maintainer (needs an account, a setting or a decision only th
 | ID | Item | Owner | Status | Depends on | Link |
 |---|---|---|---|---|---|
 | R24 | **Vendor page** (`/vendors`): listing rules, corrections, "listed" badge | C | Shipping 2026-12-03 | — | [Spec 0006](../specs/0006-vendor-page.md) |
+| R25 | **Usage on system pages**: sampled-project counts, "used with" and cited write-ups per system | C | Shipping 2026-12-08 | R23 | [Spec 0014](../specs/0014-usage-on-system-pages.md) |
 | R23 | **Stacks in use**: what real projects combine, from open-source dependency files and cited write-ups | C | **Done** 2026-12-02; live sample: 120 stack repositories | — | [Spec 0003](../specs/0003-stacks-in-use.md) |
 | R7 | Spec and migrate the 6 bots that commit to `main`; give bot PRs an identity that runs CI | C, then M (GitHub App) | Spec drafted 2026-12-02, awaiting approval | R2 | [Spec 0001](../specs/0001-bot-writes-via-prs.md), [ADR-0005](../adr/0005-bot-identity-github-app.md) |
 | R8 | Ruleset on `main`: required checks, PRs only, no force-push | M | Not started | R7 | ADR-0004 |

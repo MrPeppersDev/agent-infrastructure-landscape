@@ -95,5 +95,5 @@ The page reads "not available" until the first collection. If the collector misb
 
 ## Open questions
 
-- v2: per-system "seen in N sampled projects" on system pages; an MCP tool; a monthly history of shares; deps.dev dependents counts as a second public signal.
+- v2: per-system usage on system pages is specified in [spec 0014](0014-usage-on-system-pages.md). Still open: an MCP tool; a monthly history of shares; deps.dev dependents counts as a second public signal.
 - Topic choice biases the sample (for example, `rag` pulls in retrieval-heavy projects). The method section says so; the topic list is configurable.
