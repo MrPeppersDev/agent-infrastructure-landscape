@@ -77,7 +77,7 @@ NOW = re.compile(r"\(now ([^)]+)\)\s*$")
 
 # Repos that are not one product (orgs' docs/monorepos) — never index.
 SKIP_REPO_NAMES = {"docs", "core", "sdk", "python", "js", "api", "cli", "server",
-                   "examples", "awesome", "paper", "code", "main", "app"}
+                   "examples", "awesome", "paper", "code", "main", "app", "mcp-memory-server"}
 
 SEVERITY = {"dead": 3, "archived": 3, "deprecated": 3, "maintenance": 2, "acquired": 2, "renamed": 1,
             "stale": 2, "research-code": 1, "inactive": 2, "active": 0}

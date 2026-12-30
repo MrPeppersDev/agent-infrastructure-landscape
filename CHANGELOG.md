@@ -24,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Rel
 - Published prices re-checked on 2026-12-08: 47 of 67 entries confirmed, 4 changed (Gemini 4 Argon is now $4 / $20 per 1M tokens, E2B Enterprise starts at $2,000 a month, Browser Use Cloud browsers are $0.06 an hour, Cartesia's note), and 16 could not be confirmed from the vendor's page and keep their October figures. Each confirmed entry now carries its own check date. Report: `extraction/pricing-2026-12-08/REPORT.md`.
 
 ### Fixed
+- Package lookup for Mnemoverse now uses npm:@mnemoverse/mcp-memory-server. The generic repository name no longer assigns unrelated npm and PyPI packages to Mnemoverse.
 - The survivorship, trajectory and S-curve analyses measured ages against a fixed 2026-05-12; they now use the catalog's snapshot date, so "active", "stale" and "abandoned" are current. The matching data gate (gate 5) had the same fixed date and now reports 28 stale or abandoned rows, up from 11.
 - The site deploy now runs the route-weight and smoke checks before publishing; it used to deploy untested.
 - A Milvus pick is priced from Zilliz Cloud's published prices, and the line says so. Prices match by catalog record, not by the first word of a name, so "Mem0 MCP (official)" is no longer priced as Mem0.
