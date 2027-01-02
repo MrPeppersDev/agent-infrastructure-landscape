@@ -744288,7 +744288,7 @@
       "name": "Mnemoverse",
       "tier": 3,
       "url": "https://mnemoverse.com",
-      "last_verified_at": "2026-12-02",
+      "last_verified_at": "2026-12-19",
       "sections": [
         {
           "section": "Dedicated memory layers",
@@ -744415,10 +744415,11 @@
           "tier": "T1"
         },
         "latest-release": {
-          "value": "last commit 2026-11-13",
-          "citation": "https://github.com/mnemoverse/mcp-memory-server",
+          "value": "v0.20.0 (2026-12-18)",
+          "citation": "https://github.com/mnemoverse/mcp-memory-server/releases/tag/v0.20.0",
           "status": "real-data",
-          "tier": "T1"
+          "tier": "T1",
+          "last_verified_at": "2026-12-19"
         },
         "license": {
           "value": "MIT (MCP server and Python SDK); the memory engine they call is proprietary",
@@ -745015,7 +745016,7 @@
           "tier": "T3"
         },
         "freshness-date": {
-          "value": "2026-12-02",
+          "value": "2026-12-19",
           "citation": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/mnemoverse--mnemoverse-com",
           "status": "real-data",
           "tier": "T2"
@@ -745770,7 +745771,7 @@
         },
         "freshness-date": {
           "scrape_url": "https://mrpeppersdev.github.io/agent-infrastructure-landscape/systems/mnemoverse--mnemoverse-com",
-          "scraped_at": "2026-12-02",
+          "scraped_at": "2026-12-19",
           "script": "scripts/derive_v1_1_cells.py",
           "source": "scrape",
           "verified": true
